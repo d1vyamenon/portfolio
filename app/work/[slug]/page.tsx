@@ -117,7 +117,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <div className="mx-auto max-w-4xl py-16 md:py-24">
               {project.sections.map((section) => (
                 <section key={section.heading} className="mt-20 first:mt-0">
-                  <h2 className="font-serif text-4xl tracking-tight text-balance underline decoration-accent/40 decoration-2 underline-offset-[0.25em] md:text-5xl">
+                  <h2 className="font-serif text-4xl font-semibold tracking-tight text-balance text-accent md:text-5xl">
                     {section.heading}
                   </h2>
                   <div className="mt-8 space-y-8">
