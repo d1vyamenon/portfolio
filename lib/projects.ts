@@ -83,6 +83,8 @@ export type Project = {
   /** Big title and subtitle in the case study's colored header band. */
   band: { title: string; subtitle?: string }
   overview: string
+  /** Key numbers shown in the case study header, under the overview. */
+  highlights?: { value: string; label: string }[]
   /** Shown at the top of the case study when the full write-up is still in progress. */
   draftNote?: string
   sections: Section[]
@@ -644,6 +646,12 @@ const projectsChronological: Project[] = [
     band: { title: 'OLI Torus', subtitle: 'Instructor Audit + Filter Redesign' },
     overview:
       'As a UX Accessibility Intern at OLI, I **audited the instructor side of Torus** against WCAG, then used what I found to **redesign its filter system** so it works smoothly for people navigating by keyboard.',
+    highlights: [
+      { value: '8', label: 'core instructor pages audited' },
+      { value: '6', label: 'WCAG success criteria with failures' },
+      { value: '35', label: 'issues found and ticketed for developers by the accessibility interns' },
+      { value: '1', label: 'filter system redesigned, shipping next quarter' },
+    ],
     sections: [
       {
         heading: 'The Audit',
@@ -657,7 +665,7 @@ const projectsChronological: Project[] = [
             items: [
               { value: '8', label: 'core instructor pages audited' },
               { value: '6', label: 'WCAG success criteria with failures' },
-              { value: '8 / 8', label: 'pages missing a skip link' },
+              { value: '35', label: 'issues found by the accessibility interns, turned into 35 developer tickets' },
             ],
           },
           {

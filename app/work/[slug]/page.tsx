@@ -94,6 +94,21 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   ))}
                 </dl>
               </div>
+
+              {/* Key numbers, shown in the header when a project has them */}
+              {project.highlights ? (
+                <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {project.highlights.map((h) => (
+                    <div key={h.label} className="rounded-[1.25rem] bg-white/[0.07] p-6">
+                      <dt className="sr-only">{h.label}</dt>
+                      <dd>
+                        <span className="block font-serif text-5xl tracking-tight">{h.value}</span>
+                        <span className="mt-2 block leading-snug text-pretty text-primary-foreground/85">{h.label}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
             </div>
           </header>
 
