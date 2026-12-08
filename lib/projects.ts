@@ -631,12 +631,12 @@ const projectsChronological: Project[] = [
     org: 'OLI · Torus',
     role: 'UX Accessibility Intern',
     year: '2026',
-    timeline: 'Aug 2026 – Present',
-    stamp: 'Aug 2026 — Now',
+    timeline: 'Aug – Dec 2026',
+    stamp: 'Aug — Dec 2026',
     summary:
       'Audited instructor workflows on an online learning platform for WCAG compliance, then redesigned its filter system so instructors can apply, review and remove filters entirely by keyboard.',
     tags: ['WCAG audit', 'Keyboard navigation', 'Usability testing'],
-    tools: ['Axe DevTools', 'Figma'],
+    tools: ['Axe DevTools', 'Screen reader', 'Figma', 'Claude', 'GitHub'],
     skills: ['Accessibility Auditing', 'Interaction Design', 'Usability Testing'],
     image: '/projects/oli-torus.svg',
     imageAlt: 'OLI Torus logo',
@@ -650,7 +650,7 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'I audited **8 core instructor pages**, from the workspace landing page and course set-up to the student overview and insights dashboard. I used **Axe DevTools**, an **alt text reader**, **keyboard-only testing** and **zoom testing** to find where the platform falls short of WCAG.',
+            text: 'I audited **8 core instructor pages**, from the workspace landing page and course set-up to the student overview and insights dashboard. I used **Axe DevTools**, a **screen reader**, **keyboard-only testing** and **zoom testing** to find where the platform falls short of WCAG.',
           },
           {
             type: 'stats',
