@@ -4,6 +4,7 @@ import { ArrowUpRight, ImageIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Block, ImageSlot } from '@/lib/projects'
 import { withBase } from '@/lib/base-path'
+import { PrototypeEmbed } from '@/components/prototype-embed'
 
 /** Renders text with **double-asterisk** spans in bold. */
 export function Rich({ text }: { text: string }) {
@@ -232,12 +233,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         <figure>
           {/* The live prototype is a desktop page, so it's embedded on larger screens only. */}
           <div className="hidden overflow-hidden rounded-[1rem] border border-foreground/10 bg-card md:block">
-            <iframe
-              src={block.src}
-              title={block.title}
-              loading="lazy"
-              className="aspect-[16/10] w-full"
-            />
+            <PrototypeEmbed src={block.src} title={block.title} />
           </div>
           <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             {block.note ? (
