@@ -751,7 +751,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Sketches',
+        heading: 'Lo-Fi: Pop-Up and Check Boxes',
         blocks: [
           {
             type: 'p',
