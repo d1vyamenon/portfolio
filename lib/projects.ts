@@ -18,7 +18,15 @@ export type ImageSlot = {
   /** Real image path in /public. When set, the picture replaces the placeholder. */
   src?: string
   alt?: string
+  /** Fixed frame for placeholders and photos. Leave unset with `width`/`height` to keep a screenshot's natural shape. */
   shape?: 'wide' | 'landscape' | 'square' | 'tall'
+  /** Natural pixel size of a real image; when given, it's shown uncropped at that aspect ratio. */
+  width?: number
+  height?: number
+  /** Short caption under the image. */
+  caption?: string
+  /** Show the image narrower than the text column (useful for tall photos). */
+  narrow?: boolean
 }
 
 export type Block =
@@ -37,6 +45,10 @@ export type Block =
   | { type: 'gallery'; items: ImageSlot[] }
   /** Small italic disclaimer text. */
   | { type: 'note'; text: string }
+  /** Audit findings: a WCAG criterion, what was wrong, and how many pages it affected. */
+  | { type: 'findings'; items: { code: string; title: string; text: string; pages: string }[] }
+  /** A live, interactive prototype embedded in the page, with a link to open it full screen. */
+  | { type: 'prototype'; src: string; title: string; note?: string }
 
 export type Section = {
   heading: string
@@ -622,60 +634,230 @@ const projectsChronological: Project[] = [
     timeline: 'Aug 2026 – Present',
     stamp: 'Aug 2026 — Now',
     summary:
-      'Auditing instructor workflows on an online learning platform for WCAG compliance, then turning the findings into accessible keyboard flows and a modular filtering system.',
-    tags: ['WCAG audit', 'Keyboard flows', 'Interaction design'],
-    skills: ['Accessibility Evaluation', 'Interaction Design', 'Cross-functional Collaboration'],
+      'Audited instructor workflows on an online learning platform for WCAG compliance, then redesigned its filter system so instructors can apply, review and remove filters entirely by keyboard.',
+    tags: ['WCAG audit', 'Keyboard navigation', 'Usability testing'],
+    tools: ['Axe DevTools', 'Figma'],
+    skills: ['Accessibility Auditing', 'Interaction Design', 'Usability Testing'],
     image: '/projects/oli-torus.svg',
     imageAlt: 'OLI Torus logo',
     cover: { icon: 'accessibility', tone: 'slate' },
-    band: { title: 'OLI Torus', subtitle: 'Instructor Accessibility Audit' },
+    band: { title: 'OLI Torus', subtitle: 'Instructor Audit + Filter Redesign' },
     overview:
-      'As a UX Accessibility Intern on OLI’s Torus platform, I **evaluated instructor workflows** to find and remediate accessibility barriers, then turned the audit into **actionable, WCAG-compliant designs**.',
-    draftNote: 'In progress · Full case study coming soon',
+      'As a UX Accessibility Intern at OLI, I **audited the instructor side of Torus** against WCAG, then used what I found to **redesign its filter system** so it works smoothly for people navigating by keyboard.',
     sections: [
       {
-        heading: 'Task',
+        heading: 'The Audit',
         blocks: [
+          {
+            type: 'p',
+            text: 'I audited **8 core instructor pages**, from the workspace landing page and course set-up to the student overview and insights dashboard. I used **Axe DevTools**, an **alt text reader**, **keyboard-only testing** and **zoom testing** to find where the platform falls short of WCAG.',
+          },
           {
             type: 'stats',
             items: [
-              { value: '8', label: 'core instructor pages evaluated' },
-              { value: '10+', label: 'critical WCAG violations identified' },
+              { value: '8', label: 'core instructor pages audited' },
+              { value: '6', label: 'WCAG success criteria with failures' },
+              { value: '8 / 8', label: 'pages missing a skip link' },
+            ],
+          },
+          {
+            type: 'findings',
+            items: [
+              {
+                code: '1.1.1',
+                title: 'Missing alternative text',
+                text: 'Icons used as calls to action, like drop-down arrows, navigation arrows and download buttons, had no alt text, so screen readers couldn’t describe them.',
+                pages: 'Found on 7 of 8 pages',
+              },
+              {
+                code: '1.4.3',
+                title: 'Low color contrast',
+                text: 'Many elements, especially **buttons and filters**, fell below the 4.5:1 minimum contrast ratio, making them hard to read for people with visual impairments.',
+                pages: 'Found on 6 of 8 pages',
+              },
+              {
+                code: '2.1.1',
+                title: 'Limited keyboard access',
+                text: 'Keyboard navigation couldn’t reach every element, and the **top navigation bar was completely inaccessible** by keyboard.',
+                pages: 'Found on 5 of 8 pages',
+              },
+              {
+                code: '2.4.1',
+                title: 'No skip links',
+                text: 'Not a single page had a “skip to content” link, so keyboard users had to tab through the same header on every page.',
+                pages: 'Found on all 8 pages',
+              },
+              {
+                code: '2.4.7',
+                title: 'Faint focus indicator',
+                text: 'The focus box around key buttons was so faint it was hard to tell where you were on the page.',
+                pages: 'Found on the workspace landing page',
+              },
+              {
+                code: '4.1.2',
+                title: 'Invalid ARIA and unlabeled buttons',
+                text: 'ARIA roles were missing required children and used invalid values, and some buttons had no readable label, which confuses assistive technology.',
+                pages: 'Found on 7 of 8 pages',
+              },
             ],
           },
         ],
       },
       {
-        heading: 'The Process',
+        heading: 'Issues Compound',
         blocks: [
           {
-            type: 'flow',
-            items: ['Audit Instructor Workflows', 'Identify WCAG Violations', 'Translate Findings', 'Design Solutions'],
+            type: 'p',
+            text: 'When one issue showed up, two or three others almost always came with it. That usually traced back to a **core problem in the design system** (like color contrast) or in the **backend** (like ARIA roles), which then caused more accessibility faults down the line across the whole platform.',
           },
         ],
       },
       {
-        heading: 'Audit',
+        heading: 'Zooming In: The Filter System',
         blocks: [
           {
             type: 'p',
-            text: 'I evaluated instructor workflows across **8 core pages**, identifying **10+ critical WCAG violations** to remediate.',
-          },
-          { type: 'image', label: 'Audit findings', shape: 'wide' },
-        ],
-      },
-      {
-        heading: 'Design Solutions',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Working with **PMs and engineering leads**, I translated the audit findings into actionable design, including **WCAG-compliant keyboard flows** and a **modular filtering system** to improve instructor task efficiency.',
+            text: 'Filters kept appearing in my findings: they had icons without alt text, failed contrast, and broke down with a keyboard. Filtering is how instructors find the students and assignments that need attention, yet for keyboard users the filter system was both **inaccessible and inefficient**.',
           },
           {
-            type: 'gallery',
+            type: 'image',
+            label: 'The original filter bar on the Scored Pages view',
+            src: '/work/oli-torus/before-filter-bar.jpg',
+            alt: 'The original Scored Pages view: summary cards above a row with a search box, Progress, Attempts and Score drop-downs, and a Clear All Filters button.',
+            width: 1800,
+            height: 382,
+            caption: 'The original filters: a row of drop-downs beside the search box.',
+          },
+          {
+            type: 'cards',
             items: [
-              { label: 'Keyboard flow', shape: 'landscape' },
-              { label: 'Modular filtering system', shape: 'landscape' },
+              { title: 'No focus boxes', text: 'Nothing showed which filter had keyboard focus.' },
+              { title: 'Unclear applied filters', text: 'It was hard to tell which filters were currently applied.' },
+              { title: 'Tricky editing', text: 'Changing a filter once it was set took extra work.' },
+              {
+                title: 'Clunky navigation',
+                text: 'Moving within and between filters was clunky and nearly impossible by keyboard.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Sketches',
+        blocks: [
+          {
+            type: 'p',
+            text: 'I started on paper, exploring **check boxes instead of drop-downs** so every option is visible and reachable, and a **slider for numeric values** like progress.',
+          },
+          {
+            type: 'image',
+            label: 'Lo-fi sketches of the filter redesign',
+            src: '/work/oli-torus/sketches.jpg',
+            alt: 'Notebook sketches: a pop-up with check boxes divided by filter category and Save and Clear buttons, and filter bars with check boxes, a slider and up and down controls for numeric values.',
+            width: 1200,
+            height: 1594,
+            narrow: true,
+            caption: 'Early sketches of a pop-up divided by category, check boxes and numeric controls.',
+          },
+        ],
+      },
+      {
+        heading: 'Hi-Fi: Pop-Up and Chips',
+        blocks: [
+          {
+            type: 'p',
+            text: 'In Figma, I moved the slider idea into a **pop-up**, so keyboard focus **loops within the pop-up** instead of getting lost on the page. I also added **chips for applied filters** so it’s easy to see what’s applied and remove any filter in one step.',
+          },
+          {
+            type: 'image',
+            label: 'Hi-fi filter pop-ups and applied-filter chips',
+            src: '/work/oli-torus/hifi-popups-and-chips.jpg',
+            alt: 'Figma mock-ups of filter pop-ups with a Progress slider and Proficiency check boxes, a version with a percentage text box, and a search bar showing chips for 30% Progress and Low Proficiency.',
+            width: 1800,
+            height: 690,
+            caption: 'Hi-fi pop-ups (slider and text box versions) and the applied-filter chips.',
+          },
+        ],
+      },
+      {
+        heading: 'User Testing',
+        blocks: [
+          {
+            type: 'p',
+            text: 'I tested the hi-fi prototype with **2 MHCI students**, who used **only the keyboard** to apply multiple filters on the Students and Scored Pages views, then remove them.',
+          },
+          {
+            type: 'columns',
+            items: [
+              {
+                title: 'Validated',
+                items: [
+                  'The pop-up made keyboard navigation straightforward.',
+                  'Participants easily applied and removed filters with the chips.',
+                  'Participants were confident about which filters were applied.',
+                ],
+              },
+              {
+                title: 'To improve',
+                items: [
+                  'The slider was less efficient than simply typing a number into a text box.',
+                  'Chips weren’t always clear about which category a filter belonged to.',
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Final Design',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The final design uses a **pop-up** with a **text box for numeric values** and **check boxes** for everything else. Applied filters appear as **chips below a longer search bar**, **grouped by category**, so instructors can see at a glance what’s applied and where it belongs.',
+          },
+          {
+            type: 'image',
+            label: 'Final filter pop-up',
+            src: '/work/oli-torus/final-filter-popup.jpg',
+            alt: 'The final Filters pop-up over the Students page: Progress with less than, equal to and greater than buttons and a percentage text box set to 30, and Proficiency check boxes with Low and Medium checked, plus Clear and Apply buttons.',
+            width: 1600,
+            height: 940,
+            caption: 'The filter pop-up: a text box for numbers and check boxes for categories.',
+          },
+          {
+            type: 'image',
+            label: 'Applied filter chips on the Students page',
+            src: '/work/oli-torus/final-chips-students.jpg',
+            alt: 'The Students page search bar with Filters (3), and chips grouped under Progress (at least 30%) and Proficiency (Low, Medium), each with a remove button.',
+            width: 1700,
+            height: 320,
+          },
+          {
+            type: 'image',
+            label: 'Applied filter chips on the Scored Pages view',
+            src: '/work/oli-torus/final-chips-scored-pages.jpg',
+            alt: 'The Scored Pages search bar with Filters (4), and chips grouped under Student Progress, Avg Score and Total Attempts.',
+            width: 1700,
+            height: 320,
+            caption: 'Applied filters as chips, grouped by category, on the Students and Scored Pages views.',
+          },
+          {
+            type: 'prototype',
+            src: 'https://d1vyamenon.github.io/filter-redesign/',
+            title: 'Interactive prototype of the redesigned OLI Torus filter system',
+            note: 'Try it yourself: use Tab, Enter and Space to open the filters, apply a few and remove them.',
+          },
+        ],
+      },
+      {
+        heading: 'Impact',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'My audit brought numerous accessibility issues to the attention of the **product and development teams**, who will use the findings to make the platform accessible for users of varied abilities.',
+              'My new filtering system will be **implemented in the platform next quarter**, and it has the potential to be applied **across the entire platform**, beyond the instructor view.',
+              'My final presentation to the development and design teams showed why **accessibility belongs at the start of the design process**: when it’s sidelined, it creates messes to clean up later.',
             ],
           },
         ],

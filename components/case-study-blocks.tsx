@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import Image from 'next/image'
-import { ImageIcon } from 'lucide-react'
+import { ArrowUpRight, ImageIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Block, ImageSlot } from '@/lib/projects'
 import { withBase } from '@/lib/base-path'
@@ -32,22 +32,23 @@ const shapes: Record<NonNullable<ImageSlot['shape']>, string> = {
 
 /** A real image when `src` is set; otherwise a labeled placeholder box showing where one goes. */
 function ImageBox({ slot }: { slot: ImageSlot }) {
-  const shape = shapes[slot.shape ?? 'landscape']
+  const natural = Boolean(slot.src && slot.width && slot.height && !slot.shape)
+  const shape = natural ? '' : shapes[slot.shape ?? 'landscape']
 
-  if (slot.src) {
-    return (
-      <Image
-        src={withBase(slot.src)}
-        alt={slot.alt ?? slot.label}
-        width={1600}
-        height={1200}
-        className={cn('h-auto w-full rounded-[1rem] object-cover', shape)}
-        sizes="(min-width: 1024px) 896px, 100vw"
-      />
-    )
-  }
-
-  return (
+  const media = slot.src ? (
+    <Image
+      src={withBase(slot.src)}
+      alt={slot.alt ?? slot.label}
+      width={slot.width ?? 1600}
+      height={slot.height ?? 1200}
+      className={cn(
+        'h-auto w-full rounded-[1rem]',
+        natural ? 'border border-foreground/10 bg-card' : 'object-cover',
+        shape,
+      )}
+      sizes="(min-width: 1024px) 896px, 100vw"
+    />
+  ) : (
     <div
       className={cn(
         'flex w-full flex-col items-center justify-center gap-2 rounded-[1rem] border-2 border-dashed border-foreground/15 bg-card p-4 text-center text-muted-foreground',
@@ -57,6 +58,16 @@ function ImageBox({ slot }: { slot: ImageSlot }) {
       <ImageIcon className="size-6 opacity-60" aria-hidden="true" />
       <span className="text-sm font-medium text-pretty">{slot.label}</span>
     </div>
+  )
+
+  if (!slot.caption && !slot.narrow) return media
+  return (
+    <figure className={cn(slot.narrow && 'mx-auto max-w-md')}>
+      {media}
+      {slot.caption ? (
+        <figcaption className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">{slot.caption}</figcaption>
+      ) : null}
+    </figure>
   )
 }
 
@@ -86,7 +97,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'stats':
       return (
         <figure>
-          <dl className="grid gap-3 sm:grid-cols-2">
+          <dl className={cn('grid gap-3 sm:grid-cols-2', block.items.length === 3 && 'lg:grid-cols-3')}>
             {block.items.map((stat) => (
               <div key={stat.label} className="rounded-[0.875rem] bg-card p-7">
                 <dt className="sr-only">{stat.label}</dt>
@@ -122,7 +133,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
 
     case 'cards':
       return (
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className={cn('grid gap-3', block.items.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {block.items.map((card) => (
             <div key={card.title} className="rounded-[0.875rem] bg-card p-7">
               <h3 className="font-serif text-2xl">{card.title}</h3>
@@ -194,6 +205,56 @@ export function CaseStudyBlock({ block }: { block: Block }) {
             <ImageBox key={`${slot.label}-${i}`} slot={slot} />
           ))}
         </div>
+      )
+
+    case 'findings':
+      return (
+        <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
+          {block.items.map((f) => (
+            <li key={f.code + f.title} className="grid gap-3 py-6 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6">
+              <span className="self-start justify-self-start rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-accent">
+                WCAG {f.code}
+              </span>
+              <div>
+                <h3 className="font-serif text-2xl leading-tight">{f.title}</h3>
+                <p className="mt-2 leading-relaxed text-pretty text-foreground/80">
+                  <Rich text={f.text} />
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">{f.pages}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )
+
+    case 'prototype':
+      return (
+        <figure>
+          {/* The live prototype is a desktop page, so it's embedded on larger screens only. */}
+          <div className="hidden overflow-hidden rounded-[1rem] border border-foreground/10 bg-card md:block">
+            <iframe
+              src={block.src}
+              title={block.title}
+              loading="lazy"
+              className="aspect-[16/10] w-full"
+            />
+          </div>
+          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            {block.note ? (
+              <span className="text-sm leading-relaxed text-pretty text-muted-foreground">{block.note}</span>
+            ) : null}
+            <a
+              href={block.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
+            >
+              Open the prototype
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </figcaption>
+        </figure>
       )
 
     case 'note':
