@@ -45,6 +45,8 @@ export type Block =
   | { type: 'gallery'; items: ImageSlot[] }
   /** Small italic disclaimer text. */
   | { type: 'note'; text: string }
+  /** A subheading inside a section. */
+  | { type: 'subheading'; text: string }
   /** Audit findings: a WCAG criterion, what was wrong, and how many pages it affected. */
   | { type: 'findings'; items: { code: string; title: string; text: string; pages: string }[] }
   /** A live, interactive prototype embedded in the page, with a link to open it full screen. */
@@ -668,6 +670,11 @@ const projectsChronological: Project[] = [
               { value: '35', label: 'issues found by the accessibility interns, turned into 35 developer tickets' },
             ],
           },
+          { type: 'subheading', text: 'Issues compound' },
+          {
+            type: 'p',
+            text: 'When one issue showed up, two or three others almost always came with it. That usually traced back to a **core problem in the design system** (like color contrast) or in the **backend** (like ARIA roles), which then caused more accessibility faults down the line across the whole platform.',
+          },
           {
             type: 'findings',
             items: [
@@ -708,15 +715,6 @@ const projectsChronological: Project[] = [
                 pages: 'Found on 7 of 8 pages',
               },
             ],
-          },
-        ],
-      },
-      {
-        heading: 'Issues Compound',
-        blocks: [
-          {
-            type: 'p',
-            text: 'When one issue showed up, two or three others almost always came with it. That usually traced back to a **core problem in the design system** (like color contrast) or in the **backend** (like ARIA roles), which then caused more accessibility faults down the line across the whole platform.',
           },
         ],
       },

@@ -208,6 +208,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         </div>
       )
 
+    case 'subheading':
+      return <h3 className="pt-4 font-serif text-3xl tracking-tight">{block.text}</h3>
+
     case 'findings':
       return (
         <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
