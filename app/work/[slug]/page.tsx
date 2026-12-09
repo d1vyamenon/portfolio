@@ -41,21 +41,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader bannerId="case-banner" />
       <main>
         <article aria-labelledby="case-title">
           {/* Header band: big title, then overview beside Time Frame / Role / Skills / Tools */}
-          <header className="bg-primary text-primary-foreground">
-            <div className="site-container pt-8 pb-12 md:pt-10 md:pb-16">
-              <Link
-                href="/#journey"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-medium transition-colors hover:bg-white/20"
-              >
-                <ArrowLeft className="size-4" aria-hidden="true" />
-                Back to the journey
-              </Link>
-
-              <h1 id="case-title" className="mt-12 md:mt-20">
+          <header id="case-banner" className="bg-primary text-primary-foreground">
+            <div className="site-container pt-10 pb-12 md:pt-16 md:pb-16">
+              <h1 id="case-title">
                 <span className="block font-serif text-6xl leading-[0.95] tracking-tight text-balance md:text-8xl xl:text-9xl">
                   {project.band.title}
                 </span>
