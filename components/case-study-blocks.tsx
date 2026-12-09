@@ -100,11 +100,11 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         <figure>
           <dl className={cn('grid gap-3 sm:grid-cols-2', block.items.length === 3 && 'lg:grid-cols-3')}>
             {block.items.map((stat) => (
-              <div key={stat.label} className="rounded-[0.875rem] bg-card p-7">
+              <div key={stat.label} className="flex items-center gap-4 rounded-[0.875rem] bg-card px-5 py-4">
                 <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="block font-serif text-6xl font-normal tracking-tight text-accent">{stat.value}</span>
-                  <span className="mt-3 block leading-snug text-pretty text-muted-foreground">{stat.label}</span>
+                <dd className="contents">
+                  <span className="shrink-0 font-serif text-4xl font-normal tracking-tight text-accent">{stat.value}</span>
+                  <span className="text-sm leading-snug text-pretty text-muted-foreground">{stat.label}</span>
                 </dd>
               </div>
             ))}
@@ -212,20 +212,21 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       return <h3 className="pt-4 font-serif text-3xl tracking-tight">{block.text}</h3>
 
     case 'findings':
+      // Compact two-column list: criterion and reach on one line, then the issue in a sentence.
       return (
-        <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
+        <ul className="grid gap-x-10 border-t border-foreground/10 md:grid-cols-2">
           {block.items.map((f) => (
-            <li key={f.code + f.title} className="grid gap-3 py-6 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-6">
-              <span className="self-start justify-self-start rounded-full bg-accent/10 px-3 py-1 text-sm font-medium text-accent">
-                WCAG {f.code}
-              </span>
-              <div>
-                <h3 className="font-serif text-2xl leading-tight">{f.title}</h3>
-                <p className="mt-2 leading-relaxed text-pretty text-foreground/80">
-                  <Rich text={f.text} />
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{f.pages}</p>
+            <li key={f.code + f.title} className="border-b border-foreground/10 py-4">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
+                  WCAG {f.code}
+                </span>
+                <span className="text-xs text-muted-foreground">{f.pages}</span>
               </div>
+              <h3 className="mt-2 font-serif text-xl leading-tight">{f.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-pretty text-foreground/80">
+                <Rich text={f.text} />
+              </p>
             </li>
           ))}
         </ul>

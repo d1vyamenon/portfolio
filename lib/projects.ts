@@ -648,12 +648,6 @@ const projectsChronological: Project[] = [
     band: { title: 'OLI Torus', subtitle: 'Instructor Audit + Filter Redesign' },
     overview:
       'As a UX Accessibility Intern at OLI, I **audited the instructor side of Torus** against WCAG, then used what I found to **redesign its filter system** so it works smoothly for people navigating by keyboard.',
-    highlights: [
-      { value: '8', label: 'core instructor pages audited' },
-      { value: '6', label: 'WCAG success criteria with failures' },
-      { value: '35', label: 'issues found and ticketed for developers by the accessibility interns' },
-      { value: '1', label: 'filter system redesigned, shipping next quarter' },
-    ],
     sections: [
       {
         heading: 'The Audit',
