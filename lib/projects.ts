@@ -734,7 +734,7 @@ const projectsChronological: Project[] = [
           {
             type: 'image',
             label: 'Annotated view of the original filter bar with a drop-down open',
-            src: '/work/oli-torus/filter-annotated.jpg',
+            src: '/work/oli-torus/filter-annotated-v2.jpg',
             alt: 'The original Scored Pages view with the Score drop-down open. Marker 1 outlines the separate Progress, Attempts and Score drop-downs. Marker 2 outlines the open Score menu.',
             width: 1952,
             height: 717,

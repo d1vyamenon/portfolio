@@ -231,7 +231,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
           {block.items.map((f) => (
             <li key={f.code + f.title} className="border-b border-foreground/10 py-4">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
+                <span className="text-xs font-semibold tracking-[0.08em] text-accent uppercase">
                   WCAG {f.code}
                 </span>
                 <span className="text-xs text-muted-foreground">{f.pages}</span>
