@@ -86,7 +86,8 @@ export type Project = {
   logoName?: string
   /** Big title and subtitle in the case study's colored header band. */
   band: { title: string; subtitle?: string }
-  overview: string
+  /** One paragraph, or several. */
+  overview: string | string[]
   /** Key numbers shown in the case study header, under the overview. */
   highlights?: { value: string; label: string }[]
   /** Shown at the top of the case study when the full write-up is still in progress. */
@@ -648,8 +649,10 @@ const projectsChronological: Project[] = [
     imageAlt: 'OLI Torus logo',
     cover: { icon: 'accessibility', tone: 'slate' },
     band: { title: 'OLI Torus', subtitle: 'Instructor Audit + Filter Redesign' },
-    overview:
-      'As a UX Accessibility Intern at OLI, I **audited the instructor side of Torus** against WCAG, then used what I found to **redesign its filter system** so it works smoothly for people navigating by keyboard.',
+    overview: [
+      'As a UX Accessibility Intern at OLI, I **audited the instructor side of Torus** against WCAG, then used what I found to **redesign its filter system** so it works smoothly for people navigating by keyboard. Throughout, I prioritized **user-centered design principles** and based every design decision on **research and testing results**.',
+      'In keyboard-only testing, participants found the new pop-up **straightforward to navigate** and felt **confident about which filters were applied**. The interns’ audit became **35 developer tickets**, and my filter system will be **implemented in the platform next quarter**.',
+    ],
     sections: [
       {
         heading: 'The Audit',

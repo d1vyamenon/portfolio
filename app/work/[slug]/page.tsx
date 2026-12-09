@@ -45,10 +45,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
       <main>
         <article aria-labelledby="case-title">
           {/* Header band: big title, then overview beside Time Frame / Role / Skills / Tools */}
-          <header className="site-container pt-6">
-            <div
-              className="rounded-[1rem] bg-primary px-6 pt-8 pb-10 text-primary-foreground sm:px-10 md:px-14 md:pt-10 md:pb-14"
-            >
+          <header className="bg-primary text-primary-foreground">
+            <div className="site-container pt-8 pb-12 md:pt-10 md:pb-16">
               <Link
                 href="/#journey"
                 className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-medium transition-colors hover:bg-white/20"
@@ -62,7 +60,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   {project.band.title}
                 </span>
                 {project.band.subtitle ? (
-                  <span className="mt-3 block font-serif text-3xl leading-tight text-balance text-primary-foreground/85 italic md:text-5xl">
+                  <span className="mt-4 block font-sans text-2xl leading-tight font-medium text-balance text-primary-foreground/85 md:text-4xl">
                     {project.band.subtitle}
                   </span>
                 ) : null}
@@ -74,12 +72,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </p>
               ) : null}
 
-              <div className="mt-12 grid gap-10 rounded-[0.875rem] bg-white/[0.07] p-6 sm:p-8 md:mt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16 lg:p-10">
+              <div className="mt-12 grid gap-10 border-t border-white/20 pt-10 md:mt-16 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
                 <div>
                   <h2 className="font-serif text-3xl md:text-4xl">Overview</h2>
-                  <p className="mt-4 text-lg leading-relaxed text-pretty text-primary-foreground/85 [&_strong]:text-primary-foreground">
-                    <Rich text={project.overview} />
-                  </p>
+                  <div className="mt-4 space-y-4 text-lg leading-relaxed text-pretty text-primary-foreground/85 [&_strong]:text-primary-foreground">
+                    {(Array.isArray(project.overview) ? project.overview : [project.overview]).map((para) => (
+                      <p key={para}>
+                        <Rich text={para} />
+                      </p>
+                    ))}
+                  </div>
                 </div>
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
                   {details.map((d) => (
@@ -94,27 +96,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   ))}
                 </dl>
               </div>
-
-              {/* Key numbers, shown in the header when a project has them */}
-              {project.highlights ? (
-                <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  {project.highlights.map((h) => (
-                    <div key={h.label} className="rounded-[1.25rem] bg-white/[0.07] p-6">
-                      <dt className="sr-only">{h.label}</dt>
-                      <dd>
-                        <span className="block font-serif text-5xl tracking-tight">{h.value}</span>
-                        <span className="mt-2 block leading-snug text-pretty text-primary-foreground/85">{h.label}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
             </div>
           </header>
 
           {/* Body: one readable column with the Framer-style section headings */}
           <div className="site-container">
-            <div className="mx-auto max-w-4xl py-16 md:py-24">
+            <div className="py-16 md:py-24">
               {project.sections.map((section) => (
                 <section key={section.heading} className="mt-20 first:mt-0">
                   <h2 className="font-serif text-4xl font-semibold tracking-tight text-balance text-accent md:text-5xl">

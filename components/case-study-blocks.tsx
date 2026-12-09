@@ -77,14 +77,14 @@ export function CaseStudyBlock({ block }: { block: Block }) {
   switch (block.type) {
     case 'p':
       return (
-        <p className="text-lg leading-relaxed text-pretty text-foreground/80">
+        <p className="max-w-4xl text-lg leading-relaxed text-pretty text-foreground/80">
           <Rich text={block.text} />
         </p>
       )
 
     case 'list':
       return (
-        <ul className="space-y-3">
+        <ul className="max-w-4xl space-y-3">
           {block.items.map((item) => (
             <li key={item} className="flex gap-3 text-lg leading-relaxed text-foreground/80">
               <span aria-hidden="true" className="mt-3 size-1.5 shrink-0 rounded-full bg-accent" />
