@@ -51,6 +51,8 @@ export type Block =
   | { type: 'findings'; items: { code: string; title: string; text: string; pages: string }[] }
   /** A live, interactive prototype embedded in the page, with a link to open it full screen. */
   | { type: 'prototype'; src: string; title: string; note?: string }
+  /** A silent, looping screen recording. Click to pause. */
+  | { type: 'video'; src: string; poster: string; label: string; width: number; height: number; caption?: string }
 
 export type Section = {
   heading: string
@@ -720,25 +722,24 @@ const projectsChronological: Project[] = [
             text: 'Filters kept appearing in my findings: they had icons without alt text, failed contrast, and broke down with a keyboard. Filtering is how instructors find the students and assignments that need attention, yet for keyboard users the filter system was both **inaccessible and inefficient**.',
           },
           {
-            type: 'image',
-            label: 'The original filter bar on the Scored Pages view',
-            src: '/work/oli-torus/before-filter-bar.jpg',
-            alt: 'The original Scored Pages view: summary cards above a row with a search box, Progress, Attempts and Score drop-downs, and a Clear All Filters button.',
-            width: 1800,
-            height: 382,
-            caption: 'The original filters: a row of drop-downs beside the search box.',
+            type: 'video',
+            src: '/work/oli-torus/filter-walkthrough.mp4',
+            poster: '/work/oli-torus/filter-walkthrough-poster.jpg',
+            label: 'Using the original filters with only a keyboard',
+            width: 1600,
+            height: 534,
+            caption:
+              'Moving through the original filters by keyboard. The focus box changes from filter to filter, applied filters squeeze into the drop-down labels, and going back to adjust one means looping through the rest of the page.',
           },
           {
-            type: 'cards',
-            items: [
-              { title: 'No focus boxes', text: 'Nothing showed which filter had keyboard focus.' },
-              { title: 'Unclear applied filters', text: 'It was hard to tell which filters were currently applied.' },
-              { title: 'Tricky editing', text: 'Changing a filter once it was set took extra work.' },
-              {
-                title: 'Clunky navigation',
-                text: 'Moving within and between filters was clunky and nearly impossible by keyboard.',
-              },
-            ],
+            type: 'image',
+            label: 'Annotated view of the original filter bar with a drop-down open',
+            src: '/work/oli-torus/filter-annotated.jpg',
+            alt: 'The original Scored Pages view with the Score drop-down open. Arrows point to the separate Progress, Attempts and Score drop-downs and to the open Score menu, each needing its own extra steps to navigate.',
+            width: 1952,
+            height: 717,
+            caption:
+              'Each filter is its own drop-down, so every one adds extra navigation to open, set and close.',
           },
         ],
       },

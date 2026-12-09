@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { LoopVideo } from '@/components/loop-video'
 import Image from 'next/image'
 import { ArrowUpRight, ImageIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -206,6 +207,23 @@ export function CaseStudyBlock({ block }: { block: Block }) {
             <ImageBox key={`${slot.label}-${i}`} slot={slot} />
           ))}
         </div>
+      )
+
+    case 'video':
+      return (
+        <figure>
+          <div
+            className="overflow-hidden rounded-[1rem] border border-foreground/10 bg-card"
+            style={{ aspectRatio: `${block.width} / ${block.height}` }}
+          >
+            <LoopVideo src={block.src} poster={block.poster} label={block.label} />
+          </div>
+          {block.caption ? (
+            <figcaption className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">
+              {block.caption}
+            </figcaption>
+          ) : null}
+        </figure>
       )
 
     case 'subheading':
