@@ -99,9 +99,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'stats':
       return (
         <figure>
-          <dl className={cn('grid gap-3 sm:grid-cols-2', block.items.length === 3 && 'lg:grid-cols-3')}>
+          <dl className={cn('grid gap-x-10 gap-y-6 sm:grid-cols-2', block.items.length === 3 && 'lg:grid-cols-3')}>
             {block.items.map((stat) => (
-              <div key={stat.label} className="flex items-center gap-4 rounded-[0.875rem] bg-card px-5 py-4">
+              <div key={stat.label} className="flex items-center gap-4 border-t border-foreground/15 pt-4">
                 <dt className="sr-only">{stat.label}</dt>
                 <dd className="contents">
                   <span className="shrink-0 font-serif text-4xl font-normal tracking-tight text-accent">{stat.value}</span>
@@ -117,16 +117,14 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'flow':
       return (
         <figure>
-          <ol className="flex flex-col items-stretch md:flex-row md:items-center">
+          <ol className="grid gap-x-8 gap-y-5 md:auto-cols-fr md:grid-flow-col">
             {block.items.map((item, i) => (
-              <Fragment key={item}>
-                {i > 0 ? (
-                  <li aria-hidden="true" className="mx-auto h-5 w-0.5 bg-accent/30 md:mx-0 md:h-0.5 md:w-6 md:flex-none" />
-                ) : null}
-                <li className="flex min-h-24 items-center justify-center rounded-[1rem] bg-primary px-5 py-5 text-center leading-snug font-medium text-pretty text-primary-foreground md:flex-1 md:basis-0">
-                  {item}
-                </li>
-              </Fragment>
+              <li key={item} className="border-t-2 border-accent pt-3 leading-snug font-medium text-pretty">
+                <span aria-hidden="true" className="mb-1 block font-serif text-lg text-accent">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {item}
+              </li>
             ))}
           </ol>
           {block.note ? <figcaption className="mt-4 text-sm text-muted-foreground italic">{block.note}</figcaption> : null}
@@ -135,9 +133,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
 
     case 'cards':
       return (
-        <div className={cn('grid gap-3', block.items.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
+        <div className={cn('grid gap-x-10 gap-y-8', block.items.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {block.items.map((card) => (
-            <div key={card.title} className="rounded-[0.875rem] bg-card p-7">
+            <div key={card.title} className="border-t border-foreground/15 pt-5">
               <h3 className="font-serif text-2xl">{card.title}</h3>
               <p className="mt-3 leading-relaxed text-pretty text-foreground/75">
                 <Rich text={card.text} />
@@ -149,17 +147,14 @@ export function CaseStudyBlock({ block }: { block: Block }) {
 
     case 'callouts':
       return (
-        <ul className="space-y-3">
+        <ul className="border-t border-foreground/15">
           {block.items.map((item, i) => (
             <li
               key={item}
-              className="flex items-center gap-4 rounded-[1rem] bg-card py-3 pr-6 pl-3 text-lg leading-snug text-pretty"
+              className="flex items-baseline gap-5 border-b border-foreground/15 py-4 text-lg leading-snug text-pretty"
             >
-              <span
-                aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground"
-              >
-                {i + 1}
+              <span aria-hidden="true" className="w-7 shrink-0 font-serif text-lg text-accent">
+                {String(i + 1).padStart(2, '0')}
               </span>
               <span>
                 <Rich text={item} />
@@ -171,9 +166,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
 
     case 'columns':
       return (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
           {block.items.map((col) => (
-            <div key={col.title} className="rounded-[0.875rem] bg-card p-7">
+            <div key={col.title} className="border-t border-foreground/15 pt-5">
               <h3 className="font-serif text-2xl">{col.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {col.items.map((item) => (

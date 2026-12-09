@@ -715,7 +715,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Zooming In: The Filter System',
+        heading: 'Current Design',
         blocks: [
           {
             type: 'p',
@@ -735,11 +735,11 @@ const projectsChronological: Project[] = [
             type: 'image',
             label: 'Annotated view of the original filter bar with a drop-down open',
             src: '/work/oli-torus/filter-annotated.jpg',
-            alt: 'The original Scored Pages view with the Score drop-down open. Arrows point to the separate Progress, Attempts and Score drop-downs and to the open Score menu, each needing its own extra steps to navigate.',
+            alt: 'The original Scored Pages view with the Score drop-down open. Marker 1 outlines the separate Progress, Attempts and Score drop-downs. Marker 2 outlines the open Score menu.',
             width: 1952,
             height: 717,
             caption:
-              'Each filter is its own drop-down, so every one adds extra navigation to open, set and close.',
+              '(1) Every filter is its own drop-down, so each one is another stop when tabbing through the bar. (2) Each opened filter adds its own controls to move through, set and close.',
           },
         ],
       },

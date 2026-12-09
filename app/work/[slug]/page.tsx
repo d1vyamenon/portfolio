@@ -130,14 +130,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             </div>
 
-            <nav aria-label="More projects" className="grid gap-4 sm:grid-cols-2">
+            <nav aria-label="More projects" className="grid gap-8 border-t border-foreground/15 pt-8 sm:grid-cols-2">
               {newer ? (
-                <Link href={`/work/${newer.slug}`} className="group rounded-[0.875rem] bg-card p-7 transition-colors hover:bg-muted">
+                <Link href={`/work/${newer.slug}`} className="group">
                   <span className="flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase">
                     <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
                     Newer project
                   </span>
-                  <span className="mt-2 block font-serif text-3xl tracking-tight">{newer.title}</span>
+                  <span className="mt-2 block font-serif text-3xl tracking-tight transition-colors group-hover:text-accent">{newer.title}</span>
                 </Link>
               ) : (
                 <span className="hidden sm:block" />
@@ -145,13 +145,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
               {older ? (
                 <Link
                   href={`/work/${older.slug}`}
-                  className="group rounded-[0.875rem] bg-card p-7 text-right transition-colors hover:bg-muted"
+                  className="group text-right"
                 >
                   <span className="flex items-center justify-end gap-1.5 text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase">
                     Earlier project
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
-                  <span className="mt-2 block font-serif text-3xl tracking-tight">{older.title}</span>
+                  <span className="mt-2 block font-serif text-3xl tracking-tight transition-colors group-hover:text-accent">{older.title}</span>
                 </Link>
               ) : null}
             </nav>
