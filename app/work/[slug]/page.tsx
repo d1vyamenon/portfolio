@@ -83,7 +83,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     ))}
                   </div>
                 </div>
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-8">
+                <dl className="grid grid-cols-2 content-start gap-x-6 gap-y-8 lg:pt-2">
                   {details.map((d) => (
                     <div key={d.label}>
                       <dt className="text-xs font-medium tracking-[0.12em] text-primary-foreground/80 uppercase">{d.label}</dt>
