@@ -227,8 +227,8 @@ export function CaseStudyBlock({ block }: { block: Block }) {
             <ImageBox slot={{ ...block.image, narrow: false, caption: undefined }} />
           ) : null}
           <div>
-            <h3 className="font-serif text-2xl tracking-tight">{block.title}</h3>
-            <List className="mt-4 space-y-3">
+            {block.title ? <h3 className="mb-4 font-serif text-2xl tracking-tight">{block.title}</h3> : null}
+            <List className="space-y-3">
               {block.items.map((item, i) => (
                 <li key={item} className="flex gap-3 text-lg leading-relaxed text-foreground/80">
                   {block.numbered ? (

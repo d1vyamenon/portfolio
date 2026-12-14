@@ -56,7 +56,7 @@ export type Block =
       type: 'media-notes'
       image?: ImageSlot
       video?: { src: string; poster: string; label: string; width: number; height: number }
-      title: string
+      title?: string
       items: string[]
       /** Number the bullets to match numbered markers on the image. */
       numbered?: boolean
@@ -760,11 +760,9 @@ const projectsChronological: Project[] = [
               width: 1952,
               height: 717,
             },
-            title: 'Issues',
-            numbered: true,
             items: [
-              'Every filter is **its own drop-down**, so each one is another stop when tabbing through the bar.',
-              'Each opened filter adds **its own controls** to move through, set and close.',
+              'Every filter is **its own drop-down**, so each one is another stop when tabbing through the bar. (1)',
+              'Each opened filter adds **its own controls** to move through, set and close. (2)',
             ],
           },
         ],
