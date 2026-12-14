@@ -784,7 +784,6 @@ const projectsChronological: Project[] = [
               height: 1594,
               narrow: true,
             },
-            title: 'Ideas',
             items: [
               '**Pop-up:** all filters open from one place, so keyboard users aren’t tabbing through a row of separate drop-downs.',
               '**Reorganized filters:** options are divided by category inside the pop-up, so related choices sit together.',
@@ -816,7 +815,7 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'I tested the hi-fi prototype with **2 MHCI students**, who used **only the keyboard** to apply multiple filters on the Students and Scored Pages views, then remove them.',
+            text: '**Task:** using **only the keyboard**, apply multiple filters on the Students and Scored Pages views, then remove them.',
           },
           {
             type: 'columns',

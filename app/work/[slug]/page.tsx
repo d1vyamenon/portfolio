@@ -33,8 +33,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const older = projects[index + 1]
 
   const details: { label: string; values: string[] }[] = [
-    { label: 'Time Frame', values: [project.timeline] },
     { label: 'Role', values: [project.role] },
+    { label: 'Time Frame', values: [project.timeline] },
     { label: 'Skills', values: project.skills },
     ...(project.tools ? [{ label: 'Tools', values: project.tools }] : []),
   ]
@@ -47,43 +47,39 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {/* Header band: big title, then overview beside Time Frame / Role / Skills / Tools */}
           <header id="case-banner" className="bg-primary text-primary-foreground">
             <div className="site-container pt-10 pb-12 md:pt-16 md:pb-16">
-              <h1 id="case-title">
-                <span className="block font-serif text-6xl leading-[0.95] tracking-tight text-balance md:text-8xl xl:text-9xl">
-                  {project.band.title}
-                </span>
-                {project.band.subtitle ? (
-                  <span className="mt-4 block font-sans text-2xl leading-tight font-medium text-balance text-primary-foreground/85 md:text-4xl">
-                    {project.band.subtitle}
-                  </span>
-                ) : null}
-              </h1>
+              {/* Title on the left, project facts on the right behind a thin divider */}
+              <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-0">
+                <div className="lg:pr-14">
+                  <h1 id="case-title">
+                    <span className="block font-serif text-6xl leading-[0.95] tracking-tight text-balance md:text-8xl">
+                      {project.band.title}
+                    </span>
+                    {project.band.subtitle ? (
+                      <span className="mt-4 block font-sans text-2xl leading-tight font-medium text-balance text-primary-foreground/85 md:text-4xl">
+                        {project.band.subtitle}
+                      </span>
+                    ) : null}
+                  </h1>
 
-              {project.draftNote ? (
-                <p className="mt-6 inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium">
-                  {project.draftNote}
-                </p>
-              ) : null}
+                  {project.draftNote ? (
+                    <p className="mt-6 text-sm font-medium text-primary-foreground/80">{project.draftNote}</p>
+                  ) : null}
+                </div>
 
-              {/* Project facts: one row of four short columns */}
-              <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/20 pt-8 md:mt-16 md:grid-cols-4">
-                {details.map((d) => (
-                  <div key={d.label}>
-                    <dt className="text-xs font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">{d.label}</dt>
-                    <dd className="mt-3">
-                      <ul className="space-y-1 leading-snug">
-                        {d.values.map((v) => (
-                          <li key={v}>{v}</li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+                <dl className="space-y-5 border-t border-white/25 pt-8 lg:border-t-0 lg:border-l lg:py-2 lg:pt-2 lg:pl-14">
+                  {details.map((d) => (
+                    <div key={d.label}>
+                      <dt className="text-xs font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">{d.label}</dt>
+                      <dd className="mt-1.5 leading-snug text-pretty">{d.values.join(', ')}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
 
-              {/* Overview: label on the left, the story on the right */}
-              <div className="mt-10 grid gap-4 border-t border-white/20 pt-8 md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-8">
+              {/* Overview: heading, then the story underneath */}
+              <div className="mt-14 md:mt-20">
                 <h2 className="font-serif text-3xl md:text-4xl">Overview</h2>
-                <div className="space-y-4 text-lg leading-relaxed text-pretty text-primary-foreground/85 [&_strong]:text-primary-foreground">
+                <div className="mt-4 space-y-4 text-lg leading-relaxed text-pretty text-primary-foreground/85 [&_strong]:text-primary-foreground">
                   {(Array.isArray(project.overview) ? project.overview : [project.overview]).map((para) => (
                     <p key={para}>
                       <Rich text={para} />
