@@ -46,7 +46,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <article aria-labelledby="case-title">
           {/* Header band: big title, then overview beside Time Frame / Role / Skills / Tools */}
           <header id="case-banner" className="bg-primary text-primary-foreground">
-            <div className="site-container pt-10 pb-12 md:pt-16 md:pb-16">
+            <div className="site-container pt-8 pb-12 md:pt-10 md:pb-14">
               {/* Title on the left, project facts on the right behind a thin divider */}
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-0">
                 <div className="lg:pr-14">
@@ -77,7 +77,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               </div>
 
               {/* Overview: heading, then the story underneath */}
-              <div className="mt-14 md:mt-20">
+              <div className="mt-8 md:mt-10">
                 <h2 className="font-serif text-3xl md:text-4xl">Overview</h2>
                 <div className="mt-4 space-y-4 text-lg leading-relaxed text-pretty text-primary-foreground/85 [&_strong]:text-primary-foreground">
                   {(Array.isArray(project.overview) ? project.overview : [project.overview]).map((para) => (
