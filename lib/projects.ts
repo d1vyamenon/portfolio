@@ -653,7 +653,7 @@ const projectsChronological: Project[] = [
     summary:
       'Audited instructor workflows on an online learning platform for WCAG compliance, then redesigned its filter system so instructors can apply, review and remove filters entirely by keyboard.',
     tags: ['WCAG audit', 'Keyboard navigation', 'Usability testing'],
-    tools: ['Axe DevTools', 'Screen reader', 'Figma', 'Claude', 'GitHub'],
+    tools: ['Figma', 'Claude', 'Axe DevTools', 'Screen Reader', 'GitHub', 'Google Sheets'],
     skills: ['Accessibility Auditing', 'Interaction Design', 'Usability Testing'],
     image: '/projects/oli-torus.svg',
     imageAlt: 'OLI Torus logo',

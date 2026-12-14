@@ -55,7 +55,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       {project.band.title}
                     </span>
                     {project.band.subtitle ? (
-                      <span className="mt-4 block font-sans text-2xl leading-tight font-medium text-balance text-primary-foreground/85 md:text-4xl">
+                      <span className="mt-5 block font-sans text-lg leading-snug font-semibold tracking-[0.14em] text-balance text-primary-foreground/85 uppercase md:text-2xl">
                         {project.band.subtitle}
                       </span>
                     ) : null}
@@ -66,11 +66,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   ) : null}
                 </div>
 
-                <dl className="space-y-5 border-t border-white/25 pt-8 lg:border-t-0 lg:border-l lg:py-2 lg:pt-2 lg:pl-14">
+                <dl className="space-y-6 border-t border-white/25 pt-8 lg:border-t-0 lg:border-l lg:py-2 lg:pt-2 lg:pl-14">
                   {details.map((d) => (
                     <div key={d.label}>
-                      <dt className="text-xs font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">{d.label}</dt>
-                      <dd className="mt-1.5 leading-snug text-pretty">{d.values.join(', ')}</dd>
+                      <dt className="text-sm font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">{d.label}</dt>
+                      <dd className="mt-1.5 text-lg leading-snug text-pretty">{d.values.join(', ')}</dd>
                     </div>
                   ))}
                 </dl>
