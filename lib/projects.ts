@@ -650,7 +650,8 @@ const projectsChronological: Project[] = [
     cover: { icon: 'accessibility', tone: 'slate' },
     band: { title: 'OLI Torus', subtitle: 'Instructor Audit + Filter Redesign' },
     overview: [
-      'As a UX Accessibility Intern at OLI, I **audited the instructor side of Torus** against WCAG, then used what I found to **redesign its filter system** so it works smoothly for people navigating by keyboard. Throughout, I prioritized **user-centered design principles** and based every design decision on **research and testing results**.',
+      'As a UX Accessibility Intern at OLI, I **audited the instructor side of Torus** against WCAG, then used what I found to **redesign its filter system**. I made **accessibility the priority from the start**, so the filters work smoothly for people navigating by keyboard, and I based every design decision on **research and testing results**.',
+      'To make filtering **easier to discover**, I gathered the separate drop-downs into **one Filters button** that shows how many filters are active. Using the **law of proximity**, I placed it right beside the search bar, where instructors already go to narrow a list, and placed the **applied filters as chips just below it, grouped by category**, so it’s clear at a glance what’s applied and what it belongs to.',
       'In keyboard-only testing, participants found the new pop-up **straightforward to navigate** and felt **confident about which filters were applied**. The interns’ audit became **35 developer tickets**, and my filter system will be **implemented in the platform next quarter**.',
     ],
     sections: [
