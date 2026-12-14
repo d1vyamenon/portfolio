@@ -51,6 +51,16 @@ export type Block =
   | { type: 'findings'; items: { code: string; title: string; text: string; pages: string }[] }
   /** A live, interactive prototype embedded in the page, with a link to open it full screen. */
   | { type: 'prototype'; src: string; title: string; note?: string }
+  /** An image or looping video on the left, a short titled bullet list on the right. */
+  | {
+      type: 'media-notes'
+      image?: ImageSlot
+      video?: { src: string; poster: string; label: string; width: number; height: number }
+      title: string
+      items: string[]
+      /** Number the bullets to match numbered markers on the image. */
+      numbered?: boolean
+    }
   /** A silent, looping screen recording. Click to pause. */
   | { type: 'video'; src: string; poster: string; label: string; width: number; height: number; caption?: string }
 
@@ -726,24 +736,36 @@ const projectsChronological: Project[] = [
             text: 'Filters kept appearing in my findings: they had icons without alt text, failed contrast, and broke down with a keyboard. Filtering is how instructors find the students and assignments that need attention, yet for keyboard users the filter system was both **inaccessible and inefficient**.',
           },
           {
-            type: 'video',
-            src: '/work/oli-torus/filter-walkthrough.mp4',
-            poster: '/work/oli-torus/filter-walkthrough-poster.jpg',
-            label: 'Using the original filters with only a keyboard',
-            width: 1600,
-            height: 534,
-            caption:
-              'Moving through the original filters by keyboard. The focus box changes from filter to filter, applied filters squeeze into the drop-down labels, and going back to adjust one means looping through the rest of the page.',
+            type: 'media-notes',
+            video: {
+              src: '/work/oli-torus/filter-walkthrough.mp4',
+              poster: '/work/oli-torus/filter-walkthrough-poster.jpg',
+              label: 'Using the original filters with only a keyboard',
+              width: 1600,
+              height: 534,
+            },
+            title: 'Issues',
+            items: [
+              'The **focus box changes from filter to filter**, so it’s hard to tell where you are on the page.',
+              'Applied filters **squeeze into the drop-down labels**, like “Progress is = 100”, which makes them hard to read and scan.',
+              'Going back to adjust a filter means **looping through the rest of the page** to reach it again.',
+            ],
           },
           {
-            type: 'image',
-            label: 'Annotated view of the original filter bar with a drop-down open',
-            src: '/work/oli-torus/filter-annotated-v2.jpg',
-            alt: 'The original Scored Pages view with the Score drop-down open. Marker 1 outlines the separate Progress, Attempts and Score drop-downs. Marker 2 outlines the open Score menu.',
-            width: 1952,
-            height: 717,
-            caption:
-              '(1) Every filter is its own drop-down, so each one is another stop when tabbing through the bar. (2) Each opened filter adds its own controls to move through, set and close.',
+            type: 'media-notes',
+            image: {
+              label: 'Annotated view of the original filter bar with a drop-down open',
+              src: '/work/oli-torus/filter-annotated-v2.jpg',
+              alt: 'The original Scored Pages view with the Score drop-down open. Marker 1 outlines the separate Progress, Attempts and Score drop-downs. Marker 2 outlines the open Score menu.',
+              width: 1952,
+              height: 717,
+            },
+            title: 'Issues',
+            numbered: true,
+            items: [
+              'Every filter is **its own drop-down**, so each one is another stop when tabbing through the bar.',
+              'Each opened filter adds **its own controls** to move through, set and close.',
+            ],
           },
         ],
       },
@@ -752,17 +774,25 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'I started on paper, exploring **check boxes instead of drop-downs** so every option is visible and reachable, and a **slider for numeric values** like progress.',
+            text: 'I started on paper, sketching a new structure for the filters.',
           },
           {
-            type: 'image',
-            label: 'Lo-fi sketches of the filter redesign',
-            src: '/work/oli-torus/sketches.jpg',
-            alt: 'Notebook sketches: a pop-up with check boxes divided by filter category and Save and Clear buttons, and filter bars with check boxes, a slider and up and down controls for numeric values.',
-            width: 1200,
-            height: 1594,
-            narrow: true,
-            caption: 'Early sketches of a pop-up divided by category, check boxes and numeric controls.',
+            type: 'media-notes',
+            image: {
+              label: 'Lo-fi sketches of the filter redesign',
+              src: '/work/oli-torus/sketches.jpg',
+              alt: 'Notebook sketches: a pop-up with check boxes divided by filter category and Save and Clear buttons, and filter bars with check boxes, a slider and up and down controls for numeric values.',
+              width: 1200,
+              height: 1594,
+              narrow: true,
+            },
+            title: 'Ideas',
+            items: [
+              '**Pop-up:** all filters open from one place, so keyboard users aren’t tabbing through a row of separate drop-downs.',
+              '**Reorganized filters:** options are divided by category inside the pop-up, so related choices sit together.',
+              '**Check boxes:** they replace drop-downs, so every option is visible and reachable with Tab and Space.',
+              '**Slider:** a control for numeric values like progress.',
+            ],
           },
         ],
       },
@@ -780,7 +810,6 @@ const projectsChronological: Project[] = [
             alt: 'Figma mock-ups of filter pop-ups with a Progress slider and Proficiency check boxes, a version with a percentage text box, and a search bar showing chips for 30% Progress and Low Proficiency.',
             width: 1800,
             height: 690,
-            caption: 'Hi-fi pop-ups (slider and text box versions) and the applied-filter chips.',
           },
         ],
       },

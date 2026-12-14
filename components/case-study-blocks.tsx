@@ -204,6 +204,54 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         </div>
       )
 
+    case 'media-notes': {
+      const narrow = Boolean(block.image?.narrow)
+      const List = block.numbered ? 'ol' : 'ul'
+      return (
+        <div
+          className={cn(
+            'grid items-center gap-8',
+            narrow
+              ? 'md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] md:gap-14'
+              : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14',
+          )}
+        >
+          {block.video ? (
+            <div
+              className="overflow-hidden rounded-[1rem] border border-foreground/10 bg-card"
+              style={{ aspectRatio: `${block.video.width} / ${block.video.height}` }}
+            >
+              <LoopVideo src={block.video.src} poster={block.video.poster} label={block.video.label} />
+            </div>
+          ) : block.image ? (
+            <ImageBox slot={{ ...block.image, narrow: false, caption: undefined }} />
+          ) : null}
+          <div>
+            <h3 className="font-serif text-2xl tracking-tight">{block.title}</h3>
+            <List className="mt-4 space-y-3">
+              {block.items.map((item, i) => (
+                <li key={item} className="flex gap-3 text-lg leading-relaxed text-foreground/80">
+                  {block.numbered ? (
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-primary-foreground"
+                    >
+                      {i + 1}
+                    </span>
+                  ) : (
+                    <span aria-hidden="true" className="mt-3 size-1.5 shrink-0 rounded-full bg-accent" />
+                  )}
+                  <span className="text-pretty">
+                    <Rich text={item} />
+                  </span>
+                </li>
+              ))}
+            </List>
+          </div>
+        </div>
+      )
+    }
+
     case 'video':
       return (
         <figure>
