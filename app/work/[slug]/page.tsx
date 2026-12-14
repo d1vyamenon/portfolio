@@ -64,29 +64,32 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 </p>
               ) : null}
 
-              <div className="mt-12 grid gap-10 border-t border-white/20 pt-10 md:mt-16 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-20">
-                <div>
-                  <h2 className="font-serif text-3xl md:text-4xl">Overview</h2>
-                  <div className="mt-4 space-y-4 text-lg leading-relaxed text-pretty text-primary-foreground/85 [&_strong]:text-primary-foreground">
-                    {(Array.isArray(project.overview) ? project.overview : [project.overview]).map((para) => (
-                      <p key={para}>
-                        <Rich text={para} />
-                      </p>
-                    ))}
+              {/* Project facts: one row of four short columns */}
+              <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-white/20 pt-8 md:mt-16 md:grid-cols-4">
+                {details.map((d) => (
+                  <div key={d.label}>
+                    <dt className="text-xs font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">{d.label}</dt>
+                    <dd className="mt-3">
+                      <ul className="space-y-1 leading-snug">
+                        {d.values.map((v) => (
+                          <li key={v}>{v}</li>
+                        ))}
+                      </ul>
+                    </dd>
                   </div>
-                </div>
-                <dl className="grid grid-cols-2 content-start gap-x-6 gap-y-8 lg:pt-2">
-                  {details.map((d) => (
-                    <div key={d.label}>
-                      <dt className="text-xs font-medium tracking-[0.12em] text-primary-foreground/80 uppercase">{d.label}</dt>
-                      {d.values.map((v) => (
-                        <dd key={v} className="mt-1.5 leading-snug">
-                          {v}
-                        </dd>
-                      ))}
-                    </div>
+                ))}
+              </dl>
+
+              {/* Overview: label on the left, the story on the right */}
+              <div className="mt-10 grid gap-4 border-t border-white/20 pt-8 md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-8">
+                <h2 className="font-serif text-3xl md:text-4xl">Overview</h2>
+                <div className="space-y-4 text-lg leading-relaxed text-pretty text-primary-foreground/85 [&_strong]:text-primary-foreground">
+                  {(Array.isArray(project.overview) ? project.overview : [project.overview]).map((para) => (
+                    <p key={para}>
+                      <Rich text={para} />
+                    </p>
                   ))}
-                </dl>
+                </div>
               </div>
             </div>
           </header>
