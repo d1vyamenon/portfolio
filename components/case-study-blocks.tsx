@@ -225,7 +225,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       return (
         <div
           className={cn(
-            'grid items-center gap-8',
+            'grid items-start gap-8',
             narrow
               ? block.reverse
                 ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] [&>*:first-child]:md:order-2'
