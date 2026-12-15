@@ -114,7 +114,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       group.length > 1 ? (
                         // Consecutive image + notes rows share a minimum height, so the note sets sit at an
                         // even rhythm without the short rows stretching to match the tallest one.
-                        <div key={i} className="grid gap-12 lg:gap-14 [&>*]:lg:min-h-56">
+                        <div key={i} className="grid gap-12 lg:gap-10 [&>*]:lg:min-h-40">
                           {group.map((block, j) => (
                             <CaseStudyBlock key={j} block={block} />
                           ))}
