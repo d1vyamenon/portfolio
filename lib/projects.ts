@@ -875,7 +875,7 @@ const projectsChronological: Project[] = [
               height: 320,
             },
             items: [
-              '**A single Filters button beside the search bar:** using the law of proximity, it sits where instructors already go to narrow a list, and shows how many filters are active.',
+              '**A single “Filters” button beside the search bar:** using the law of proximity, it sits where instructors already go to narrow a list, and shows how many filters are active.',
               '**Chips grouped by category:** labels like Progress and Proficiency make it clear what each filter belongs to, which testing showed was unclear before.',
               '**One-step removal:** every chip has its own remove button.',
             ],
