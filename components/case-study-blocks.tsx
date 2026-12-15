@@ -227,7 +227,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
           className={cn(
             'grid items-center gap-8',
             narrow
-              ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]'
+              ? block.reverse
+                ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] [&>*:first-child]:md:order-2'
+                : 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]'
               : block.reverse
                 ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14 [&>*:first-child]:lg:order-2'
                 : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14',

@@ -780,6 +780,7 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'media-notes',
+            reverse: true,
             image: {
               label: 'Lo-fi sketches of the filter redesign',
               src: '/work/oli-torus/sketches.jpg',
