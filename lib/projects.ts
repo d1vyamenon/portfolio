@@ -768,7 +768,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Lo-Fi: Pop-Up and Check Boxes',
+        heading: 'Lo-Fi Design',
         blocks: [
           {
             type: 'p',
@@ -794,7 +794,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Hi-Fi: Pop-Up and Chips',
+        heading: 'Hi-Fi Design',
         blocks: [
           {
             type: 'p',
@@ -842,41 +842,56 @@ const projectsChronological: Project[] = [
       {
         heading: 'Final Design',
         blocks: [
-          {
-            type: 'p',
-            text: 'The final design uses a **pop-up** with a **text box for numeric values** and **check boxes** for everything else. Applied filters appear as **chips below a longer search bar**, **grouped by category**, so instructors can see at a glance what’s applied and where it belongs.',
-          },
-          {
-            type: 'image',
-            label: 'Final filter pop-up',
-            src: '/work/oli-torus/final-filter-popup.jpg',
-            alt: 'The final Filters pop-up over the Students page: Progress with less than, equal to and greater than buttons and a percentage text box set to 30, and Proficiency check boxes with Low and Medium checked, plus Clear and Apply buttons.',
-            width: 1600,
-            height: 940,
-            caption: 'The filter pop-up: a text box for numbers and check boxes for categories.',
-          },
-          {
-            type: 'image',
-            label: 'Applied filter chips on the Students page',
-            src: '/work/oli-torus/final-chips-students.jpg',
-            alt: 'The Students page search bar with Filters (3), and chips grouped under Progress (at least 30%) and Proficiency (Low, Medium), each with a remove button.',
-            width: 1700,
-            height: 320,
-          },
-          {
-            type: 'image',
-            label: 'Applied filter chips on the Scored Pages view',
-            src: '/work/oli-torus/final-chips-scored-pages.jpg',
-            alt: 'The Scored Pages search bar with Filters (4), and chips grouped under Student Progress, Avg Score and Total Attempts.',
-            width: 1700,
-            height: 320,
-            caption: 'Applied filters as chips, grouped by category, on the Students and Scored Pages views.',
-          },
+          { type: 'subheading', text: 'Try it Out!' },
           {
             type: 'prototype',
             src: 'https://d1vyamenon.github.io/filter-redesign/',
             title: 'Interactive prototype of the redesigned OLI Torus filter system',
-            note: 'Try it yourself: use Tab, Enter and Space to open the filters, apply a few and remove them.',
+            note: 'Use Tab, Enter and Space to open the filters, apply a few and remove them.',
+          },
+          { type: 'subheading', text: 'Design Breakdown' },
+          {
+            type: 'media-notes',
+            image: {
+              label: 'Final filter pop-up',
+              src: '/work/oli-torus/final-filter-popup.jpg',
+              alt: 'The final Filters pop-up over the Students page: Progress with less than, equal to and greater than buttons and a percentage text box set to 30, and Proficiency check boxes with Low and Medium checked, plus Clear and Apply buttons.',
+              width: 1600,
+              height: 940,
+            },
+            items: [
+              '**One pop-up for every filter:** keyboard focus stays inside it until it’s closed, so users don’t lose their place on the page.',
+              '**A text box for numbers:** testing showed typing a value was faster than dragging a slider.',
+              '**Check boxes for categories:** every option is visible and reachable with Tab and Space.',
+            ],
+          },
+          {
+            type: 'media-notes',
+            image: {
+              label: 'Applied filter chips on the Students page',
+              src: '/work/oli-torus/final-chips-students.jpg',
+              alt: 'The Students page search bar with Filters (3), and chips grouped under Progress (at least 30%) and Proficiency (Low, Medium), each with a remove button.',
+              width: 1700,
+              height: 320,
+            },
+            items: [
+              '**A single Filters button beside the search bar:** using the law of proximity, it sits where instructors already go to narrow a list, and shows how many filters are active.',
+              '**Chips grouped by category:** labels like Progress and Proficiency make it clear what each filter belongs to, which testing showed was unclear before.',
+              '**One-step removal:** every chip has its own remove button.',
+            ],
+          },
+          {
+            type: 'media-notes',
+            image: {
+              label: 'Applied filter chips on the Scored Pages view',
+              src: '/work/oli-torus/final-chips-scored-pages.jpg',
+              alt: 'The Scored Pages search bar with Filters (4), and chips grouped under Student Progress, Avg Score and Total Attempts.',
+              width: 1700,
+              height: 320,
+            },
+            items: [
+              '**The same pattern on every view:** the Scored Pages view uses the same button and chips, so the system can scale across the platform.',
+            ],
           },
         ],
       },
@@ -884,12 +899,8 @@ const projectsChronological: Project[] = [
         heading: 'Impact',
         blocks: [
           {
-            type: 'list',
-            items: [
-              'My audit brought numerous accessibility issues to the attention of the **product and development teams**, who will use the findings to make the platform accessible for users of varied abilities.',
-              'My new filtering system will be **implemented in the platform next quarter**, and it has the potential to be applied **across the entire platform**, beyond the instructor view.',
-              'My final presentation to the development and design teams showed why **accessibility belongs at the start of the design process**: when it’s sidelined, it creates messes to clean up later.',
-            ],
+            type: 'p',
+            text: 'From the audit to the final design, my work kept coming back to three themes: **accessibility**, **functionality** and **discoverability**, designed for a diverse set of users, from people navigating by keyboard or screen reader to instructors quickly scanning for the students who need help. The audit gave the team concrete issues to fix, and walking designers and developers through the design process showed what changes when accessibility is part of the work from the start. Both teams became more open to **building accessibility in right from the beginning** rather than cleaning it up later, and the new filter system, launching next quarter, has the potential to be applied **across the entire platform**.',
           },
         ],
       },
