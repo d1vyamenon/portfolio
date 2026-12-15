@@ -112,9 +112,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   <div className="mt-8 space-y-8">
                     {groupBlocks(section.blocks).map((group, i) =>
                       group.length > 1 ? (
-                        // Consecutive image + notes rows share one height, so the note sets are evenly spaced
-                        // and each image sits centered beside its own notes.
-                        <div key={i} className="grid gap-12 lg:auto-rows-fr lg:gap-16">
+                        // Consecutive image + notes rows share a minimum height, so the note sets sit at an
+                        // even rhythm without the short rows stretching to match the tallest one.
+                        <div key={i} className="grid gap-12 lg:gap-14 [&>*]:lg:min-h-56">
                           {group.map((block, j) => (
                             <CaseStudyBlock key={j} block={block} />
                           ))}

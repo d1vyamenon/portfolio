@@ -32,6 +32,8 @@ export type ImageSlot = {
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
+  /** Tools or methods side by side, each with a one-line note. */
+  | { type: 'tools'; items: { name: string; detail: string }[] }
   | { type: 'stats'; items: { value: string; label: string }[]; caption?: string }
   /** Process steps shown as connected boxes in a row. */
   | { type: 'flow'; items: string[]; note?: string }
@@ -670,7 +672,16 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'I audited **8 core instructor pages**, from the workspace landing page and course set-up to the student overview and insights dashboard. I used **Axe DevTools**, a **screen reader**, **keyboard-only testing** and **zoom testing** to find where the platform falls short of WCAG.',
+            text: 'I audited **8 core instructor pages**, from the workspace landing page and course set-up to the student overview and insights dashboard, to find where the platform falls short of WCAG.',
+          },
+          {
+            type: 'tools',
+            items: [
+              { name: 'Axe DevTools', detail: 'Automated scans for WCAG failures on every page.' },
+              { name: 'Screen reader', detail: 'Checked that labels, alt text and structure made sense when read aloud.' },
+              { name: 'Keyboard-only testing', detail: 'Tried to reach and use every control without a mouse.' },
+              { name: 'Zoom testing', detail: 'Checked that layouts held up when the page was enlarged.' },
+            ],
           },
           {
             type: 'stats',

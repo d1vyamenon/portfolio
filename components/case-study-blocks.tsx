@@ -204,13 +204,28 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         </div>
       )
 
+    case 'tools':
+      return (
+        <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          {block.items.map((tool) => (
+            <div
+              key={tool.name}
+              className="lg:border-l lg:border-foreground/15 lg:pl-8 lg:first:border-l-0 lg:first:pl-0"
+            >
+              <dt className="font-serif text-2xl leading-tight tracking-tight text-accent">{tool.name}</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-pretty text-muted-foreground">{tool.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+
     case 'media-notes': {
       const narrow = Boolean(block.image?.narrow)
       const List = block.numbered ? 'ol' : 'ul'
       return (
         <div
           className={cn(
-            'grid h-full items-center gap-8',
+            'grid items-center gap-8',
             narrow
               ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]'
               : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14',
@@ -299,13 +314,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'prototype':
       return (
         <figure>
-          {/* The live prototype is a desktop page, so it's embedded on larger screens only. */}
-          <div className="hidden overflow-hidden rounded-[1rem] border border-foreground/10 bg-card md:block">
-            <PrototypeEmbed src={block.src} title={block.title} />
-          </div>
-          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             {block.note ? (
-              <span className="text-sm leading-relaxed text-pretty text-muted-foreground">{block.note}</span>
+              <span className="text-lg leading-relaxed text-pretty text-foreground/80">{block.note}</span>
             ) : null}
             <a
               href={block.src}
@@ -318,6 +329,10 @@ export function CaseStudyBlock({ block }: { block: Block }) {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </figcaption>
+          {/* The live prototype is a desktop page, so it's embedded on larger screens only. */}
+          <div className="hidden overflow-hidden rounded-[1rem] border border-foreground/10 bg-card md:block">
+            <PrototypeEmbed src={block.src} title={block.title} />
+          </div>
         </figure>
       )
 
