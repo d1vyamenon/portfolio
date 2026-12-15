@@ -168,7 +168,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       return (
         <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
           {block.items.map((col) => (
-            <div key={col.title} className="border-t border-foreground/15 pt-5">
+            <div key={col.title} className="md:border-l md:border-foreground/15 md:pl-10 md:first:border-l-0 md:first:pl-0">
               <h3 className="font-serif text-2xl">{col.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {col.items.map((item) => (
