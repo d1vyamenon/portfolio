@@ -739,6 +739,7 @@ const projectsChronological: Project[] = [
             type: 'p',
             text: 'Filters kept appearing in my findings: they had icons without alt text, failed contrast, and broke down with a keyboard. Filtering is how instructors find the students and assignments that need attention, yet for keyboard users the filter system was both **inaccessible and inefficient**.',
           },
+          { type: 'subheading', text: 'Issues' },
           {
             type: 'media-notes',
             video: {
@@ -748,7 +749,6 @@ const projectsChronological: Project[] = [
               width: 1600,
               height: 534,
             },
-            title: 'Issues',
             items: [
               'The **focus box changes from filter to filter**, so it’s hard to tell where you are on the page.',
               'Applied filters **squeeze into the drop-down labels**, like “Progress is = 100”, which makes them hard to read and scan.',
