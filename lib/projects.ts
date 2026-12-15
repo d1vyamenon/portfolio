@@ -873,7 +873,6 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'media-notes',
-            reverse: true,
             image: {
               label: 'Scored Pages view with applied filter chips',
               src: '/work/oli-torus/final-scored-pages-filters.jpg',

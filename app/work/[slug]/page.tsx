@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -114,9 +115,20 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       group.length > 1 ? (
                         // Consecutive image + notes rows share a minimum height, so the note sets sit at an
                         // even rhythm without the short rows stretching to match the tallest one.
-                        <div key={i} className="grid gap-12 lg:gap-10 [&>*]:lg:min-h-40">
+                        <div key={i} className="grid gap-10 lg:gap-8">
                           {group.map((block, j) => (
-                            <CaseStudyBlock key={j} block={block} />
+                            <Fragment key={j}>
+                              {j > 0 ? (
+                                // A short rule between the note sets, in the notes column only
+                                <div aria-hidden="true" className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
+                                  <div className="hidden lg:block" />
+                                  <div className="h-px w-16 bg-foreground/25" />
+                                </div>
+                              ) : null}
+                              <div className="lg:min-h-40 lg:[&>*]:h-full">
+                                <CaseStudyBlock block={block} />
+                              </div>
+                            </Fragment>
                           ))}
                         </div>
                       ) : (
