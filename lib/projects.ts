@@ -857,6 +857,7 @@ const projectsChronological: Project[] = [
           { type: 'subheading', text: 'Design Breakdown' },
           {
             type: 'media-notes',
+            reverse: true,
             image: {
               label: 'Final filter pop-up',
               src: '/work/oli-torus/final-filter-popup.jpg',
@@ -872,6 +873,7 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'media-notes',
+            reverse: true,
             image: {
               label: 'Scored Pages view with applied filter chips',
               src: '/work/oli-torus/final-scored-pages-filters.jpg',
