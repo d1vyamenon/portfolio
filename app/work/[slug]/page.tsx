@@ -5,7 +5,18 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { CaseStudyBlock, Rich } from '@/components/case-study-blocks'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { getProject, projects } from '@/lib/projects'
+import { getProject, projects, type Block } from '@/lib/projects'
+
+/** Groups runs of consecutive 'media-notes' blocks; everything else stays on its own. */
+function groupBlocks(blocks: Block[]): Block[][] {
+  const groups: Block[][] = []
+  for (const block of blocks) {
+    const last = groups[groups.length - 1]
+    if (block.type === 'media-notes' && last && last[0].type === 'media-notes') last.push(block)
+    else groups.push([block])
+  }
+  return groups
+}
 
 type PageProps = {
   params: Promise<{ slug: string }>
@@ -99,9 +110,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
                     {section.heading}
                   </h2>
                   <div className="mt-8 space-y-8">
-                    {section.blocks.map((block, i) => (
-                      <CaseStudyBlock key={i} block={block} />
-                    ))}
+                    {groupBlocks(section.blocks).map((group, i) =>
+                      group.length > 1 ? (
+                        // Consecutive image + notes rows share one height, so the note sets are evenly spaced
+                        // and each image sits centered beside its own notes.
+                        <div key={i} className="grid gap-12 lg:auto-rows-fr lg:gap-16">
+                          {group.map((block, j) => (
+                            <CaseStudyBlock key={j} block={block} />
+                          ))}
+                        </div>
+                      ) : (
+                        <CaseStudyBlock key={i} block={group[0]} />
+                      ),
+                    )}
                   </div>
                 </section>
               ))}

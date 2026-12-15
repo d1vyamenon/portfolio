@@ -210,7 +210,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       return (
         <div
           className={cn(
-            'grid items-center gap-8',
+            'grid h-full items-center gap-8',
             narrow
               ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]'
               : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14',
