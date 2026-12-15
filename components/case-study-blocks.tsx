@@ -228,7 +228,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
             'grid items-center gap-8',
             narrow
               ? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-14 lg:grid-cols-[minmax(0,32rem)_minmax(0,1fr)]'
-              : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14',
+              : block.reverse
+                ? 'lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14 [&>*:first-child]:lg:order-2'
+                : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14',
           )}
         >
           {block.video ? (
@@ -314,10 +316,14 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'prototype':
       return (
         <figure>
-          <figcaption className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-            {block.note ? (
-              <span className="text-lg leading-relaxed text-pretty text-foreground/80">{block.note}</span>
-            ) : null}
+          {block.note ? (
+            <figcaption className="mb-5 text-lg leading-relaxed text-pretty text-foreground/80">{block.note}</figcaption>
+          ) : null}
+          {/* The live prototype is a desktop page, so it's embedded on larger screens only. */}
+          <div className="hidden overflow-hidden rounded-[1rem] border border-foreground/10 bg-card md:block">
+            <PrototypeEmbed src={block.src} title={block.title} />
+          </div>
+          <div className="mt-4 flex md:justify-end">
             <a
               href={block.src}
               target="_blank"
@@ -328,10 +334,6 @@ export function CaseStudyBlock({ block }: { block: Block }) {
               <ArrowUpRight className="size-4" aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </a>
-          </figcaption>
-          {/* The live prototype is a desktop page, so it's embedded on larger screens only. */}
-          <div className="hidden overflow-hidden rounded-[1rem] border border-foreground/10 bg-card md:block">
-            <PrototypeEmbed src={block.src} title={block.title} />
           </div>
         </figure>
       )
