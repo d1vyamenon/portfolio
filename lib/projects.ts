@@ -674,6 +674,7 @@ const projectsChronological: Project[] = [
             type: 'p',
             text: 'I audited **8 core instructor pages**, from the workspace landing page and course set-up to the student overview and insights dashboard, to find where the platform falls short of WCAG.',
           },
+          { type: 'subheading', text: 'Tools/Tests' },
           {
             type: 'tools',
             items: [
@@ -681,14 +682,6 @@ const projectsChronological: Project[] = [
               { name: 'Screen reader', detail: 'Checked that labels, alt text and structure made sense when read aloud.' },
               { name: 'Keyboard-only testing', detail: 'Tried to reach and use every control without a mouse.' },
               { name: 'Zoom testing', detail: 'Checked that layouts held up when the page was enlarged.' },
-            ],
-          },
-          {
-            type: 'stats',
-            items: [
-              { value: '8', label: 'core instructor pages audited' },
-              { value: '6', label: 'WCAG success criteria with failures' },
-              { value: '35', label: 'issues found by the accessibility interns, turned into 35 developer tickets' },
             ],
           },
           { type: 'subheading', text: 'Issues compound' },
