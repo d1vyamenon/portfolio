@@ -672,10 +672,6 @@ const projectsChronological: Project[] = [
       {
         heading: 'The Audit',
         blocks: [
-          {
-            type: 'p',
-            text: 'I audited **8 core instructor pages**, from the workspace landing page and course set-up to the student overview and insights dashboard, to find where the platform falls short of WCAG.',
-          },
           { type: 'subheading', text: 'Tools/Tests' },
           {
             type: 'tools',
@@ -744,6 +740,7 @@ const projectsChronological: Project[] = [
           { type: 'subheading', text: 'Issues' },
           {
             type: 'media-notes',
+            reverse: true,
             video: {
               src: '/work/oli-torus/filter-walkthrough.mp4',
               poster: '/work/oli-torus/filter-walkthrough-poster.jpg',
@@ -759,6 +756,7 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'media-notes',
+            reverse: true,
             image: {
               label: 'Annotated view of the original filter bar with a drop-down open',
               src: '/work/oli-torus/filter-annotated-v2.jpg',

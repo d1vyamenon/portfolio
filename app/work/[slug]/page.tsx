@@ -120,9 +120,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
                             <Fragment key={j}>
                               {j > 0 ? (
                                 // A short rule between the note sets, in the notes column only
-                                <div aria-hidden="true" className="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
-                                  <div className="hidden lg:block" />
-                                  <div className="h-px w-16 bg-foreground/25" />
+                                <div
+                                  aria-hidden="true"
+                                  className={
+                                    block.type === 'media-notes' && block.reverse
+                                      ? 'grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14'
+                                      : 'grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14'
+                                  }
+                                >
+                                  {block.type === 'media-notes' && block.reverse ? (
+                                    <div className="h-px w-16 bg-foreground/25" />
+                                  ) : (
+                                    <>
+                                      <div className="hidden lg:block" />
+                                      <div className="h-px w-16 bg-foreground/25" />
+                                    </>
+                                  )}
                                 </div>
                               ) : null}
                               <div className="lg:min-h-40 lg:[&>*]:h-full">
