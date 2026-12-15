@@ -900,7 +900,7 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'From the audit to the final design, my work kept coming back to three themes: **accessibility**, **functionality** and **discoverability**, designed for a diverse set of users, from people navigating by keyboard or screen reader to instructors quickly scanning for the students who need help. The audit gave the team concrete issues to fix, and walking designers and developers through the design process showed what changes when accessibility is part of the work from the start. Both teams became more open to **building accessibility in right from the beginning** rather than cleaning it up later, and the new filter system, launching next quarter, has the potential to be applied **across the entire platform**.',
+            text: 'From the audit to the final design, my work kept coming back to three themes: **accessibility, usability, and discoverability**. I designed for a diverse set of users, from people navigating by keyboard or screen reader to instructors quickly scanning for the students who need help. The audit gave the team **concrete issues to address**, and by walking designers and developers through the design process, I showed what is achievable when accessibility is part of the work from the start. Both teams became more open to building accessibility in right from the beginning rather than cleaning it up later, and the new filter system, launching next quarter, has the potential to be applied across the entire platform.',
           },
         ],
       },
