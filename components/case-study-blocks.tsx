@@ -99,9 +99,9 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'stats':
       return (
         <figure>
-          <dl className={cn('grid gap-x-10 gap-y-6 sm:grid-cols-2', block.items.length === 3 && 'lg:grid-cols-3')}>
+          <dl className={cn('grid gap-x-8 gap-y-6', block.items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2')}>
             {block.items.map((stat) => (
-              <div key={stat.label} className="flex items-center gap-4 border-t border-foreground/15 pt-4">
+              <div key={stat.label} className="flex items-center gap-4 sm:border-l sm:border-foreground/15 sm:pl-8 sm:first:border-l-0 sm:first:pl-0">
                 <dt className="sr-only">{stat.label}</dt>
                 <dd className="contents">
                   <span className="shrink-0 font-serif text-4xl font-normal tracking-tight text-accent">{stat.value}</span>
@@ -275,9 +275,12 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'findings':
       // Compact two-column list: criterion and reach on one line, then the issue in a sentence.
       return (
-        <ul className="grid gap-x-10 border-t border-foreground/10 md:grid-cols-2">
+        <ul className="grid gap-x-10 border-y border-foreground/10 md:grid-cols-2">
           {block.items.map((f) => (
-            <li key={f.code + f.title} className="border-b border-foreground/10 py-4">
+            <li
+              key={f.code + f.title}
+              className="border-t border-foreground/10 py-4 first:border-t-0 md:[&:nth-child(2)]:border-t-0"
+            >
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="text-xs font-semibold tracking-[0.08em] text-accent uppercase">
                   WCAG {f.code}
