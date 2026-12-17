@@ -84,7 +84,7 @@ export function CaseStudiesMenu({ onBanner, active }: { onBanner: boolean; activ
         )}
       >
         <span className="sm:hidden">Work</span>
-        <span className="hidden sm:inline">Case studies</span>
+        <span className="hidden sm:inline">Case Studies</span>
         <ChevronDown className={cn('size-4 transition-transform', open && 'rotate-180')} aria-hidden="true" />
       </button>
 
@@ -127,7 +127,7 @@ export function CaseStudiesMenu({ onBanner, active }: { onBanner: boolean; activ
             <p className="border-b border-foreground/10 px-3 pt-2 pb-3 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
               {current.label}
             </p>
-            <ul className="pt-1">
+            <ul className="pt-1 pb-1">
               {current.items.map((item) =>
                 item.comingSoon ? (
                   <li key={item.slug} className="px-3 py-2.5">
@@ -149,13 +149,6 @@ export function CaseStudiesMenu({ onBanner, active }: { onBanner: boolean; activ
                 ),
               )}
             </ul>
-            <Link
-              href="/#journey"
-              className="mx-3 mt-2 mb-2 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-foreground"
-            >
-              See the whole journey
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </div>

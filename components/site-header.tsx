@@ -3,16 +3,14 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { site } from '@/lib/site'
-import { withBase } from '@/lib/base-path'
 import { CaseStudiesMenu } from '@/components/case-studies-menu'
 
 const links = [
   { href: '/playground', label: 'Playground', match: (p: string) => p.startsWith('/playground'), hideOnPhone: false },
-  { href: '/about', label: 'About', match: (p: string) => p.startsWith('/about'), hideOnPhone: false },
   { href: '/#contact', label: 'Contact', match: () => false, hideOnPhone: true },
+  { href: '/about', label: 'About Me', match: (p: string) => p.startsWith('/about'), hideOnPhone: false },
 ]
 
 /**
@@ -97,20 +95,6 @@ export function SiteHeader({ bannerId }: { bannerId?: string }) {
               )
             })}
           </ul>
-          <a
-            href={withBase(site.resume)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={cn(
-              'hidden items-center gap-1 rounded-full border px-4 py-1.5 text-[0.95rem] font-medium transition-colors sm:inline-flex',
-              onBanner
-                ? 'border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary'
-                : 'border-accent text-accent hover:bg-accent hover:text-accent-foreground',
-            )}
-          >
-            Resume
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
         </nav>
       </div>
     </header>
