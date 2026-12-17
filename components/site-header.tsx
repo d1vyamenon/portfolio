@@ -7,11 +7,12 @@ import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { site } from '@/lib/site'
 import { withBase } from '@/lib/base-path'
+import { CaseStudiesMenu } from '@/components/case-studies-menu'
 
 const links = [
-  { href: '/#journey', label: 'Work', match: (p: string) => p === '/' || p.startsWith('/work') },
-  { href: '/about', label: 'About', match: (p: string) => p.startsWith('/about') },
-  { href: '/#contact', label: 'Contact', match: () => false },
+  { href: '/playground', label: 'Playground', match: (p: string) => p.startsWith('/playground'), hideOnPhone: false },
+  { href: '/about', label: 'About', match: (p: string) => p.startsWith('/about'), hideOnPhone: false },
+  { href: '/#contact', label: 'Contact', match: () => false, hideOnPhone: true },
 ]
 
 /**
@@ -65,12 +66,15 @@ export function SiteHeader({ bannerId }: { bannerId?: string }) {
           <span className="hidden sm:inline">{site.name}</span>
         </Link>
 
-        <nav aria-label="Main" className="flex items-center gap-5 sm:gap-8">
-          <ul className="flex items-center gap-5 sm:gap-8">
+        <nav aria-label="Main" className="flex items-center gap-4 sm:gap-8">
+          <ul className="flex items-center gap-4 sm:gap-8">
+            <li>
+              <CaseStudiesMenu onBanner={onBanner} active={pathname.startsWith('/work')} />
+            </li>
             {links.map((link) => {
               const active = link.match(pathname)
               return (
-                <li key={link.label}>
+                <li key={link.label} className={cn(link.hideOnPhone && 'hidden sm:block')}>
                   <Link
                     href={link.href}
                     aria-current={active ? 'page' : undefined}

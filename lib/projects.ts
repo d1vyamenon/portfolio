@@ -909,6 +909,22 @@ const projectsChronological: Project[] = [
 /** Most recent first: the order of the homepage journey and the case study prev/next links. */
 export const projects: Project[] = [...projectsChronological].reverse()
 
+/** Projects shown on the homepage and in the menu before their case studies are ready. */
+export const upcomingProjects = [
+  {
+  slug: 'ai-emotional-support',
+  title: 'AI & Emotional Support',
+  org: 'Carnegie Mellon · Team project',
+  kind: 'research' as const,
+  role: 'UX Researcher',
+  timeline: 'Fall 2026',
+  summary:
+    'Researching how people turn to AI versus traditional therapeutic support during emotional distress, and how AI could act as a bridge toward professional care.',
+  skills: [],
+  comingSoon: true,
+  },
+]
+
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug)
 }
