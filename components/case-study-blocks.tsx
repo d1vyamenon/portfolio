@@ -365,7 +365,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
           {block.label ? (
             <figcaption className="mb-3 text-xs font-semibold tracking-[0.12em] text-accent uppercase">{block.label}</figcaption>
           ) : null}
-          <p className="font-serif text-3xl leading-tight tracking-tight text-balance text-foreground md:text-4xl">
+          <p className="font-serif text-3xl leading-tight tracking-tight text-pretty text-foreground md:text-4xl">
             {block.text}
           </p>
         </figure>
