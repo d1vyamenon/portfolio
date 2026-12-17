@@ -683,8 +683,8 @@ const projectsChronological: Project[] = [
     cover: { icon: 'interviews', tone: 'plum' },
     band: { title: 'AI See A Therapist', subtitle: 'AI & Mental Health Research' },
     overview: [
-      'People increasingly turn to AI chatbots when they’re stressed, but the support they get is often **generic, overly validating and overwhelming**. As **project manager and UX researcher** on a team of five in Carnegie Mellon’s MHCI program, I set out to understand **where AI emotional support falls short**, and how it could point people toward the help they actually need.',
-      'We started with a **usability test of Headspace’s AI companion, Ebb**, reframed the problem, then ran a **3-day diary study with 10 participants** using ChatGPT, followed by interviews and affinity mapping. Six insights led us to one direction: **AI as a bridge toward professional care, not the source of emotional support.**',
+      'For reasons ranging from societal pressure to financial constraints, people are increasingly turning to AI chatbots in moments of emotional distress. However, the support they receive is often **generic, overly validating, and overwhelming in length**. As **project manager and UX researcher** on a team of five in Carnegie Mellon’s MHCI program, I set out to understand **where AI emotional support falls short**, and how AI could instead be used to **point people toward the help they need**.',
+      'To answer this, our team began with a **usability test of Headspace’s AI companion, Ebb**. Using what we found, we reframed the problem, then ran a **3-day diary study with 10 participants** using ChatGPT. We analyzed what we gathered to form six insights that led us to a new direction: **AI as a bridge toward professional care, not the source of emotional support.**',
     ],
     sections: [
       {
@@ -692,7 +692,7 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'AI chatbots are increasingly used for emotional support, yet the **generic and overly validating** nature of their responses can overwhelm users and isn’t suited to their **underlying emotional needs**. We wanted to understand what makes AI support feel helpful, where it breaks down, and whether it ever points people toward a person.',
+            text: 'AI chatbots are increasingly used for emotional support, yet the **generic and overly validating** nature of their responses can overwhelm users and isn’t suited to their **underlying emotional needs**. We wanted to understand what makes AI support feel helpful, where it breaks down, and whether it ever points people toward seeking support from **another person or a professional**.',
           },
         ],
       },
@@ -737,43 +737,33 @@ const projectsChronological: Project[] = [
         heading: 'Diary Study',
         blocks: [
           {
-            type: 'stats',
-            items: [
-              { value: '10', label: 'participants, students and working professionals' },
-              { value: '3', label: 'days of up to 10-minute ChatGPT conversations' },
-              { value: '1', label: 'follow-up interview with each participant' },
-            ],
+            type: 'p',
+            text: 'To watch AI support play out over time, we gave each of our **10 participants** a **hypothetical school or workplace crisis** and asked them to talk to ChatGPT about it **once a day for 3 days**, then **journal** how it felt. Each day’s reminder asked for something different: **how overwhelmed they felt**, a **step-by-step plan**, or **immediate emotional support**, in a different order for each person. A final interview walked back through their chats and journals. We wanted to understand the practical side of **how people use AI for emotional support**, and the **constraints and benefits** they noticed along the way.',
+          },
+        ],
+      },
+      {
+        heading: 'Findings',
+        blocks: [
+          { type: 'subheading', text: 'Affinity Map' },
+          {
+            type: 'p',
+            text: 'We combed through every interview and journal and wrote **interpretation notes**, then brought those notes into an **affinity map** to surface the overarching themes. Across participants we found a mix of positive, neutral, and negative experiences that fell under two main themes: **AI addressing emotional depth and consequences**, and **AI addressing next steps and potential solutions**.',
+          },
+          {
+            type: 'image',
+            label: 'Affinity diagram',
+            src: '/work/ai-see-a-therapist/affinity.jpg',
+            alt: 'Affinity diagram: individual notes grouped into six clusters under two themes, Address Emotional Depth and Consequences, and Address Next Steps and Potential Solutions.',
+            width: 2000,
+            height: 1232,
+            centered: true,
           },
           {
             type: 'p',
-            text: 'To watch AI support play out over time, we gave each participant a **hypothetical school or workplace crisis** and asked them to talk to ChatGPT about it once a day, then **journal** how it felt. Each day’s reminder asked for something different: **how overwhelmed they felt**, a **step-by-step plan**, or **immediate emotional support**, in a different order for each person. A final interview walked back through their chats and journals.',
+            text: 'Users appreciated that AI often **targeted the core problem** behind their stress, either advising them on how to resolve it or offering to resolve it for them, such as by completing the assignment. However, they noticed its **emotional support was minimal**, mostly generic advice or very lengthy responses. They did find merit in responses that **mirrored human emotional intelligence**, such as breathing exercises, empathetic statements, and reassuring words.',
           },
-        ],
-      },
-      {
-        heading: 'Affinity Mapping Findings',
-        blocks: [
-          {
-            type: 'media-notes',
-            reverse: true,
-            image: {
-              label: 'Affinity diagram',
-              src: '/work/ai-see-a-therapist/affinity.jpg',
-              alt: 'Affinity diagram: individual notes grouped into six clusters under two themes, Address Emotional Depth and Consequences, and Address Next Steps and Potential Solutions.',
-              width: 2000,
-              height: 1232,
-            },
-            items: [
-              'We wrote **interpretation notes** from every journal and interview.',
-              'We clustered them bottom-up into **six clusters**, like “AI giving poor and long responses” and “AI provides actionable advice.”',
-              'Two themes emerged: how AI handles **emotional depth**, and how it handles **next steps**.',
-            ],
-          },
-        ],
-      },
-      {
-        heading: 'Insights',
-        blocks: [
+          { type: 'subheading', text: 'Insights' },
           {
             type: 'insights',
             items: [
@@ -819,6 +809,7 @@ const projectsChronological: Project[] = [
             type: 'statement',
             text: 'Use AI as a bridge toward professional care, not as the source of emotional support.',
           },
+          { type: 'subheading', text: 'How do we achieve this?' },
           {
             type: 'cards',
             items: [
