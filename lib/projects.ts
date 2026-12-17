@@ -674,8 +674,8 @@ const projectsChronological: Project[] = [
     summary:
       'Researching how people turn to AI chatbots for emotional support, where that support falls short, and how AI could act as a bridge toward professional care.',
     tags: ['Contextual inquiry', 'Diary study', 'Affinity diagramming'],
-    skills: ['Usability Testing', 'Diary Studies', 'User Interviews', 'Affinity Diagramming'],
-    tools: ['Headspace (Ebb)', 'ChatGPT', 'FigJam', 'Zoom', 'Google Docs'],
+    skills: ['Contextual Inquiries', 'Usability Testing', 'Diary Studies', 'User Interviews', 'Affinity Diagramming', 'Data Synthesis'],
+    tools: ['Figma', 'FigJam', 'Miro', 'Claude', 'Gemini', 'Google Suite'],
     image: '/projects/cmu-hcii.png',
     imageAlt: 'Carnegie Mellon Human-Computer Interaction Institute logo',
     cover: { icon: 'interviews', tone: 'plum' },
