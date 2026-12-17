@@ -652,7 +652,7 @@ const projectsChronological: Project[] = [
   },
   {
     slug: 'oli-torus-accessibility',
-    title: 'Torus Accessibility',
+    title: 'Accessible Filters',
     org: 'OLI · Torus',
     role: 'UX Accessibility Intern',
     year: '2026',
