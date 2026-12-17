@@ -729,7 +729,6 @@ const projectsChronological: Project[] = [
           {
             type: 'statement',
             quote: true,
-            label: 'Our how might we statement',
             text: 'How might we help people obtain the mental support they require, while encouraging a transition to the human practitioner most applicable to their needs?',
           },
         ],

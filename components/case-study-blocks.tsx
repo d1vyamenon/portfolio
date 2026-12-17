@@ -135,9 +135,15 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       return (
         <div className={cn('grid gap-x-10 gap-y-8', block.items.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {block.items.map((card) => (
-            <div key={card.title} className="border-t border-foreground/15 pt-5">
+            <div
+              key={card.title}
+              className={cn(
+                'min-w-0 md:border-l md:border-foreground/15 md:pl-10 md:first:border-l-0 md:first:pl-0',
+                block.items.length === 4 && 'md:[&:nth-child(odd)]:border-l-0 md:[&:nth-child(odd)]:pl-0',
+              )}
+            >
               <h3 className="font-serif text-2xl">{card.title}</h3>
-              <p className="mt-3 leading-relaxed text-pretty text-foreground/75">
+              <p className="mt-3 leading-relaxed text-pretty text-foreground">
                 <Rich text={card.text} />
               </p>
             </div>
@@ -342,13 +348,10 @@ export function CaseStudyBlock({ block }: { block: Block }) {
 
     case 'statement':
       if (block.quote) {
-        // Set like a pull quote: centered, large, with a maroon opening mark.
+        // Set like a pull quote: centered and large.
         return (
           <figure className="mx-auto max-w-4xl py-6 text-center md:py-10">
-            <span aria-hidden="true" className="block font-serif text-7xl leading-none text-accent md:text-8xl">
-              “
-            </span>
-            <blockquote className="-mt-4 font-serif text-3xl leading-snug tracking-tight text-balance text-foreground md:-mt-6 md:text-[2.75rem] md:leading-tight">
+            <blockquote className="font-serif text-3xl leading-snug tracking-tight text-balance text-foreground md:text-[2.75rem] md:leading-tight">
               {block.text}
             </blockquote>
             {block.label ? (
@@ -362,7 +365,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
           {block.label ? (
             <figcaption className="mb-3 text-xs font-semibold tracking-[0.12em] text-accent uppercase">{block.label}</figcaption>
           ) : null}
-          <p className="max-w-5xl font-serif text-3xl leading-tight tracking-tight text-balance text-accent md:text-4xl">
+          <p className="font-serif text-3xl leading-tight tracking-tight text-balance text-foreground md:text-4xl">
             {block.text}
           </p>
         </figure>
@@ -371,15 +374,12 @@ export function CaseStudyBlock({ block }: { block: Block }) {
     case 'insights':
       return (
         <ol className="grid gap-x-12 border-y border-foreground/15 md:grid-cols-2">
-          {block.items.map((item, i) => (
+          {block.items.map((item) => (
             <li
               key={item.title}
               className="border-t border-foreground/15 py-7 first:border-t-0 md:[&:nth-child(2)]:border-t-0"
             >
-              <span aria-hidden="true" className="font-serif text-lg text-accent">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <h3 className="mt-1 font-serif text-2xl leading-snug tracking-tight text-balance md:text-[1.75rem]">
+              <h3 className="font-serif text-2xl leading-snug tracking-tight text-balance md:text-[1.75rem]">
                 {item.title}
               </h3>
               {item.evidence ? <p className="mt-3 leading-relaxed text-pretty text-foreground/80">{item.evidence}</p> : null}
