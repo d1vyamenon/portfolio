@@ -7,6 +7,8 @@ import { useInView } from '@/hooks/use-in-view'
 type HeroTrailProps = {
   /** id of the element the trail starts from (the "View my journey" button). */
   anchorId: string
+  /** Height classes for the trail area. */
+  className?: string
 }
 
 type Geometry = { width: number; height: number; startX: number; offsetTop: number }
@@ -16,7 +18,7 @@ type Geometry = { width: number; height: number; startX: number; offsetTop: numb
  * and lands on the first project's image column (25% across), where the journey begins.
  * It's drawn in pixels, measured at runtime, so the start always sits under the button.
  */
-export function HeroTrail({ anchorId }: HeroTrailProps) {
+export function HeroTrail({ anchorId, className }: HeroTrailProps) {
   const { ref, inView } = useInView<HTMLDivElement>(0.2)
   const maskId = useId()
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -68,7 +70,7 @@ export function HeroTrail({ anchorId }: HeroTrailProps) {
         ref.current = node
       }}
       aria-hidden="true"
-      className="relative h-48 w-full md:h-72"
+      className={cn('relative h-48 w-full md:h-72', className)}
     >
       {geo ? (
         <>

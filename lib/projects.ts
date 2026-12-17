@@ -98,6 +98,8 @@ export type Project = {
   imageStyle?: 'logo' | 'tile'
   /** Name used in the homepage placeholder and default alt text. Defaults to `org`. */
   logoName?: string
+  /** Kind of work, shown as a label on the homepage. Defaults to 'design'. */
+  kind?: 'design' | 'research'
   /** Big title and subtitle in the case study's colored header band. */
   band: { title: string; subtitle?: string }
   /** One paragraph, or several. */
@@ -577,6 +579,7 @@ const projectsChronological: Project[] = [
     slug: 'epam-enterprise-ai',
     title: 'Enterprise AI Adoption',
     org: 'EPAM Systems',
+    kind: 'research',
     role: 'UX Research Associate',
     year: '2026',
     timeline: 'Apr – Jul 2026',
