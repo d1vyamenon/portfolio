@@ -102,6 +102,8 @@ export type Project = {
   imageStyle?: 'logo' | 'tile'
   /** Name used in the homepage placeholder and default alt text. Defaults to `org`. */
   logoName?: string
+  /** Teammates, credited in the case study header with links to their profiles. */
+  team?: { name: string; href?: string }[]
   /** Kind of work, shown as a label on the homepage. Defaults to 'design'. */
   kind?: 'design' | 'research' | 'brand'
   /** Big title and subtitle in the case study's colored header band. */
@@ -659,10 +661,16 @@ const projectsChronological: Project[] = [
     title: 'AI See A Therapist',
     org: 'Carnegie Mellon · Team project',
     kind: 'research',
-    role: 'UX Researcher',
+    role: 'Project Manager & UX Researcher',
     year: '2026',
-    timeline: 'Fall 2026',
-    stamp: 'Fall 2026',
+    timeline: 'Sep – Dec 2026',
+    stamp: 'Sep — Dec 2026',
+    team: [
+      { name: 'Libby Divers', href: 'https://www.linkedin.com/in/libby-divers/' },
+      { name: 'Aymeric Foyer', href: 'https://www.linkedin.com/in/aymeric-foyer/' },
+      { name: 'Makaela Jarnagin', href: 'https://www.linkedin.com/in/makaelajarnagin/' },
+      { name: 'Katherine Kuang', href: 'https://www.linkedin.com/in/katherine-kuang/' },
+    ],
     summary:
       'Researching how people turn to AI chatbots for emotional support, where that support falls short, and how AI could act as a bridge toward professional care.',
     tags: ['Contextual inquiry', 'Diary study', 'Affinity diagramming'],
@@ -673,7 +681,7 @@ const projectsChronological: Project[] = [
     cover: { icon: 'interviews', tone: 'plum' },
     band: { title: 'AI See A Therapist', subtitle: 'AI & Mental Health Research' },
     overview: [
-      'People increasingly turn to AI chatbots when they’re stressed, but the support they get is often **generic, overly validating and overwhelming**. With a team of five in Carnegie Mellon’s MHCI program, I set out to understand **where AI emotional support falls short**, and how it could point people toward the help they actually need.',
+      'People increasingly turn to AI chatbots when they’re stressed, but the support they get is often **generic, overly validating and overwhelming**. As **project manager and UX researcher** on a team of five in Carnegie Mellon’s MHCI program, I set out to understand **where AI emotional support falls short**, and how it could point people toward the help they actually need.',
       'We started with a **usability test of Headspace’s AI companion, Ebb**, reframed the problem, then ran a **3-day diary study with 10 participants** using ChatGPT, followed by interviews and affinity mapping. Six insights led us to one direction: **AI as a bridge toward professional care, not the source of emotional support.**',
     ],
     sections: [

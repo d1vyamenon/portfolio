@@ -85,6 +85,31 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       <dd className="mt-1.5 text-lg leading-snug text-pretty">{d.values.join(', ')}</dd>
                     </div>
                   ))}
+                  {project.team?.length ? (
+                    <div>
+                      <dt className="text-sm font-semibold tracking-[0.14em] text-primary-foreground/70 uppercase">Team</dt>
+                      <dd className="mt-1.5 text-lg leading-snug text-pretty">
+                        {project.team.map((member, i) => (
+                          <span key={member.name}>
+                            {member.href ? (
+                              <a
+                                href={member.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-primary-foreground/40 underline-offset-4 transition-colors hover:decoration-primary-foreground"
+                              >
+                                {member.name}
+                                <span className="sr-only"> on LinkedIn (opens in a new tab)</span>
+                              </a>
+                            ) : (
+                              member.name
+                            )}
+                            {i < project.team!.length - 1 ? ', ' : ''}
+                          </span>
+                        ))}
+                      </dd>
+                    </div>
+                  ) : null}
                 </dl>
               </div>
 
