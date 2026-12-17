@@ -50,15 +50,6 @@ export function JourneyConnector({ from, to, label, className }: JourneyConnecto
           strokeDasharray="1 8"
         />
       </svg>
-      <span
-        style={markerStyle}
-        className={cn(
-          'absolute top-1/2 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-accent bg-background transition-all delay-500 duration-500 motion-reduce:transition-none',
-          inView ? 'scale-100 opacity-100' : 'scale-50 opacity-0',
-        )}
-      >
-        <span className="size-2 rounded-full bg-accent" />
-      </span>
       {label ? (
         <span
           style={markerStyle}

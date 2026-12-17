@@ -99,7 +99,7 @@ export type Project = {
   /** Name used in the homepage placeholder and default alt text. Defaults to `org`. */
   logoName?: string
   /** Kind of work, shown as a label on the homepage. Defaults to 'design'. */
-  kind?: 'design' | 'research'
+  kind?: 'design' | 'research' | 'brand'
   /** Big title and subtitle in the case study's colored header band. */
   band: { title: string; subtitle?: string }
   /** One paragraph, or several. */
@@ -226,6 +226,7 @@ const projectsChronological: Project[] = [
     slug: 'amg-invest',
     title: 'AMG Invest',
     org: 'AMG Invest',
+    kind: 'brand',
     role: 'UI/UX Consultant Intern',
     year: '2024 – 25',
     timeline: 'Aug 2024 – Apr 2025',

@@ -1,6 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
-import { ArrowDown, Camera } from 'lucide-react'
+import { Camera } from 'lucide-react'
 import { HeroTrail } from '@/components/hero-trail'
 import { site } from '@/lib/site'
 import { withBase } from '@/lib/base-path'
@@ -41,16 +40,14 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="site-container pt-16 md:pt-24">
       <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p className="mb-6 flex items-center gap-3 text-sm font-medium tracking-[0.12em] text-accent uppercase">
-            <span aria-hidden="true" className="h-px w-8 bg-accent/60" />
+          <p className="mb-6 text-sm font-medium tracking-[0.12em] text-accent uppercase">
             Product Designer &amp; UX Researcher
           </p>
           <h1
             id="hero-title"
             className="font-serif text-6xl leading-[0.95] font-normal tracking-tight text-balance sm:text-7xl md:text-8xl xl:text-9xl"
           >
-            {'Hi, I’m '}
-            <span className="text-accent italic">Divya</span>
+            Hi, I’m Divya!
           </h1>
           <p className="mt-8 max-w-2xl text-xl leading-snug text-balance md:text-2xl">
             Bridging human cognition and intuitive interaction.
@@ -58,22 +55,29 @@ export function Hero() {
           <p className="mt-3 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
             I apply HCI principles and thoughtful UI design to make complex technology feel second nature.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              id="view-journey"
-              href="#journey"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-            >
+          <a
+            href="#journey"
+            className="group mt-9 inline-flex items-end gap-2 text-lg font-medium text-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none md:text-xl"
+          >
+            <span className="underline decoration-accent/30 underline-offset-[6px] transition-colors group-hover:decoration-accent">
               View my journey
-              <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-            </a>
-            <Link
-              href="/about"
-              className="inline-flex items-center rounded-full bg-card px-6 py-3 font-medium transition-colors hover:bg-muted"
+            </span>
+            {/* The arrow runs right, then turns down into the start of the trail. */}
+            <svg
+              id="view-journey"
+              viewBox="0 0 40 32"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="h-8 w-10 translate-y-6"
             >
-              About me
-            </Link>
-          </div>
+              <path d="M2 4h10a8 8 0 0 1 8 8v18" />
+              <path d="M14 25l6 6 6-6" />
+            </svg>
+          </a>
         </div>
 
         <HeroPhoto />

@@ -108,16 +108,6 @@ export function HeroTrail({ anchorId, className, end = 0.25 }: HeroTrailProps) {
             />
           </svg>
 
-          {/* Arrival marker where the first project begins */}
-          <span
-            style={{ left: endX }}
-            className={cn(
-              'absolute bottom-0 flex size-6 -translate-x-1/2 translate-y-1/2 items-center justify-center rounded-full border-2 border-accent bg-background transition-all delay-[1800ms] duration-500 motion-reduce:transition-none',
-              inView ? 'scale-100 opacity-100' : 'scale-50 opacity-0',
-            )}
-          >
-            <span className="size-2 rounded-full bg-accent" />
-          </span>
         </>
       ) : null}
     </div>

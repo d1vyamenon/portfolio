@@ -1,6 +1,7 @@
 import { ArrowUpRight, FileText, Mail } from 'lucide-react'
 import { site } from '@/lib/site'
 import { withBase } from '@/lib/base-path'
+import { TrailLoop } from '@/components/trail-loop'
 
 // lucide-react 1.x no longer ships brand logos, so the LinkedIn mark is drawn here.
 function LinkedinIcon({ className }: { className?: string }) {
@@ -32,44 +33,48 @@ export function SiteFooter({ showContact = true }: SiteFooterProps) {
   return (
     <footer id="contact" className="site-container scroll-mt-24 pt-16 pb-10">
       {showContact ? (
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 rounded-[1rem] bg-primary px-6 py-12 text-primary-foreground md:px-14 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+        // No fill: just a thin outline, with the journey's dotted trail looping around it.
+        <TrailLoop
+          lead={64}
+          className="grid grid-cols-[minmax(0,1fr)] gap-10 rounded-[1rem] border border-foreground/15 px-6 py-12 md:px-14 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
+        >
           <div>
-            <p className="text-xs font-medium tracking-[0.12em] text-primary-foreground/80 uppercase">Next stop</p>
+            <p className="text-xs font-medium tracking-[0.12em] text-accent uppercase">Next stop</p>
             <h2 className="mt-4 font-serif text-6xl leading-[0.95] font-normal tracking-tight text-balance md:text-8xl">
-              Let’s <span className="italic">chat</span>
+              Let’s <span className="text-accent italic">chat</span>
             </h2>
-            <p className="mt-5 max-w-md leading-relaxed text-pretty text-primary-foreground/85 md:text-lg">
+            <p className="mt-5 max-w-md leading-relaxed text-pretty text-foreground/80 md:text-lg">
               I’m looking for my place in UX research and product design. I’d love to hear about you and your team.
             </p>
           </div>
 
           {/* Contact options as big, easy-to-hit rows */}
-          <ul className="divide-y divide-primary-foreground/20 border-y border-primary-foreground/20">
+          <ul className="divide-y divide-foreground/15 border-y border-foreground/15">
             {contactLinks.map(({ label, value, href, icon: Icon, external }) => (
               <li key={label}>
                 <a
                   href={href}
                   {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group flex items-center gap-4 py-5 focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-4 focus-visible:ring-offset-primary focus-visible:outline-none md:gap-5 md:py-6"
+                  className="group flex items-center gap-4 py-5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none md:gap-5 md:py-6"
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-foreground/10 transition-colors group-hover:bg-primary-foreground group-hover:text-primary">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full border border-accent/30 text-accent transition-colors group-hover:bg-accent group-hover:text-primary-foreground">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-medium tracking-[0.12em] text-primary-foreground/80 uppercase">
+                    <span className="block text-xs font-medium tracking-[0.12em] text-muted-foreground uppercase">
                       {label}
                     </span>
                     <span className="mt-0.5 block font-serif text-xl [overflow-wrap:anywhere] sm:text-2xl md:text-3xl">{value}</span>
                   </span>
                   <ArrowUpRight
-                    className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="size-5 shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"
                   />
                 </a>
               </li>
             ))}
           </ul>
-        </div>
+        </TrailLoop>
       ) : null}
       <div
         className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-xs font-medium tracking-wider text-muted-foreground uppercase ${showContact ? 'mt-8' : 'border-t border-border pt-8'}`}
