@@ -38,8 +38,8 @@ function buildPath(W: number, H: number, from: number, to: number, variant: Conn
     case 'loop':
       return [start, toMid, loop(mx, 52 * k), fromMid(mx + dir * 0.6 * 52 * k)].join(' ')
     case 'double-loop': {
-      const r = 36 * k
-      const step = dir * r * 0.6
+      const r = 44 * k
+      const step = dir * r * 1.1
       return [start, toMid, loop(mx, r), loop(mx + step, r * 0.85), fromMid(mx + step + dir * 0.6 * r * 0.85)].join(' ')
     }
     case 'wave': {
