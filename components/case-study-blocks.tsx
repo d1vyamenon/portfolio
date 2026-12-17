@@ -359,6 +359,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
             <blockquote className="font-serif text-3xl leading-snug tracking-tight text-balance text-foreground md:text-[2.75rem] md:leading-tight">
               {block.text}
             </blockquote>
+            <span aria-hidden="true" className="mx-auto mt-8 block h-0.5 w-16 rounded-full bg-accent" />
             {block.label ? (
               <figcaption className="mt-6 text-xs font-semibold tracking-[0.14em] text-accent uppercase">{block.label}</figcaption>
             ) : null}
