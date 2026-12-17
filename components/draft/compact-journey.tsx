@@ -105,7 +105,7 @@ export function CompactJourney({ stops }: { stops: Stop[] }) {
   const x = (i: number) => (i % 2 === 0 ? 8 : 38)
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="site-container scroll-mt-24">
+    <section id="journey" aria-labelledby="journey-title" className="site-container scroll-mt-24 pt-6">
       <h2 id="journey-title" className="sr-only">
         Selected projects, most recent first
       </h2>
