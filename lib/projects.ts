@@ -27,6 +27,8 @@ export type ImageSlot = {
   caption?: string
   /** Show the image narrower than the text column (useful for tall photos). */
   narrow?: boolean
+  /** Center the image at a comfortable reading width (e.g. a poster). */
+  centered?: boolean
 }
 
 export type Block =
@@ -66,7 +68,7 @@ export type Block =
       numbered?: boolean
     }
   /** A single key statement, set large, e.g. a "how might we" question. */
-  | { type: 'statement'; label?: string; text: string }
+  | { type: 'statement'; label?: string; text: string; /** Center it like a pull quote. */ quote?: boolean }
   /** Research insights: a numbered headline, a supporting number or note, and one participant quote. */
   | { type: 'insights'; items: { title: string; evidence?: string; quote?: string; source?: string }[] }
   /** A silent, looping screen recording. Click to pause. */
@@ -695,7 +697,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Starting Point: Testing Ebb',
+        heading: 'Contextual Inquiry',
         blocks: [
           {
             type: 'p',
@@ -711,7 +713,7 @@ const projectsChronological: Project[] = [
               width: 2000,
               height: 824,
             },
-            title: 'What the wall showed',
+            title: 'Findings',
             items: [
               'We **walked the wall** of findings from background research, data analysis and the Ebb tests to find the biggest pain points.',
               'Ebb’s advice felt **overly generic**, and it **echoed users back** to themselves repetitively.',
@@ -726,7 +728,8 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'statement',
-            label: 'How might we',
+            quote: true,
+            label: 'Our how might we statement',
             text: 'How might we help people obtain the mental support they require, while encouraging a transition to the human practitioner most applicable to their needs?',
           },
         ],
@@ -749,7 +752,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Synthesis',
+        heading: 'Affinity Mapping Findings',
         blocks: [
           {
             type: 'media-notes',
@@ -770,7 +773,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'What We Learned',
+        heading: 'Insights',
         blocks: [
           {
             type: 'insights',
@@ -811,28 +814,42 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Recommendations',
+        heading: 'Solution',
         blocks: [
           {
             type: 'statement',
             text: 'Use AI as a bridge toward professional care, not as the source of emotional support.',
           },
           {
-            type: 'media-notes',
-            reverse: true,
-            image: {
-              label: 'Concept: establishing trust',
-              src: '/work/ai-see-a-therapist/concept-chat.jpg',
-              alt: 'Concept chat screen: a “Before we start” note says I’m an AI, not a therapist, then after the user shares a stressor, the AI asks what would help most right now with three choices: Just let me vent, Help me calm down first, Help me make a plan.',
-              width: 1100,
-              height: 1548,
-              narrow: true,
-            },
+            type: 'cards',
             items: [
-              '**Establish trust:** set expectations and safety up front, and let people pick the kind of support they need.',
-              '**Support in the moment:** keep responses short and varied, offer guided choices and one clear step, and suggest methods that work beyond the chat.',
-              '**Bridge to long-term care:** acknowledge AI’s limits, notice repeated stress, and suggest a practitioner while leaving the choice to the user.',
+              {
+                title: 'Establish trust',
+                text: 'Set expectations and safety up front, and let people pick the kind of support they need.',
+              },
+              {
+                title: 'Support in the moment',
+                text: 'Keep responses short and varied, offer guided choices and one clear step, and suggest methods that work beyond the chat.',
+              },
+              {
+                title: 'Bridge to long-term care',
+                text: 'Acknowledge AI’s limits, notice repeated stress, and suggest a practitioner while leaving the choice to the user.',
+              },
             ],
+          },
+        ],
+      },
+      {
+        heading: 'Final Poster',
+        blocks: [
+          {
+            type: 'image',
+            label: 'Final research poster',
+            src: '/work/ai-see-a-therapist/final-poster.jpg',
+            alt: 'The AI See A Therapist research poster, with sections for the problem, methods, evidence, insights and solution, and the team.',
+            width: 2000,
+            height: 4072,
+            centered: true,
           },
         ],
       },
