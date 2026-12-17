@@ -66,7 +66,7 @@ export function SiteHeader({ bannerId }: { bannerId?: string }) {
           <span className="hidden sm:inline">{site.name}</span>
         </Link>
 
-        <nav aria-label="Main" className="flex items-center gap-4 sm:gap-8">
+        <nav aria-label="Main" className="relative flex items-center gap-4 sm:gap-8">
           <ul className="flex items-center gap-4 sm:gap-8">
             <li>
               <CaseStudiesMenu onBanner={onBanner} active={pathname.startsWith('/work')} />

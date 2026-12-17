@@ -65,7 +65,7 @@ export function CaseStudiesMenu({ onBanner, active }: { onBanner: boolean; activ
   const current = GROUPS.find((g) => g.id === group) ?? GROUPS[0]
 
   return (
-    <div ref={rootRef} className="relative" onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
+    <div ref={rootRef} onPointerEnter={hoverOpen} onPointerLeave={hoverClose}>
       <button
         ref={buttonRef}
         type="button"
@@ -91,7 +91,7 @@ export function CaseStudiesMenu({ onBanner, active }: { onBanner: boolean; activ
       <div
         id={panelId}
         hidden={!open}
-        className="fixed inset-x-4 top-[4.25rem] z-50 sm:absolute sm:inset-x-auto sm:top-full sm:-left-6 sm:mt-3 sm:w-[min(42rem,calc(100vw-3rem))]"
+        className="fixed inset-x-4 top-[4.25rem] z-50 sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-3 sm:w-[min(42rem,calc(100vw-3rem))]"
       >
         <div className="grid overflow-hidden rounded-[1rem] border border-foreground/10 bg-background text-foreground shadow-[0_24px_60px_-28px_rgba(36,24,26,0.45)] sm:grid-cols-[13rem_minmax(0,1fr)]">
           {/* Left: categories */}
