@@ -57,7 +57,7 @@ export function TrailLoop({ lead, children, className }: TrailLoopProps) {
     }
     const [fx, fy] = pts[0]
     // The incoming trail dips down, makes a small curl, then joins the oval.
-    const r = small ? 14 : 20
+    const r = small ? 20 : 30
     const jx = (cx + fx) / 2
     const jy = fy - 6
     path = [

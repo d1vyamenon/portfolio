@@ -40,7 +40,7 @@ function buildPath(W: number, H: number, from: number, to: number, variant: Conn
     case 'small-loop':
     case 'late-loop': {
       // One small curl: partway along for 'small-loop', near the far end for 'late-loop'.
-      const r = 24 * k
+      const r = 34 * k
       const px = x0 + (x1 - x0) * (variant === 'late-loop' ? 0.72 : 0.45)
       const lead = `C ${x0} ${H * 0.45}, ${px - dir * Math.abs(px - x0) * 0.55} ${my}, ${px} ${my}`
       const ox = px + dir * 0.6 * r
