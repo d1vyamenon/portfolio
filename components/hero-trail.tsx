@@ -9,6 +9,8 @@ type HeroTrailProps = {
   anchorId: string
   /** Height classes for the trail area. */
   className?: string
+  /** Where the trail lands, as a fraction of the width. Defaults to 0.25. */
+  end?: number
 }
 
 type Geometry = { width: number; height: number; startX: number; offsetTop: number }
@@ -18,7 +20,7 @@ type Geometry = { width: number; height: number; startX: number; offsetTop: numb
  * and lands on the first project's image column (25% across), where the journey begins.
  * It's drawn in pixels, measured at runtime, so the start always sits under the button.
  */
-export function HeroTrail({ anchorId, className }: HeroTrailProps) {
+export function HeroTrail({ anchorId, className, end = 0.25 }: HeroTrailProps) {
   const { ref, inView } = useInView<HTMLDivElement>(0.2)
   const maskId = useId()
   const [geo, setGeo] = useState<Geometry | null>(null)
@@ -53,7 +55,7 @@ export function HeroTrail({ anchorId, className }: HeroTrailProps) {
   let endX = 0
   if (geo) {
     const { width: W, height: H, startX: sx } = geo
-    endX = W * 0.25
+    endX = W * end
     path = [
       `M ${sx} 0`,
       `C ${sx} ${H * 0.28}, ${W * 0.5} ${H * 0.14}, ${W * 0.6} ${H * 0.4}`,

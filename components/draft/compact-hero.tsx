@@ -63,7 +63,7 @@ export function CompactHero() {
       </div>
 
       <div className="mt-6">
-        <HeroTrail anchorId="view-journey" className="h-28 md:h-40" />
+        <HeroTrail anchorId="view-journey" className="h-32 md:h-44" end={0.08} />
       </div>
     </section>
   )
