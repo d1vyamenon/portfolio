@@ -101,7 +101,7 @@ function JourneyStop({ project, index }: { project: Stop; index: number }) {
 }
 
 // Some stretches of the path stay plain; others get a loop or a wave.
-const FLOURISHES: ConnectorStyle[] = ['loop', 'plain', 'small-loop', 'late-loop', 'plain', 'loop', 'plain']
+const FLOURISHES: ConnectorStyle[] = ['loop', 'plain', 'small-loop', 'early-loop', 'plain', 'loop', 'plain']
 
 /** The homepage journey: projects alternate sides, linked by a dotted path, newest first. */
 export function Journey({ stops }: { stops: Stop[] }) {

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { useInView } from '@/hooks/use-in-view'
 
-export type ConnectorStyle = 'plain' | 'loop' | 'small-loop' | 'late-loop'
+export type ConnectorStyle = 'plain' | 'loop' | 'small-loop' | 'early-loop'
 
 type JourneyConnectorProps = {
   /** Start and end, as a percentage of the width. */
@@ -38,10 +38,10 @@ function buildPath(W: number, H: number, from: number, to: number, variant: Conn
     case 'loop':
       return [start, toMid, loop(mx, 52 * k), fromMid(mx + dir * 0.6 * 52 * k)].join(' ')
     case 'small-loop':
-    case 'late-loop': {
-      // One small curl: partway along for 'small-loop', near the far end for 'late-loop'.
+    case 'early-loop': {
+      // One small curl: partway along for 'small-loop', near the start for 'early-loop'.
       const r = 34 * k
-      const px = x0 + (x1 - x0) * (variant === 'late-loop' ? 0.72 : 0.45)
+      const px = x0 + (x1 - x0) * (variant === 'early-loop' ? 0.28 : 0.45)
       const lead = `C ${x0} ${H * 0.45}, ${px - dir * Math.abs(px - x0) * 0.55} ${my}, ${px} ${my}`
       const ox = px + dir * 0.6 * r
       const tail = `C ${ox + dir * Math.abs(x1 - ox) * 0.55} ${my}, ${x1} ${H * 0.55}, ${x1} ${H}`
