@@ -340,6 +340,48 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         </figure>
       )
 
+    case 'statement':
+      return (
+        <figure className="border-l-2 border-accent py-2 pl-6 md:pl-10">
+          {block.label ? (
+            <figcaption className="mb-3 text-xs font-semibold tracking-[0.12em] text-accent uppercase">{block.label}</figcaption>
+          ) : null}
+          <p className="max-w-5xl font-serif text-3xl leading-tight tracking-tight text-balance text-accent md:text-4xl">
+            {block.text}
+          </p>
+        </figure>
+      )
+
+    case 'insights':
+      return (
+        <ol className="grid gap-x-12 border-y border-foreground/15 md:grid-cols-2">
+          {block.items.map((item, i) => (
+            <li
+              key={item.title}
+              className="border-t border-foreground/15 py-7 first:border-t-0 md:[&:nth-child(2)]:border-t-0"
+            >
+              <span aria-hidden="true" className="font-serif text-lg text-accent">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 className="mt-1 font-serif text-2xl leading-snug tracking-tight text-balance md:text-[1.75rem]">
+                {item.title}
+              </h3>
+              {item.evidence ? <p className="mt-3 leading-relaxed text-pretty text-foreground/80">{item.evidence}</p> : null}
+              {item.quote ? (
+                <blockquote className="mt-3">
+                  <p className="leading-relaxed text-pretty text-foreground/80 italic">“{item.quote}”</p>
+                  {item.source ? (
+                    <footer className="mt-1.5 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                      {item.source}
+                    </footer>
+                  ) : null}
+                </blockquote>
+              ) : null}
+            </li>
+          ))}
+        </ol>
+      )
+
     case 'note':
       return <p className="text-sm text-muted-foreground italic">{block.text}</p>
   }

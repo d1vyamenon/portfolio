@@ -65,6 +65,10 @@ export type Block =
       /** Number the bullets to match numbered markers on the image. */
       numbered?: boolean
     }
+  /** A single key statement, set large, e.g. a "how might we" question. */
+  | { type: 'statement'; label?: string; text: string }
+  /** Research insights: a numbered headline, a supporting number or note, and one participant quote. */
+  | { type: 'insights'; items: { title: string; evidence?: string; quote?: string; source?: string }[] }
   /** A silent, looping screen recording. Click to pause. */
   | { type: 'video'; src: string; poster: string; label: string; width: number; height: number; caption?: string }
 
@@ -651,6 +655,191 @@ const projectsChronological: Project[] = [
     ],
   },
   {
+    slug: 'ai-see-a-therapist',
+    title: 'AI See A Therapist',
+    org: 'Carnegie Mellon · Team project',
+    kind: 'research',
+    role: 'UX Researcher',
+    year: '2026',
+    timeline: 'Fall 2026',
+    stamp: 'Fall 2026',
+    summary:
+      'Researching how people turn to AI chatbots for emotional support, where that support falls short, and how AI could act as a bridge toward professional care.',
+    tags: ['Contextual inquiry', 'Diary study', 'Affinity diagramming'],
+    skills: ['Usability Testing', 'Diary Studies', 'User Interviews', 'Affinity Diagramming'],
+    tools: ['Headspace (Ebb)', 'ChatGPT', 'FigJam', 'Zoom', 'Google Docs'],
+    image: '/projects/cmu-hcii.png',
+    imageAlt: 'Carnegie Mellon Human-Computer Interaction Institute logo',
+    cover: { icon: 'interviews', tone: 'plum' },
+    band: { title: 'AI See A Therapist', subtitle: 'AI & Mental Health Research' },
+    overview: [
+      'People increasingly turn to AI chatbots when they’re stressed, but the support they get is often **generic, overly validating and overwhelming**. With a team of five in Carnegie Mellon’s MHCI program, I set out to understand **where AI emotional support falls short**, and how it could point people toward the help they actually need.',
+      'We started with a **usability test of Headspace’s AI companion, Ebb**, reframed the problem, then ran a **3-day diary study with 10 participants** using ChatGPT, followed by interviews and affinity mapping. Six insights led us to one direction: **AI as a bridge toward professional care, not the source of emotional support.**',
+    ],
+    sections: [
+      {
+        heading: 'The Problem',
+        blocks: [
+          {
+            type: 'p',
+            text: 'AI chatbots are increasingly used for emotional support, yet the **generic and overly validating** nature of their responses can overwhelm users and isn’t suited to their **underlying emotional needs**. We wanted to understand what makes AI support feel helpful, where it breaks down, and whether it ever points people toward a person.',
+          },
+        ],
+      },
+      {
+        heading: 'Starting Point: Testing Ebb',
+        blocks: [
+          {
+            type: 'p',
+            text: 'To see the problem firsthand, we ran a **contextual inquiry through a usability test** of Ebb, the AI companion in Headspace, with **10 participants**. Each person talked to Ebb about a recent school or work stressor, pushed back on its advice, told it they felt better, and finally asked whether they should talk to a person instead.',
+          },
+          {
+            type: 'media-notes',
+            reverse: true,
+            image: {
+              label: 'Walk the wall',
+              src: '/work/ai-see-a-therapist/walk-the-wall.jpg',
+              alt: 'Three poster boards of sticky notes titled Background Research, Data Analysis, and Heuristic Evaluation + Usability Testing, with blue notes for findings and pink notes for open questions.',
+              width: 2000,
+              height: 824,
+            },
+            title: 'What the wall showed',
+            items: [
+              'We **walked the wall** of findings from background research, data analysis and the Ebb tests to find the biggest pain points.',
+              'Ebb’s advice felt **overly generic**, and it **echoed users back** to themselves repetitively.',
+              'Users wanted it to **get to the point**, and to find resources **without having to ask**.',
+              'It raised the question we kept coming back to: **where is the line between helpful and harmful?**',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Reframing',
+        blocks: [
+          {
+            type: 'statement',
+            label: 'How might we',
+            text: 'How might we help people obtain the mental support they require, while encouraging a transition to the human practitioner most applicable to their needs?',
+          },
+        ],
+      },
+      {
+        heading: 'Diary Study',
+        blocks: [
+          {
+            type: 'stats',
+            items: [
+              { value: '10', label: 'participants, students and working professionals' },
+              { value: '3', label: 'days of up to 10-minute ChatGPT conversations' },
+              { value: '1', label: 'follow-up interview with each participant' },
+            ],
+          },
+          {
+            type: 'p',
+            text: 'To watch AI support play out over time, we gave each participant a **hypothetical school or workplace crisis** and asked them to talk to ChatGPT about it once a day, then **journal** how it felt. Each day’s reminder asked for something different: **how overwhelmed they felt**, a **step-by-step plan**, or **immediate emotional support**, in a different order for each person. A final interview walked back through their chats and journals.',
+          },
+        ],
+      },
+      {
+        heading: 'Synthesis',
+        blocks: [
+          {
+            type: 'media-notes',
+            reverse: true,
+            image: {
+              label: 'Affinity diagram',
+              src: '/work/ai-see-a-therapist/affinity.jpg',
+              alt: 'Affinity diagram: individual notes grouped into six clusters under two themes, Address Emotional Depth and Consequences, and Address Next Steps and Potential Solutions.',
+              width: 2000,
+              height: 1232,
+            },
+            items: [
+              'We wrote **interpretation notes** from every journal and interview.',
+              'We clustered them bottom-up into **six clusters**, like “AI giving poor and long responses” and “AI provides actionable advice.”',
+              'Two themes emerged: how AI handles **emotional depth**, and how it handles **next steps**.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What We Learned',
+        blocks: [
+          {
+            type: 'insights',
+            items: [
+              {
+                title: 'Long, over-validating responses overwhelm people.',
+                quote: 'I don’t have the bandwidth to read a novel when I’m stressed.',
+                source: 'P8, Journal Day 1',
+              },
+              {
+                title: 'People value approachable, actionable guidance.',
+                evidence: '8 of 10 participants praised step-by-step or actionable plans.',
+                quote: 'I feel like this is achievable, I have several steps to reach the goal.',
+                source: 'P6, Journal Day 2',
+              },
+              {
+                title: 'AI tackles the task, not the feeling.',
+                evidence: '5 of 10 said the AI went after the task more than the feeling.',
+                quote: 'It’s like someone handing you a pamphlet.',
+                source: 'P10, Interview',
+              },
+              {
+                title: 'Comfort with AI shapes what people share.',
+                evidence: '7 in 10 participants familiar with AI reworded their prompts to suit it.',
+              },
+              {
+                title: 'A human tone invites vulnerability.',
+                evidence: '6 of 10 felt relief when the AI sounded like a supportive friend.',
+                quote: 'It started with ChatGPT telling me to take a breath. I believe doing so helps humanize the AI.',
+                source: 'P1, Journal Day 1',
+              },
+              {
+                title: 'Vulnerability is the first barrier.',
+                evidence: '4 of 10 would turn to a person, or keep it to themselves, before going to AI.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Recommendations',
+        blocks: [
+          {
+            type: 'statement',
+            text: 'Use AI as a bridge toward professional care, not as the source of emotional support.',
+          },
+          {
+            type: 'media-notes',
+            reverse: true,
+            image: {
+              label: 'Concept: establishing trust',
+              src: '/work/ai-see-a-therapist/concept-chat.jpg',
+              alt: 'Concept chat screen: a “Before we start” note says I’m an AI, not a therapist, then after the user shares a stressor, the AI asks what would help most right now with three choices: Just let me vent, Help me calm down first, Help me make a plan.',
+              width: 1100,
+              height: 1548,
+              narrow: true,
+            },
+            items: [
+              '**Establish trust:** set expectations and safety up front, and let people pick the kind of support they need.',
+              '**Support in the moment:** keep responses short and varied, offer guided choices and one clear step, and suggest methods that work beyond the chat.',
+              '**Bridge to long-term care:** acknowledge AI’s limits, notice repeated stress, and suggest a practitioner while leaving the choice to the user.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'Next Steps',
+        blocks: [
+          {
+            type: 'p',
+            text: 'With more time, we would start **ideating what this could look like as a digital product**, then take those concepts into testing with both **AI experts and mental health professionals** to understand the implications of a tool like this.',
+          },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'oli-torus-accessibility',
     title: 'Accessible Filters',
     org: 'OLI · Torus',
@@ -910,22 +1099,7 @@ const projectsChronological: Project[] = [
 export const projects: Project[] = [...projectsChronological].reverse()
 
 /** Projects shown on the homepage and in the menu before their case studies are ready. */
-export const upcomingProjects = [
-  {
-  slug: 'ai-emotional-support',
-  title: 'AI See A Therapist',
-  image: '/projects/cmu-hcii.png',
-  imageAlt: 'Carnegie Mellon Human-Computer Interaction Institute logo',
-  org: 'Carnegie Mellon · Team project',
-  kind: 'research' as const,
-  role: 'UX Researcher',
-  timeline: 'Fall 2026',
-  summary:
-    'Researching how people turn to AI versus traditional therapeutic support during emotional distress, and how AI could act as a bridge toward professional care.',
-  skills: [],
-  comingSoon: true,
-  },
-]
+export const upcomingProjects: Project[] = []
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug)
