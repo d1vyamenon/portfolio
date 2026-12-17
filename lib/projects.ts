@@ -914,6 +914,8 @@ export const upcomingProjects = [
   {
   slug: 'ai-emotional-support',
   title: 'AI & Emotional Support',
+  image: '/projects/cmu-hcii.png',
+  imageAlt: 'Carnegie Mellon Human-Computer Interaction Institute logo',
   org: 'Carnegie Mellon · Team project',
   kind: 'research' as const,
   role: 'UX Researcher',
