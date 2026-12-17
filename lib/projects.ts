@@ -32,7 +32,7 @@ export type ImageSlot = {
 }
 
 export type Block =
-  | { type: 'p'; text: string }
+  | { type: 'p'; text: string; /** Show the bold phrases in maroon. */ accent?: boolean }
   | { type: 'list'; items: string[] }
   /** Tools or methods side by side, each with a one-line note. */
   | { type: 'tools'; items: { name: string; detail: string }[] }
@@ -748,6 +748,7 @@ const projectsChronological: Project[] = [
           { type: 'subheading', text: 'Affinity Map' },
           {
             type: 'p',
+            accent: true,
             text: 'We combed through every interview and journal and wrote **interpretation notes**, then brought those notes into an **affinity map** to surface the overarching themes. Across participants we found a mix of positive, neutral, and negative experiences that fell under two main themes: **AI addressing emotional depth and consequences**, and **AI addressing next steps and potential solutions**.',
           },
           {
@@ -761,6 +762,7 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'p',
+            accent: true,
             text: 'Users appreciated that AI often **targeted the core problem** behind their stress, either advising them on how to resolve it or offering to resolve it for them, such as by completing the assignment. However, they noticed its **emotional support was minimal**, mostly generic advice or very lengthy responses. They did find merit in responses that **mirrored human emotional intelligence**, such as breathing exercises, empathetic statements, and reassuring words.',
           },
           { type: 'subheading', text: 'Insights' },

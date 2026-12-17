@@ -77,7 +77,12 @@ export function CaseStudyBlock({ block }: { block: Block }) {
   switch (block.type) {
     case 'p':
       return (
-        <p className="text-lg leading-relaxed text-pretty text-foreground/80">
+        <p
+          className={cn(
+            'text-lg leading-relaxed text-pretty text-foreground/80',
+            block.accent && '[&_strong]:text-accent',
+          )}
+        >
           <Rich text={block.text} />
         </p>
       )
@@ -379,7 +384,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
               key={item.title}
               className="border-t border-foreground/15 py-7 first:border-t-0 md:[&:nth-child(2)]:border-t-0"
             >
-              <h3 className="font-serif text-2xl leading-snug tracking-tight text-balance md:text-[1.75rem]">
+              <h3 className="font-serif text-2xl leading-snug tracking-tight text-balance text-accent md:text-[1.75rem]">
                 {item.title}
               </h3>
               {item.evidence ? <p className="mt-3 leading-relaxed text-pretty text-foreground/80">{item.evidence}</p> : null}
@@ -387,7 +392,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
                 <blockquote className="mt-3">
                   <p className="leading-relaxed text-pretty text-foreground/80 italic">“{item.quote}”</p>
                   {item.source ? (
-                    <footer className="mt-1.5 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                    <footer className="mt-1.5 text-xs font-semibold tracking-[0.12em] text-accent uppercase">
                       {item.source}
                     </footer>
                   ) : null}
