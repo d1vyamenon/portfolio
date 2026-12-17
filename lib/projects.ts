@@ -913,7 +913,7 @@ export const projects: Project[] = [...projectsChronological].reverse()
 export const upcomingProjects = [
   {
   slug: 'ai-emotional-support',
-  title: 'AI & Emotional Support',
+  title: 'AI See A Therapist',
   image: '/projects/cmu-hcii.png',
   imageAlt: 'Carnegie Mellon Human-Computer Interaction Institute logo',
   org: 'Carnegie Mellon · Team project',
