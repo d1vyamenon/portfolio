@@ -37,8 +37,8 @@ function HeroPhoto() {
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="site-container pt-16 md:pt-24">
-      <div className="grid items-end gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
+    <section aria-labelledby="hero-title" className="site-container pt-8 md:pt-12">
+      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <p className="mb-6 text-sm font-medium tracking-[0.12em] text-accent uppercase">
             Product Designer &amp; UX Researcher
