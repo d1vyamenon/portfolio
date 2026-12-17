@@ -43,17 +43,18 @@ function CompactStop({ project, index }: { project: Stop; index: number }) {
         inView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
       )}
     >
-      <div className={cn('w-full', !imageFirst && 'md:order-2')}>
+      <div className={cn('mx-auto w-full max-w-[34rem]', !imageFirst && 'md:order-2')}>
         {project.image ? (
           <ProjectCover
             project={project as Project}
+            className="aspect-[16/10]"
             sizes="(min-width: 1440px) 640px, (min-width: 768px) 45vw, 100vw"
           />
         ) : (
           <div
             role="img"
             aria-label={`Image placeholder for ${project.title}`}
-            className="flex aspect-[4/3] w-full items-center justify-center rounded-[1.5rem] border-2 border-dashed border-foreground/15 text-center text-sm text-muted-foreground"
+            className="flex aspect-[16/10] w-full items-center justify-center rounded-[1.5rem] border-2 border-dashed border-foreground/15 text-center text-sm text-muted-foreground"
           >
             Image to come
           </div>
@@ -112,7 +113,11 @@ export function CompactJourney({ stops }: { stops: Stop[] }) {
       {stops.map((project, index) => (
         <Fragment key={project.slug}>
           <CompactStop project={project} index={index} />
-          <JourneyConnector from={x(index)} to={index < stops.length - 1 ? x(index + 1) : 50} />
+          <JourneyConnector
+            from={x(index)}
+            to={index < stops.length - 1 ? x(index + 1) : 50}
+            className="h-24 md:h-32"
+          />
         </Fragment>
       ))}
     </section>
