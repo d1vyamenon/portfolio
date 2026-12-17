@@ -31,7 +31,7 @@ function KindMark({ kind, className }: { kind: Kind; className?: string }) {
 function CompactStop({ project, index }: { project: Stop; index: number }) {
   const { ref, inView } = useInView<HTMLElement>(0.2)
   const kind: Kind = project.kind ?? 'design'
-  const shifted = index % 2 === 1
+  const imageFirst = index % 2 === 0
   const href = `/work/${project.slug}`
 
   return (
@@ -39,27 +39,28 @@ function CompactStop({ project, index }: { project: Stop; index: number }) {
       ref={ref}
       aria-labelledby={`${project.slug}-title`}
       className={cn(
-        // Image and text sit together as one unit; every other unit steps to the right.
-        'grid items-start gap-6 transition-all duration-700 ease-out motion-reduce:transition-none sm:grid-cols-[9rem_minmax(0,1fr)] md:w-[80%] md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10 lg:w-[62%] lg:grid-cols-[13rem_minmax(0,1fr)]',
-        shifted && 'md:ml-[20%] lg:ml-[30%]',
-        inView ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0',
+        'grid items-center gap-8 transition-all duration-700 ease-out motion-reduce:transition-none md:grid-cols-2 md:gap-12 lg:gap-20',
+        inView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
       )}
     >
-      <div className="w-full max-w-[11rem] sm:max-w-none">
+      <div className={cn('w-full', !imageFirst && 'md:order-2')}>
         {project.image ? (
-          <ProjectCover project={project as Project} className="aspect-square" sizes="208px" />
+          <ProjectCover
+            project={project as Project}
+            sizes="(min-width: 1440px) 640px, (min-width: 768px) 45vw, 100vw"
+          />
         ) : (
           <div
             role="img"
             aria-label={`Image placeholder for ${project.title}`}
-            className="flex aspect-square w-full items-center justify-center rounded-[1rem] border-2 border-dashed border-foreground/15 text-center text-sm text-muted-foreground"
+            className="flex aspect-[4/3] w-full items-center justify-center rounded-[1.5rem] border-2 border-dashed border-foreground/15 text-center text-sm text-muted-foreground"
           >
             Image to come
           </div>
         )}
       </div>
 
-      <div className="sm:pt-2">
+      <div className={cn('max-w-xl', imageFirst ? 'md:justify-self-start' : 'md:order-1 md:justify-self-end')}>
         <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-[0.12em] uppercase">
           <span className="inline-flex items-center gap-2 text-accent">
             <KindMark kind={kind} />
@@ -70,21 +71,21 @@ function CompactStop({ project, index }: { project: Stop; index: number }) {
           </span>
           <span className="text-muted-foreground">{project.org}</span>
         </p>
-        <h3 id={`${project.slug}-title`} className="mt-2 font-serif text-4xl tracking-tight text-balance md:text-5xl">
+        <h3 id={`${project.slug}-title`} className="mt-3 font-serif text-5xl tracking-tight text-balance md:text-6xl">
           {project.title}
         </h3>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-3 text-sm text-muted-foreground">
           {project.role}
           <span aria-hidden="true">{' · '}</span>
           {project.timeline}
         </p>
-        <p className="mt-3 leading-relaxed text-pretty text-foreground/80">{project.summary}</p>
+        <p className="mt-5 leading-relaxed text-pretty text-foreground/80 md:text-lg">{project.summary}</p>
         {project.comingSoon ? (
-          <p className="mt-4 text-sm font-medium text-muted-foreground">Case study coming soon</p>
+          <p className="mt-7 text-sm font-medium text-muted-foreground">Case study coming soon</p>
         ) : (
           <Link
             href={href}
-            className="group mt-4 inline-flex items-center gap-1.5 font-medium text-accent hover:text-foreground"
+            className="group mt-7 inline-flex items-center gap-1.5 font-medium text-accent hover:text-foreground"
           >
             Read the case study
             <span className="sr-only">{` for ${project.title}`}</span>
@@ -99,24 +100,19 @@ function CompactStop({ project, index }: { project: Stop; index: number }) {
   )
 }
 
-/** Draft: a tighter journey. Each stop is an image + text unit, stepping left and right. */
+/** Draft: the original alternating journey, with shorter text and a design / research label on each stop. */
 export function CompactJourney({ stops }: { stops: Stop[] }) {
-  // The path runs between image centers: about 8% across on the left, 38% when stepped right.
-  const x = (i: number) => (i % 2 === 0 ? 8 : 38)
+  const x = (i: number) => (i % 2 === 0 ? 25 : 75)
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="site-container scroll-mt-24 pt-6">
+    <section id="journey" aria-labelledby="journey-title" className="site-container scroll-mt-24 pt-8">
       <h2 id="journey-title" className="sr-only">
         Selected projects, most recent first
       </h2>
       {stops.map((project, index) => (
         <Fragment key={project.slug}>
           <CompactStop project={project} index={index} />
-          <JourneyConnector
-            from={x(index)}
-            to={index < stops.length - 1 ? x(index + 1) : 50}
-            className="h-24 md:h-32"
-          />
+          <JourneyConnector from={x(index)} to={index < stops.length - 1 ? x(index + 1) : 50} />
         </Fragment>
       ))}
     </section>

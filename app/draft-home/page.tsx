@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { CompactHero } from '@/components/draft/compact-hero'
+import { Hero } from '@/components/hero'
 import { CompactJourney } from '@/components/draft/compact-journey'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
@@ -30,7 +30,7 @@ export default function DraftHomePage() {
     <>
       <SiteHeader />
       <main>
-        <CompactHero />
+        <Hero />
         <CompactJourney stops={[upcoming, ...projects]} />
       </main>
       <SiteFooter />
