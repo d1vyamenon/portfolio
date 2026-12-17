@@ -62,9 +62,9 @@ function ImageBox({ slot }: { slot: ImageSlot }) {
     </div>
   )
 
-  if (!slot.caption && !slot.narrow) return media
+  if (!slot.caption && !slot.narrow && !slot.centered) return media
   return (
-    <figure className={cn(slot.narrow && 'mx-auto max-w-md')}>
+    <figure className={cn(slot.narrow && 'mx-auto max-w-md', slot.centered && 'mx-auto max-w-3xl')}>
       {media}
       {slot.caption ? (
         <figcaption className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">{slot.caption}</figcaption>
@@ -341,8 +341,24 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       )
 
     case 'statement':
+      if (block.quote) {
+        // Set like a pull quote: centered, large, with a maroon opening mark.
+        return (
+          <figure className="mx-auto max-w-4xl py-6 text-center md:py-10">
+            <span aria-hidden="true" className="block font-serif text-7xl leading-none text-accent md:text-8xl">
+              “
+            </span>
+            <blockquote className="-mt-4 font-serif text-3xl leading-snug tracking-tight text-balance text-foreground md:-mt-6 md:text-[2.75rem] md:leading-tight">
+              {block.text}
+            </blockquote>
+            {block.label ? (
+              <figcaption className="mt-6 text-xs font-semibold tracking-[0.14em] text-accent uppercase">{block.label}</figcaption>
+            ) : null}
+          </figure>
+        )
+      }
       return (
-        <figure className="border-l-2 border-accent py-2 pl-6 md:pl-10">
+        <figure>
           {block.label ? (
             <figcaption className="mb-3 text-xs font-semibold tracking-[0.12em] text-accent uppercase">{block.label}</figcaption>
           ) : null}
