@@ -37,28 +37,37 @@ export function TrailLoop({ lead, children, className }: TrailLoopProps) {
     const small = w < 640
     const cx = w / 2
     const cy = h / 2
-    // A rounded oval (a superellipse) that hugs the box, a little outside its edges.
-    const a = w / 2 + (small ? 8 : 16)
-    const b = h / 2 + (small ? 16 : 30)
-    const n = 3 // 2 = ellipse; higher = boxier
-    const pt = (t: number, scale: number) => {
+    // A soft oval around the whole block, a little wider than it.
+    const a = w / 2 + (small ? 6 : 14)
+    const b = h / 2 + (small ? 14 : 26)
+    const n = 2.6 // 2 = true ellipse; a touch higher keeps the corners roomy
+    const pt = (t: number, scale: number): [number, number] => {
       const c = Math.cos(t)
       const s = Math.sin(t)
-      const x = cx + scale * a * Math.sign(c) * Math.abs(c) ** (2 / n)
-      const y = cy + scale * b * Math.sign(s) * Math.abs(s) ** (2 / n)
-      return `${x.toFixed(1)} ${y.toFixed(1)}`
+      return [cx + scale * a * Math.sign(c) * Math.abs(c) ** (2 / n), cy + scale * b * Math.sign(s) * Math.abs(s) ** (2 / n)]
     }
-    // Start just right of top center and go clockwise a little more than once,
-    // easing slightly inward so the end crosses inside the start like a drawn loop.
-    const t0 = -Math.PI / 2 + 0.12
-    const turns = 2 * Math.PI + 0.35
-    const pts: string[] = []
-    for (let i = 0; i <= 240; i++) {
-      const f = i / 240
-      pts.push(pt(t0 + f * turns, 1 - 0.035 * f))
+    // Clockwise, starting right of top center, a bit more than once around and easing inward
+    // so the end tucks inside the start.
+    const t0 = -Math.PI / 2 + 0.22
+    const turns = 2 * Math.PI + 0.5
+    const pts: [number, number][] = []
+    for (let i = 0; i <= 260; i++) {
+      const f = i / 260
+      pts.push(pt(t0 + f * turns, 1.02 - 0.05 * f))
     }
-    const [fx, fy] = pts[0].split(' ').map(Number)
-    path = [`M ${cx} ${-lead}`, `C ${cx} ${-lead * 0.4}, ${fx - 40} ${fy}, ${fx} ${fy}`, `L ${pts.slice(1).join(' L ')}`].join(' ')
+    const [fx, fy] = pts[0]
+    // The incoming trail dips down, makes a small curl, then joins the oval.
+    const r = small ? 14 : 20
+    const jx = (cx + fx) / 2
+    const jy = fy - 6
+    path = [
+      `M ${cx} ${-lead}`,
+      `C ${cx} ${-lead * 0.45}, ${jx - 50} ${jy}, ${jx} ${jy}`,
+      `C ${jx + 1.1 * r} ${jy}, ${jx + 0.9 * r} ${jy - 1.1 * r}, ${jx + 0.2 * r} ${jy - r}`,
+      `C ${jx - 0.5 * r} ${jy - 0.9 * r}, ${jx - 0.3 * r} ${jy + 0.15 * r}, ${jx + 0.6 * r} ${jy + 0.2 * r}`,
+      `C ${jx + 1.2 * r} ${jy + 0.3 * r}, ${fx - 30} ${fy}, ${fx} ${fy}`,
+      `L ${pts.slice(1).map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L ')}`,
+    ].join(' ')
   }
 
   return (

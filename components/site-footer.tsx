@@ -36,7 +36,7 @@ export function SiteFooter({ showContact = true }: SiteFooterProps) {
         // No fill or border: the journey's dotted trail loops around it and makes the outline.
         <TrailLoop
           lead={64}
-          className="grid grid-cols-[minmax(0,1fr)] gap-10 px-6 py-12 md:px-14 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
+          className="grid grid-cols-[minmax(0,1fr)] gap-10 px-6 py-14 md:px-16 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
         >
           <div>
             <p className="text-xs font-medium tracking-[0.12em] text-accent uppercase">Next stop</p>
@@ -77,7 +77,7 @@ export function SiteFooter({ showContact = true }: SiteFooterProps) {
         </TrailLoop>
       ) : null}
       <div
-        className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-xs font-medium tracking-wider text-muted-foreground uppercase ${showContact ? 'mt-8' : 'border-t border-border pt-8'}`}
+        className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-xs font-medium tracking-wider text-muted-foreground uppercase ${showContact ? 'mt-14' : 'border-t border-border pt-8'}`}
       >
         <p>{`© ${new Date().getFullYear()} ${site.name}`}</p>
         {showContact ? (

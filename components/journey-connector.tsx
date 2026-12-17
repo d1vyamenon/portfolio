@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { useInView } from '@/hooks/use-in-view'
 
-export type ConnectorStyle = 'plain' | 'loop' | 'double-loop' | 'wave'
+export type ConnectorStyle = 'plain' | 'loop' | 'small-loop' | 'late-loop'
 
 type JourneyConnectorProps = {
   /** Start and end, as a percentage of the width. */
@@ -37,24 +37,15 @@ function buildPath(W: number, H: number, from: number, to: number, variant: Conn
   switch (variant) {
     case 'loop':
       return [start, toMid, loop(mx, 52 * k), fromMid(mx + dir * 0.6 * 52 * k)].join(' ')
-    case 'double-loop': {
-      const r = 44 * k
-      const step = dir * r * 1.1
-      return [start, toMid, loop(mx, r), loop(mx + step, r * 0.85), fromMid(mx + step + dir * 0.6 * r * 0.85)].join(' ')
-    }
-    case 'wave': {
-      // A few soft waves along the middle of the run.
-      const span = Math.abs(x1 - x0) * 0.5
-      const n = 3
-      const seg = (dir * span) / n
-      const a = 18 * k
-      let d = `${start} C ${x0} ${H * 0.4}, ${mx - dir * span * 0.7} ${my}, ${mx - dir * span / 2} ${my}`
-      for (let i = 0; i < n; i++) {
-        const sx = mx - (dir * span) / 2 + seg * i
-        const sign = i % 2 === 0 ? -1 : 1
-        d += ` C ${sx + seg * 0.3} ${my + sign * a}, ${sx + seg * 0.7} ${my + sign * a}, ${sx + seg} ${my}`
-      }
-      return `${d} ${fromMid(mx + (dir * span) / 2)}`
+    case 'small-loop':
+    case 'late-loop': {
+      // One small curl: partway along for 'small-loop', near the far end for 'late-loop'.
+      const r = 24 * k
+      const px = x0 + (x1 - x0) * (variant === 'late-loop' ? 0.72 : 0.45)
+      const lead = `C ${x0} ${H * 0.45}, ${px - dir * Math.abs(px - x0) * 0.55} ${my}, ${px} ${my}`
+      const ox = px + dir * 0.6 * r
+      const tail = `C ${ox + dir * Math.abs(x1 - ox) * 0.55} ${my}, ${x1} ${H * 0.55}, ${x1} ${H}`
+      return [start, lead, loop(px, r), tail].join(' ')
     }
     default:
       return `${start} C ${x0} ${H * 0.55}, ${x1} ${H * 0.45}, ${x1} ${H}`
