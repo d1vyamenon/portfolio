@@ -33,10 +33,10 @@ export function SiteFooter({ showContact = true }: SiteFooterProps) {
   return (
     <footer id="contact" className="site-container scroll-mt-24 pt-16 pb-10">
       {showContact ? (
-        // No fill: just a thin outline, with the journey's dotted trail looping around it.
+        // No fill or border: the journey's dotted trail loops around it and makes the outline.
         <TrailLoop
           lead={64}
-          className="grid grid-cols-[minmax(0,1fr)] gap-10 rounded-[1rem] border border-foreground/15 px-6 py-12 md:px-14 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
+          className="grid grid-cols-[minmax(0,1fr)] gap-10 px-6 py-12 md:px-14 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16"
         >
           <div>
             <p className="text-xs font-medium tracking-[0.12em] text-accent uppercase">Next stop</p>

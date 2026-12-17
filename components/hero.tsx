@@ -55,29 +55,11 @@ export function Hero() {
           <p className="mt-3 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
             I apply HCI principles and thoughtful UI design to make complex technology feel second nature.
           </p>
-          <a
-            href="#journey"
-            className="group mt-9 inline-flex items-end gap-2 text-lg font-medium text-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-none md:text-xl"
-          >
-            <span className="underline decoration-accent/30 underline-offset-[6px] transition-colors group-hover:decoration-accent">
-              View my journey
-            </span>
-            {/* The arrow runs right, then turns down into the start of the trail. */}
-            <svg
-              id="view-journey"
-              viewBox="0 0 40 32"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="h-8 w-10 translate-y-6"
-            >
-              <path d="M2 4h10a8 8 0 0 1 8 8v18" />
-              <path d="M14 25l6 6 6-6" />
-            </svg>
-          </a>
+          <p className="mt-9 text-lg font-medium text-accent md:text-xl">
+            View my journey
+            {/* The dotted trail starts right here, just after the word "journey". */}
+            <span id="view-journey" aria-hidden="true" className="ml-1.5 inline-block h-[0.55em] w-px align-baseline" />
+          </p>
         </div>
 
         <HeroPhoto />

@@ -46,7 +46,7 @@ function JourneyStop({ project, index }: { project: Stop; index: number }) {
         {project.image ? (
           <ProjectCover
             project={project as Project}
-            className={cn('aspect-[16/10]', project.imageStyle === 'tile' && 'p-[6%]')}
+            className={cn('aspect-[16/10]', project.imageStyle === 'tile' && 'p-[13%]')}
             sizes="(min-width: 1440px) 640px, (min-width: 768px) 45vw, 100vw"
           />
         ) : (
@@ -85,7 +85,7 @@ function JourneyStop({ project, index }: { project: Stop; index: number }) {
         ) : (
           <Link
             href={href}
-            className="group mt-7 inline-flex items-center gap-1.5 font-medium text-accent hover:text-foreground"
+            className="group mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             Read the case study
             <span className="sr-only">{` for ${project.title}`}</span>
