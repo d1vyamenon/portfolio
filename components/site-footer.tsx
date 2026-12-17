@@ -40,8 +40,8 @@ export function SiteFooter({ showContact = true }: SiteFooterProps) {
         >
           <div>
             <p className="text-xs font-medium tracking-[0.12em] text-accent uppercase">Next stop</p>
-            <h2 className="mt-4 font-serif text-6xl leading-[0.95] font-normal tracking-tight text-balance md:text-8xl">
-              Let’s <span className="text-accent italic">chat</span>
+            <h2 className="mt-4 font-serif text-6xl leading-[0.95] font-normal tracking-tight text-balance text-accent md:text-8xl">
+              Let’s <span className="italic">chat</span>
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-pretty text-foreground/80 md:text-lg">
               I’m looking for my place in UX research and product design. I’d love to hear about you and your team.

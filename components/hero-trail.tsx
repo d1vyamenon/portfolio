@@ -57,8 +57,9 @@ export function HeroTrail({ anchorId, className, end = 0.25 }: HeroTrailProps) {
     const { width: W, height: H, startX: sx } = geo
     endX = W * end
     path = [
-      `M ${sx} 0`,
-      `C ${sx} ${H * 0.28}, ${W * 0.5} ${H * 0.14}, ${W * 0.6} ${H * 0.4}`,
+      // Leave "journey" sideways, then curve down into the loop.
+      `M ${sx} -7`,
+      `C ${sx + Math.min(170, W * 0.22)} -7, ${W * 0.56} ${H * 0.06}, ${W * 0.6} ${H * 0.4}`,
       `C ${W * 0.66} ${H * 0.58}, ${W * 0.52} ${H * 0.66}, ${W * 0.47} ${H * 0.55}`,
       `C ${W * 0.43} ${H * 0.45}, ${W * 0.58} ${H * 0.46}, ${W * 0.56} ${H * 0.66}`,
       `C ${W * 0.54} ${H * 0.86}, ${endX} ${H * 0.8}, ${endX} ${H}`,

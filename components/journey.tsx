@@ -3,7 +3,7 @@
 import { Fragment } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { JourneyConnector } from '@/components/journey-connector'
+import { JourneyConnector, type ConnectorStyle } from '@/components/journey-connector'
 import { ProjectCover } from '@/components/project-cover'
 import { cn } from '@/lib/utils'
 import { useInView } from '@/hooks/use-in-view'
@@ -100,6 +100,9 @@ function JourneyStop({ project, index }: { project: Stop; index: number }) {
   )
 }
 
+// Some stretches of the path stay plain; others get a loop or a wave.
+const FLOURISHES: ConnectorStyle[] = ['loop', 'plain', 'wave', 'double-loop', 'plain', 'loop', 'plain']
+
 /** The homepage journey: projects alternate sides, linked by a dotted path, newest first. */
 export function Journey({ stops }: { stops: Stop[] }) {
   const x = (i: number) => (i % 2 === 0 ? 25 : 75)
@@ -115,6 +118,7 @@ export function Journey({ stops }: { stops: Stop[] }) {
           <JourneyConnector
             from={x(index)}
             to={index < stops.length - 1 ? x(index + 1) : 50}
+            variant={FLOURISHES[index % FLOURISHES.length]}
             className="h-24 md:h-32"
           />
         </Fragment>
