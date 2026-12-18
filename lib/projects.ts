@@ -606,8 +606,7 @@ const projectsChronological: Project[] = [
     cover: { icon: 'interviews', tone: 'plum' },
     band: { title: 'EPAM Systems', subtitle: 'Enterprise AI Adoption Research' },
     overview: [
-      'As a **UX Research Associate** at EPAM Systems, I explored **why enterprise AI adoption stalls** in the energy industry, even as companies invest heavily in it. I wrote the **interview questions**, interviewed **8 senior technology and AI leaders**, and turned their long, open-ended answers into **synthesized data** the team could act on.',
-      'The result is a clearer picture of what helps and what holds back AI adoption, and a set of **new questions to explore in future interviews**. Participant and company details are kept anonymous.',
+      'As a **UX Research Associate** at EPAM Systems, I explored **why enterprise AI adoption stalls** in the energy industry, even as companies invest heavily in it. I interviewed **senior technology and AI leaders** at multiple companies across the industry to build a stronger understanding of where the core hesitation exists in full AI adoption. By synthesizing data from these interviews, I was able to paint a **clearer picture of what helps and what holds back AI adoption**.',
     ],
     sections: [
       {
