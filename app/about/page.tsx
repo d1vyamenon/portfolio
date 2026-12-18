@@ -122,7 +122,7 @@ export default function AboutPage() {
             <h1 id="about-title" className="font-serif text-5xl leading-[1] tracking-tight text-balance md:text-7xl">
               Nice to meet you!
             </h1>
-            <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-pretty md:text-xl">
+            <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-pretty">
               <p>
                 My name is Divya and I’m a Master of Human-Computer Interaction student at Carnegie Mellon University.
                 Before coming to CMU, I completed my B.S. in Cognitive Science at UC San Diego and my A.S. in Health
