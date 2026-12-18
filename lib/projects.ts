@@ -360,7 +360,7 @@ const projectsChronological: Project[] = [
       'Ran a full-scale usability test of Atlas AI that informed 3 feature redesigns, then laid the research foundation for an AI-driven product redesign.',
     tags: ['Usability testing', 'Personas', 'Lo-fi design'],
     tools: ['Dovetail', 'Figma', 'Cursor', 'Miro', 'Figma Make'],
-    skills: ['Usability Testing', 'Heuristic Evaluation', 'User Research', 'User Personas', 'Wireframing', 'Lo-Fi Design'],
+    skills: ['Usability Testing', 'Heuristic Evaluation', 'User Research', 'User Personas', 'Wireframing', 'UI Design'],
     image: '/projects/cognite.svg',
     imageAlt: 'Cognite logo',
     cover: { icon: 'pointer', tone: 'slate' },
@@ -568,7 +568,8 @@ const projectsChronological: Project[] = [
           { type: 'subheading', text: 'Impact' },
           {
             type: 'p',
-            text: 'While my internship ended before the team began a high-fidelity prototype, I helped **build the framework** for this project through my research and contributions to the wireframes and lo-fi designs. The personas and use cases I synthesized also **streamlined the research process** for future product ideation, and the **research framework I built in Part 1** served as the basis for the research conducted in Part 2.',
+            text: 'While my internship ended before the team began a high-fidelity prototype, I helped **build the framework** for this project through my research and contributions to the wireframes and lo-fi designs. The personas and use cases I synthesized also **streamlined the research process** for future product ideation, and the **research framework I built for my usability test for Atlas AI** served as the basis for the testing conducted in Part 2.',
+
           },
         ],
       },
