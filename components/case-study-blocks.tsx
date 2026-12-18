@@ -138,13 +138,13 @@ export function CaseStudyBlock({ block }: { block: Block }) {
 
     case 'cards':
       if (block.steps) {
-        // Ordered steps: small arrows between them (pointing right on wide screens, down on phones).
+        // Ordered steps: small arrows centered between them (pointing right on wide screens, down on phones).
         return (
-          <ol className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+          <ol className="flex flex-col gap-4 md:flex-row md:items-center md:gap-6">
             {block.items.map((card, i) => (
               <Fragment key={card.title}>
                 {i > 0 ? (
-                  <li aria-hidden="true" className="flex shrink-0 justify-start md:pt-2">
+                  <li aria-hidden="true" className="flex shrink-0 justify-start">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
