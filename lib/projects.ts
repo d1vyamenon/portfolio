@@ -67,8 +67,8 @@ export type Block =
       /** Number the bullets to match numbered markers on the image. */
       numbered?: boolean
     }
-  /** Interview questions grouped by theme: one row per theme, with a sample question. */
-  | { type: 'questions'; items: { theme: string; question: string }[] }
+  /** Interview questions grouped by theme: one row per theme, with its questions listed. */
+  | { type: 'questions'; items: { theme: string; questions: string[] }[] }
   /** Findings told as a story: each theme gets a headline and a short paragraph, stacked. */
   | { type: 'themes'; items: { title: string; text: string }[] }
   /** A single key statement, set large, e.g. a "how might we" question. */
@@ -624,16 +624,54 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'I wrote about **16 open-ended questions across five themes**, leaving room for follow-ups so each conversation could go deeper where it mattered. A few of them:',
+            text: 'I wrote **18 open-ended questions across five themes**, leaving room for follow-ups so each conversation could go deeper where it mattered.',
           },
           {
             type: 'questions',
             items: [
-              { theme: 'Background', question: 'When did AI first become relevant to your role, and what changed operationally at that point?' },
-              { theme: 'Trust', question: 'In high-consequence workflows, what needs to be true for your organization to trust an AI system enough to act on its output?' },
-              { theme: 'Workflow', question: 'Where should the boundary sit between AI assistance, AI recommendation, and autonomous action?' },
-              { theme: 'Limitations', question: 'Many AI initiatives show promise in pilots but struggle to scale. Where does the breakdown happen?' },
-              { theme: 'User experience', question: 'At what point does user experience become more important than model performance?' },
+              {
+                theme: 'Background',
+                questions: [
+                  'Can you describe your current role, including where you sit in the organization and how directly you’re involved in AI-related decisions or deployments?',
+                  'When did AI first become relevant to your role or sector, and what changed operationally at that point?',
+                  'Thinking back to the first AI initiative your organization treated as strategically important, what outcomes was leadership expecting it to improve, and how were those expectations evaluated?',
+                  'AI has evolved at a very quick pace. Was there a specific “pivot” moment where a project was killed or fundamentally redesigned because an early assumption about the data or the user failed?',
+                  'How does your organization decide which operational problems are worth applying AI to versus solving through conventional software or process improvements?',
+                ],
+              },
+              {
+                theme: 'Trust',
+                questions: [
+                  'Can you describe a situation where an AI system was technically accurate but still not trusted enough to be used in a high-consequence decision? What was missing: explainability, accountability, consistency, organizational approval, or something else?',
+                  'In high-consequence workflows, what specifically needs to be true for your organization to trust an AI system enough to act on its output?',
+                ],
+              },
+              {
+                theme: 'Workflow',
+                questions: [
+                  'Which operational metrics are AI initiatives expected to influence today, and which of those areas has produced measurable value versus remaining largely experimental?',
+                  'How important is workflow integration to the success or failure of an AI system in your organization?',
+                  'Where should the boundary sit between AI assistance, AI recommendation, and autonomous action in your industry?',
+                  'Do experienced operators interact with AI systems differently than newer employees? Does AI amplify expertise, or compensate for lack of experience?',
+                ],
+              },
+              {
+                theme: 'Limitations',
+                questions: [
+                  'Many AI initiatives show promise in pilot programs but struggle to scale into sustained operational use. Where does the breakdown usually occur? Can you think of a case where the model worked, but the deployment still failed?',
+                  'Other industries, such as pharma and life sciences, appear to adopt new technologies more aggressively because innovation is tied to high-stakes outcomes. To what extent does the absence of a perceived crisis contribute to failed AI adoption in your industry?',
+                  'If you compare successful AI deployments against unsuccessful ones, what factors most consistently separate the two?',
+                  'Where has AI adoption underperformed expectations within your domain, and what do those cases reveal about the limits of current enterprise AI? Are there areas where adoption will remain limited regardless of technological improvement?',
+                ],
+              },
+              {
+                theme: 'User experience',
+                questions: [
+                  'How much of successful AI adoption depends on improving the technology itself versus improving how people interact with and operationalize it?',
+                  'At what point does user experience become more important than model performance in determining whether an AI system scales successfully?',
+                  'If you could redesign one aspect of how enterprise AI systems interact with users today, what would you change first?',
+                ],
+              },
             ],
           },
           { type: 'subheading', text: 'From ambiguous answers to synthesized data' },

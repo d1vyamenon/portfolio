@@ -417,8 +417,17 @@ export function CaseStudyBlock({ block }: { block: Block }) {
               key={item.theme}
               className="grid gap-1 border-b border-foreground/15 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8"
             >
-              <dt className="text-xs font-semibold tracking-[0.12em] text-accent uppercase md:pt-1.5">{item.theme}</dt>
-              <dd className="font-serif text-xl leading-snug text-pretty md:text-2xl">“{item.question}”</dd>
+              <dt className="font-serif text-2xl leading-tight text-accent">{item.theme}</dt>
+              <dd>
+                <ul className="space-y-2.5">
+                  {item.questions.map((q) => (
+                    <li key={q} className="flex gap-3 leading-relaxed text-pretty text-foreground/80">
+                      <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{q}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>
