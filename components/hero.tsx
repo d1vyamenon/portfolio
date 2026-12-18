@@ -52,12 +52,18 @@ export function Hero() {
           <p className="mt-8 max-w-2xl text-xl leading-snug text-balance md:text-2xl">
             Bridging human cognition and intuitive interaction.
           </p>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
-            I apply HCI principles and thoughtful UI design to make complex technology feel second nature, always
-            designing <strong className="font-semibold text-foreground">for the user first, for good and for everyone</strong>. That means no manipulative patterns, and
-            experiences that adapt to differences in ability. I’m looking for <strong className="font-semibold text-foreground">product design</strong> and{' '}
-            <strong className="font-semibold text-foreground">UX research</strong> roles, especially in healthcare, where I can dig into the problems no one knew existed.
-          </p>
+          <div className="mt-4 max-w-xl space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
+            <p>
+              I apply HCI principles and thoughtful UI design to make complex technology feel second nature, always
+              designing <strong className="font-semibold text-foreground">for the user first, for good and for everyone</strong>. That means designing experiences that
+              are adaptive to differences in ability and devoid of manipulative patterns.
+            </p>
+            <p>
+              Currently an MHCI student at CMU, I’m looking for <strong className="font-semibold text-foreground">product design</strong> and{' '}
+              <strong className="font-semibold text-foreground">UX research</strong> roles for once I graduate, especially roles where I can dig into the problems no one
+              knew existed.
+            </p>
+          </div>
           <p className="mt-9 text-lg font-medium text-accent md:text-xl">
             View my journey
             {/* The dotted trail starts right here, just after the word "journey". */}
