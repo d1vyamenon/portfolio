@@ -40,7 +40,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="site-container pt-8 md:pt-12">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p className="mb-6 text-sm font-medium tracking-[0.12em] text-accent uppercase">
+          <p className="mb-6 text-sm font-bold tracking-[0.12em] text-foreground uppercase">
             Product Designer &amp; UX Researcher
           </p>
           <h1
@@ -56,8 +56,8 @@ export function Hero() {
               are adaptive to differences in ability and devoid of manipulative patterns.
             </p>
             <p>
-              Currently an MHCI student at CMU, I’m looking for product design and
-              UX research roles for once I graduate, especially roles where I can dig into the problems no one
+              Currently an MHCI student at CMU, I’m looking for{' '}
+              <strong className="font-semibold text-foreground">product design and UX research roles</strong> for once I graduate, especially roles where I can dig into the problems no one
               knew existed.
             </p>
           </div>
