@@ -71,10 +71,10 @@ function JourneyStop({ project, index }: { project: Stop; index: number }) {
           </span>
           <span className="text-muted-foreground">{project.org}</span>
         </p>
-        <h3 id={`${project.slug}-title`} className="mt-3 font-serif text-5xl tracking-tight text-balance md:text-6xl">
+        <h3 id={`${project.slug}-title`} className="mt-4 font-serif text-5xl leading-[1.02] tracking-tight text-balance [text-box:trim-both_cap_alphabetic] md:text-6xl">
           {project.title}
         </h3>
-        <p className="mt-3 text-base text-muted-foreground md:text-lg">
+        <p className="mt-3.5 text-base text-muted-foreground md:text-lg">
           {project.role}
           <span aria-hidden="true">{' · '}</span>
           {project.timeline}
