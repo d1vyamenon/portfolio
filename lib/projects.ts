@@ -289,7 +289,6 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'gallery',
-            narrow: true,
             items: [
               {
                 label: 'Hand sketches: first round',
@@ -305,16 +304,14 @@ const projectsChronological: Project[] = [
                 width: 727,
                 height: 1024,
               },
+              {
+                label: 'Annotated sketch board',
+                src: '/work/amg/sketch-board.png',
+                alt: 'A digital sketch board in white lines on black collecting the strongest concepts, with green handwritten notes such as “mimics increase shape”, “represents higher stock” and “coding”, alongside bar-chart, monogram and wordmark variations.',
+                width: 1024,
+                height: 690,
+              },
             ],
-          },
-          {
-            type: 'image',
-            label: 'Annotated sketch board',
-            src: '/work/amg/sketch-board.png',
-            alt: 'A digital sketch board in white lines on black collecting the strongest concepts, with green handwritten notes such as “mimics increase shape”, “represents higher stock” and “coding”, alongside bar-chart, monogram and wordmark variations.',
-            width: 1024,
-            height: 690,
-            medium: true,
           },
         ],
       },
