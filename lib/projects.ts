@@ -227,7 +227,10 @@ const projectsChronological: Project[] = [
       {
         heading: 'Lo-Fi Wireframes',
         blocks: [
-          { type: 'p', text: 'With **simplicity and consistency** in mind, our redesign included:' },
+          {
+            type: 'p',
+            text: 'Based on our usability testing, we prioritized a **simple, streamlined flow** through the Stories experience and made sure features and functionality stayed **consistent** from screen to screen. Our redesign included:',
+          },
           {
             type: 'list',
             items: [
