@@ -359,7 +359,7 @@ const projectsChronological: Project[] = [
     summary:
       'Ran a full-scale usability test of Atlas AI that informed 3 feature redesigns, then laid the research foundation for an AI-driven product redesign.',
     tags: ['Usability testing', 'Personas', 'Lo-fi design'],
-    tools: ['Dovetail', 'Figma', 'Figma Make', 'Miro', 'Cursor'],
+    tools: ['Dovetail', 'Figma', 'Cursor', 'Miro', 'Figma Make'],
     skills: ['Usability Testing', 'Heuristic Evaluation', 'User Research', 'User Personas', 'Wireframing', 'Lo-Fi Design'],
     image: '/projects/cognite.svg',
     imageAlt: 'Cognite logo',
