@@ -49,10 +49,7 @@ export function Hero() {
           >
             Hi, I’m Divya!
           </h1>
-          <p className="mt-8 max-w-2xl text-xl leading-snug text-balance md:text-2xl">
-            Bridging human cognition and intuitive interaction.
-          </p>
-          <div className="mt-4 max-w-xl space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
+          <div className="mt-8 space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
             <p>
               I apply HCI principles and thoughtful UI design to make complex technology feel second nature, always
               designing for the user first, for good and for everyone. That means designing experiences that
