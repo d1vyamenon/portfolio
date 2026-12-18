@@ -596,64 +596,116 @@ const projectsChronological: Project[] = [
     summary:
       'Led an end-to-end research initiative on how energy enterprises adopt AI, interviewing senior executives about trust, friction and human agency.',
     tags: ['Executive interviews', 'Synthesis', 'Evaluation framework'],
-    skills: ['User Interviews', 'Qualitative Synthesis', 'Research Strategy'],
+    skills: ['Research Strategy', 'Interview Guide Design', 'Executive Interviews', 'Qualitative Synthesis'],
     image: '/projects/epam.svg',
     imageAlt: 'EPAM Systems logo',
     cover: { icon: 'interviews', tone: 'plum' },
     band: { title: 'EPAM Systems', subtitle: 'Enterprise AI Adoption Research' },
-    overview:
-      'As a UX Research Associate at EPAM Systems, I **spearheaded an end-to-end research initiative** investigating how enterprises across the **energy sector** adopt AI and integrate it into their workflows.',
-    draftNote: 'Full case study coming soon',
+    overview: [
+      'As a **UX Research Associate** at EPAM Systems, I set up a research initiative to understand **why enterprise AI adoption stalls** in the energy industry, even as companies invest heavily in it. I designed the research structure from the ground up, interviewed **8 senior technology and AI leaders**, and synthesized what I heard into **cross-interview themes and an article**.',
+      'Rather than a finished product, my outcome was a **repeatable research framework** and the early findings it produced. Participant and company details are kept anonymous.',
+    ],
     sections: [
       {
-        heading: 'Task',
+        heading: 'The Challenge',
         blocks: [
           {
-            type: 'stats',
+            type: 'p',
+            text: 'Across the energy industry, companies are pouring money into AI and celebrating early wins. Yet when it comes to **trusting AI in core operations**, adoption slows down. EPAM wanted to understand, from the people making these decisions, **what actually helps or holds back AI adoption** inside large enterprises.',
+          },
+        ],
+      },
+      {
+        heading: 'Designing the Research',
+        blocks: [
+          {
+            type: 'tools',
             items: [
-              { value: '~10', label: 'in-depth interviews with senior executives' },
-              { value: '7', label: 'energy enterprises represented' },
+              {
+                name: 'Recruiting',
+                detail: '8 senior technology and AI leaders across the energy industry, spanning operators, service providers and technology vendors.',
+              },
+              {
+                name: 'Interview guide',
+                detail: 'About 16 core questions in five themes: background, trust, workflow, limitations and user experience, with room for follow-ups.',
+              },
+              {
+                name: 'Interview matrix',
+                detail: 'Every answer logged in one shared sheet, by question and participant, so responses could be compared side by side.',
+              },
+              {
+                name: 'Synthesis report',
+                detail: 'Cross-interview themes, points of disagreement, and a short profile of each participant’s stance on AI.',
+              },
             ],
           },
-        ],
-      },
-      {
-        heading: 'The Process',
-        blocks: [
+          { type: 'subheading', text: 'The Process' },
           {
             type: 'flow',
-            items: ['Interview Executives', 'Synthesize Findings', 'Build an Evaluation Framework'],
+            items: ['Write the interview guide', 'Interview senior leaders', 'Log answers in the matrix', 'Synthesize themes and tensions', 'Write the article'],
           },
         ],
       },
       {
-        heading: 'Research Focus',
+        heading: 'Findings',
         blocks: [
+          { type: 'subheading', text: 'Where leaders agreed' },
           {
-            type: 'p',
-            text: 'The interviews evaluated three areas of how energy enterprises work with AI:',
+            type: 'insights',
+            items: [
+              {
+                title: 'Trust, not technology, is what stalls adoption.',
+                evidence:
+                  'People forgive human error far more readily than machine error, and when an AI-driven decision goes wrong, there is no one to hold accountable. In high-consequence work, that makes leaders cautious.',
+              },
+              {
+                title: 'Black boxes don’t get used.',
+                evidence:
+                  'AI code generation earned trust because developers can trace and check it. In complex physical work, leaders wanted to see confidence levels, adjust parameters and edit outputs before acting on them.',
+              },
+              {
+                title: 'Friction kills adoption.',
+                evidence:
+                  'Standalone tools that pull people out of their everyday software are quickly abandoned. AI has to live inside existing workflows and reduce the steps people take.',
+              },
+              {
+                title: 'User experience is an afterthought.',
+                evidence:
+                  'Many leaders felt AI’s rapid evolution has left UX behind, and that domain experts need to be part of the design process from day one.',
+              },
+            ],
           },
-          { type: 'callouts', items: ['Human-AI interaction', 'Friction points', 'Operational trust'] },
-        ],
-      },
-      {
-        heading: 'Synthesis',
-        blocks: [
+          { type: 'subheading', text: 'Where leaders disagreed' },
           {
-            type: 'p',
-            text: 'I synthesized the interviews to identify **key limitations in enterprise AI tooling** and in **human agency**.',
+            type: 'cards',
+            items: [
+              {
+                title: 'How much autonomy',
+                text: 'Half wanted AI kept to assistance and recommendation, while only a quarter saw full autonomy as a realistic goal.',
+              },
+              {
+                title: 'Build or buy',
+                text: 'Over 40% saw outside vendors as necessary for large-scale deployment; the rest were unsure whether internal teams or external solutions had the edge.',
+              },
+              {
+                title: 'What “scale” means',
+                text: 'Some saw the biggest return in tools tailored to a single operation; others said tools must work across many organizations to justify the cost.',
+              },
+            ],
           },
-          { type: 'image', label: 'Affinity map or synthesis board', shape: 'wide' },
         ],
       },
       {
         heading: 'Impact',
         blocks: [
           {
-            type: 'p',
-            text: 'I formulated an **enterprise AI evaluation framework** to standardize long-term UX assessment.',
+            type: 'statement',
+            text: 'Adoption won’t come from computational power alone, but from balancing technological innovation with human agency.',
           },
-          { type: 'image', label: 'Evaluation framework', shape: 'wide' },
+          {
+            type: 'p',
+            text: 'I turned the synthesis into a **short article** on why trust and transparency, not capability, decide whether AI is adopted. The guide, matrix and report were built so the team could **repeat the interviews and dig into the new questions my findings raised**, such as where autonomy should stop and when to build versus buy.',
+          },
         ],
       },
     ],
