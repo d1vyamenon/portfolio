@@ -45,11 +45,11 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="font-serif text-5xl leading-[0.95] font-normal tracking-tight whitespace-nowrap text-accent sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl"
+            className="font-serif text-5xl leading-[0.95] font-normal [text-box:trim-both_cap_alphabetic] tracking-tight whitespace-nowrap text-accent sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl"
           >
             Hi, I’m Divya!
           </h1>
-          <div className="mt-8 space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
+          <div className="mt-7 space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
             <p>
               I apply HCI principles and thoughtful UI design to make complex technology feel second nature. I
               approach my work with the user as my highest priority. That means designing experiences that
