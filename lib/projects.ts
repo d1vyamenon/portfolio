@@ -330,7 +330,7 @@ const projectsChronological: Project[] = [
             items: [
             {
               label: 'Hi-fi mockup: rising bars',
-              src: '/work/amg/hifi-bars.png',
+              src: '/work/amg/hifi-bars-clear.png',
             bare: true,
               alt: 'Hi-fi logo mockup: five green bars stepping up from dark to bright green beside a serif “AMG” with “INVEST” spaced out below.',
               width: 1146,
@@ -338,7 +338,7 @@ const projectsChronological: Project[] = [
             },
             {
               label: 'Hi-fi mockup: 3D bars',
-              src: '/work/amg/hifi-3d-bars.png',
+              src: '/work/amg/hifi-3d-bars-clear.png',
             bare: true,
               alt: 'Hi-fi logo mockup: a large serif “AMG” with “Invest” beneath, beside three overlapping translucent green 3D bars rising to the right.',
               width: 1146,
@@ -346,7 +346,7 @@ const projectsChronological: Project[] = [
             },
             {
               label: 'Hi-fi mockup: mountain peaks',
-              src: '/work/amg/hifi-mountains.png',
+              src: '/work/amg/hifi-mountains-clear.png',
             bare: true,
               alt: 'Hi-fi logo mockup: a lowercase serif “amg” with “INVEST” below, followed by small overlapping triangles rising in a light-to-bright green gradient.',
               width: 1146,
@@ -366,7 +366,7 @@ const projectsChronological: Project[] = [
           {
             type: 'image',
             label: 'Final AMG Invest logo',
-            src: '/work/amg/final-logo.png',
+            src: '/work/amg/final-logo-clear.png',
             bare: true,
             alt: 'The final AMG Invest logo: five overlapping triangles rising left to right in a light-to-bright green gradient, with a thin upward arrow tracing their peaks, above a large lowercase serif “amg” and the word INVEST in spaced capitals.',
             width: 1146,
