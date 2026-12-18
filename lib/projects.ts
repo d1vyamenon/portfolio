@@ -287,11 +287,30 @@ const projectsChronological: Project[] = [
           {
             type: 'gallery',
             items: [
-              { label: 'Hand sketches: first round', shape: 'square' },
-              { label: 'Sketch concepts 1–6', shape: 'square' },
+              {
+                label: 'Hand sketches: first round',
+                src: '/work/amg/sketches-first-round.png',
+                alt: 'A page of quick black line sketches exploring AMG Invest logos: rising bar charts, skyline-like columns, and zigzag mountain peaks with upward arrows, each paired with hand-lettered “AMG invest” wordmarks.',
+                width: 727,
+                height: 1024,
+              },
+              {
+                label: 'Sketch concepts 1–6',
+                src: '/work/amg/sketch-concepts.png',
+                alt: 'Six numbered logo concepts: layered parallelogram blocks joined by lines with “amg<invest>”, the same blocks with dashes, a rising bar chart over “AMG INVEST”, a geometric boxed AMG monogram with a small bar chart, a serif “Invest AMG” beside 3D bars on black, and outlined mountain peaks with an arrow above “AMG invest”.',
+                width: 727,
+                height: 1024,
+              },
             ],
           },
-          { type: 'image', label: 'Annotated sketch board', shape: 'wide' },
+          {
+            type: 'image',
+            label: 'Annotated sketch board',
+            src: '/work/amg/sketch-board.png',
+            alt: 'A digital sketch board in white lines on black collecting the strongest concepts, with green handwritten notes such as “mimics increase shape”, “represents higher stock” and “coding”, alongside bar-chart, monogram and wordmark variations.',
+            width: 1024,
+            height: 690,
+          },
         ],
       },
       {
