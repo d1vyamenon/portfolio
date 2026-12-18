@@ -49,6 +49,8 @@ export type Block =
   | { type: 'gallery'; items: ImageSlot[] }
   /** Small italic disclaimer text. */
   | { type: 'note'; text: string }
+  /** Participant groups shown as outlined "ID cards": small label, name, then traits. */
+  | { type: 'profiles'; items: { label: string; title: string; items: string[] }[] }
   /** A subheading inside a section. */
   | { type: 'subheading'; text: string }
   /** Audit findings: a WCAG criterion, what was wrong, and how many pages it affected. */
@@ -409,8 +411,23 @@ const projectsChronological: Project[] = [
           },
           { type: 'subheading', text: 'User Background' },
           {
-            type: 'p',
-            text: 'I tested with two groups to compare how familiarity shapes the experience. **Experienced users** were “super users” of Atlas AI with a strong understanding of agent-based models. **Inexperienced users** had never used CDF, Atlas AI or other Cognite products; most came from a computer science background and were familiar with AI systems, but not with agent builders.',
+            type: 'profiles',
+            items: [
+              {
+                label: 'Participant group A',
+                title: 'Experienced',
+                items: ['“Super users” of Atlas AI', 'Strong understanding of agent-based models'],
+              },
+              {
+                label: 'Participant group B',
+                title: 'Inexperienced',
+                items: [
+                  'Had never used CDF, Atlas AI or other Cognite products',
+                  'Often familiar with AI systems, but not agent builders',
+                  'Computer science background',
+                ],
+              },
+            ],
           },
           { type: 'subheading', text: 'Key Performance Indicators' },
           {
