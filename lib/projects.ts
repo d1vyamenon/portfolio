@@ -674,10 +674,10 @@ const projectsChronological: Project[] = [
               },
             ],
           },
-          { type: 'subheading', text: 'From ambiguous answers to synthesized data' },
+          { type: 'subheading', text: 'Analyzing the Data' },
           {
             type: 'p',
-            text: 'Senior leaders rarely answer in neat, comparable ways. I logged every response by **question and participant**, then worked through the answers to pull out **recurring themes, points of agreement and disagreement**, and **where each leader stood on AI**. That turned hours of open-ended conversation into data the team could compare and build on.',
+            text: 'Senior leaders rarely answer in neat, comparable ways. I logged every response by **question and participant** and wrote **interpretation notes** for each interview, then worked through them to pull out **recurring themes, points of agreement and disagreement**, and **where each leader stood on AI**. That turned hours of open-ended conversation into data the team could compare and build on.',
           },
         ],
       },
