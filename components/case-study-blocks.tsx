@@ -1,7 +1,7 @@
 import { Fragment, type CSSProperties } from 'react'
 import { LoopVideo } from '@/components/loop-video'
 import Image from 'next/image'
-import { ArrowUpRight, ImageIcon, UserRound } from 'lucide-react'
+import { ArrowUpRight, ImageIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Block, ImageSlot } from '@/lib/projects'
 import { withBase } from '@/lib/base-path'
@@ -521,12 +521,6 @@ export function CaseStudyBlock({ block }: { block: Block }) {
           {block.items.map((profile) => (
             <div key={profile.title} className="rounded-[1.25rem] border border-foreground/20 p-6 md:p-7">
               <div className="flex items-center gap-4 border-b border-dashed border-foreground/20 pb-5">
-                <span
-                  aria-hidden="true"
-                  className="flex size-14 shrink-0 items-center justify-center rounded-full border border-accent/40 text-accent"
-                >
-                  <UserRound className="size-7" strokeWidth={1.5} />
-                </span>
                 <div>
                   <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">{profile.label}</p>
                   <h4 className="mt-1 font-serif text-2xl leading-tight">{profile.title}</h4>
