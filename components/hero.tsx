@@ -55,12 +55,12 @@ export function Hero() {
           <div className="mt-4 max-w-xl space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
             <p>
               I apply HCI principles and thoughtful UI design to make complex technology feel second nature, always
-              designing <strong className="font-semibold text-foreground">for the user first, for good and for everyone</strong>. That means designing experiences that
+              designing for the user first, for good and for everyone. That means designing experiences that
               are adaptive to differences in ability and devoid of manipulative patterns.
             </p>
             <p>
-              Currently an MHCI student at CMU, I’m looking for <strong className="font-semibold text-foreground">product design</strong> and{' '}
-              <strong className="font-semibold text-foreground">UX research</strong> roles for once I graduate, especially roles where I can dig into the problems no one
+              Currently an MHCI student at CMU, I’m looking for product design and
+              UX research roles for once I graduate, especially roles where I can dig into the problems no one
               knew existed.
             </p>
           </div>
