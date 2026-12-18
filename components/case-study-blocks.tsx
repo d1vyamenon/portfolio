@@ -362,7 +362,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       return (
         <figure>
           {block.note ? (
-            <figcaption className="mb-5 text-lg leading-relaxed text-pretty text-foreground/80">{block.note}</figcaption>
+            <figcaption className="mb-5 text-lg leading-relaxed text-pretty text-foreground/80"><Rich text={block.note} /></figcaption>
           ) : null}
           {/* The live prototype is a desktop page, so it's embedded on larger screens only. */}
           <div className="hidden overflow-hidden rounded-[1rem] border border-foreground/10 bg-card md:block">

@@ -1124,7 +1124,7 @@ const projectsChronological: Project[] = [
             type: 'prototype',
             src: 'https://d1vyamenon.github.io/filter-redesign/',
             title: 'Interactive prototype of the redesigned OLI Torus filter system',
-            note: 'Use Tab, Enter and Space to open the filters, apply a few and remove them.',
+            note: 'I built this interactive prototype with **Claude**, turning my hi-fi designs into working code so the filters can be tried with a real keyboard. Use Tab, Enter and Space to open the filters, apply a few and remove them.',
           },
           { type: 'subheading', text: 'Design Breakdown' },
           {
