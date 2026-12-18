@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { DM_Sans, Newsreader } from 'next/font/google'
+import { ScrollToTop } from '@/components/scroll-to-top'
 import './globals.css'
 
 // DM Sans: a friendly, rounded sans for body text and labels.
@@ -34,6 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${newsreader.variable} bg-background`}>
       <body className="font-sans antialiased">
+        <ScrollToTop />
         {children}
       </body>
     </html>
