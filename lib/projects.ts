@@ -368,15 +368,6 @@ const projectsChronological: Project[] = [
           },
         ],
       },
-      {
-        heading: 'Reflection',
-        blocks: [
-          {
-            type: 'p',
-            text: 'This project opened my eyes to the importance of **balancing aesthetics with usability**. Most of my research centered on the industry itself, which let me approach the project with a sense of familiarity with the target audience. While intimidating, it challenged my creative thinking and technical skills and taught me lessons about UI/UX I couldn’t have learned in a classroom.',
-          },
-        ],
-      },
     ],
   },
   {
