@@ -123,11 +123,11 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       // Steps in order, with small arrows between them (pointing right on wide screens, down on phones).
       return (
         <figure>
-          <ol className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
+          <ol className="flex flex-col gap-3 md:flex-row md:items-start md:gap-5">
             {block.items.map((item, i) => (
               <Fragment key={item}>
                 {i > 0 ? (
-                  <li aria-hidden="true" className="flex shrink-0">
+                  <li aria-hidden="true" className="flex shrink-0 md:self-center">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
