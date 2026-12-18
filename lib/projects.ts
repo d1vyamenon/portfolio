@@ -396,7 +396,7 @@ const projectsChronological: Project[] = [
               },
               {
                 title: 'Usability Testing',
-                text: 'I ran **10+ sessions** with internal and external stakeholders, documenting each user’s click path, thoughts and task success.',
+                text: 'I ran 10+ sessions with internal and external stakeholders, documenting each user’s click path, thoughts and task success.',
               },
             ],
           },
