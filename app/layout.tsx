@@ -13,6 +13,8 @@ const newsreader = Newsreader({
   variable: '--font-newsreader',
 })
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+
 export const metadata: Metadata = {
   title: {
     default: 'Divya Menon — Product Designer & UX Researcher',
@@ -20,6 +22,11 @@ export const metadata: Metadata = {
   },
   description:
     'UX research and design portfolio of Divya Menon, a Carnegie Mellon MHCI student with a background in cognitive science. Follow the path through her case studies.',
+  // "DM" monogram icons, generated at build time (see lib/monogram.tsx). Listed by hand so they include the base path.
+  icons: {
+    icon: [{ url: `${basePath}/favicon.png`, type: 'image/png', sizes: '192x192' }],
+    apple: [{ url: `${basePath}/apple-touch-icon.png`, sizes: '180x180' }],
+  },
 }
 
 export const viewport: Viewport = {
