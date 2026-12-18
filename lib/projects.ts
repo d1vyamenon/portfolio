@@ -377,14 +377,26 @@ const projectsChronological: Project[] = [
           },
           { type: 'subheading', text: 'The Process' },
           {
-            type: 'flow',
+            type: 'cards',
+            steps: true,
             items: [
-              'Build a Base Understanding',
-              'Conduct Heuristic Evaluation*',
-              'Formulate Research Plan',
-              'Run Usability Testing',
+              {
+                title: 'Build a Base Understanding',
+                text: 'I spent about 3 days exploring CDF, learning Cognite’s design system and watching past concept validations to understand who Atlas AI serves.',
+              },
+              {
+                title: 'Conduct Heuristic Evaluation',
+                text: 'I evaluated Atlas AI against usability heuristics to spot likely problem areas before testing with users.',
+              },
+              {
+                title: 'Formulate Research Plan',
+                text: 'I defined the research questions, participant groups, KPIs and a think-aloud methodology for each session.',
+              },
+              {
+                title: 'Run Usability Testing',
+                text: 'I ran **10+ sessions** with internal and external stakeholders, documenting each user’s click path, thoughts and task success.',
+              },
             ],
-            note: '*Due to confidentiality agreements, I am limited in how much I can share about this process.',
           },
           { type: 'subheading', text: 'Research Questions' },
           {
@@ -402,8 +414,23 @@ const projectsChronological: Project[] = [
           },
           { type: 'subheading', text: 'Key Performance Indicators' },
           {
-            type: 'p',
-            text: 'I measured each session **qualitatively**, tracking unique and recurring complaints, along with personal frustrations that hindered usability without stopping the task, and **quantitatively**, through the time it took to complete the task (or to say they couldn’t continue) and the overall success and failure rate.',
+            type: 'columns',
+            items: [
+              {
+                title: 'Qualitative',
+                items: [
+                  'Complaints: unique issues and consistent issues',
+                  'Personal complaints: hindered usability but didn’t prevent completing the task',
+                ],
+              },
+              {
+                title: 'Quantitative',
+                items: [
+                  'Time indicators: time to complete the task, or to say they couldn’t continue',
+                  'Failure/success rate: participants who couldn’t complete the task vs. those who did',
+                ],
+              },
+            ],
           },
           { type: 'subheading', text: 'Methodology' },
           {
@@ -439,6 +466,7 @@ const projectsChronological: Project[] = [
             type: 'p',
             text: 'To build a stronger understanding of our target users, I used **Dovetail** to read through transcripts from past customer research. I mapped out users’ **current pain points**, their **primary needs** and **wants**, and **how the current product does and doesn’t fulfill them**, then synthesized these findings into user personas and use-case workflows.',
           },
+          { type: 'note', text: 'Images in this section are shown at low resolution due to confidentiality agreements.' },
           {
             type: 'gallery',
             items: [
