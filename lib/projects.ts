@@ -42,7 +42,7 @@ export type Block =
   /** Titled cards in a grid. */
   | { type: 'cards'; items: { title: string; text: string }[]; /** Show as ordered steps with arrows between them. */ steps?: boolean }
   /** Full-width stacked boxes, e.g. goals or methodology rules. */
-  | { type: 'callouts'; items: string[] }
+  | { type: 'callouts'; items: string[]; /** No divider lines between items. */ plain?: boolean }
   /** Side-by-side titled lists, e.g. experienced vs. inexperienced users. */
   | { type: 'columns'; items: { title: string; items: string[] }[] }
   | ({ type: 'image' } & ImageSlot)
@@ -357,14 +357,14 @@ const projectsChronological: Project[] = [
     summary:
       'Ran a full-scale usability test of Atlas AI that informed 3 feature redesigns, then laid the research foundation for an AI-driven product redesign.',
     tags: ['Usability testing', 'Personas', 'Lo-fi design'],
-    tools: ['Dovetail', 'Figma', 'Miro', 'Cursor'],
+    tools: ['Dovetail', 'Figma', 'Figma Make', 'Miro', 'Cursor'],
     skills: ['Usability Testing', 'Heuristic Evaluation', 'User Research', 'User Personas', 'Wireframing', 'Lo-Fi Design'],
     image: '/projects/cognite.svg',
     imageAlt: 'Cognite logo',
     cover: { icon: 'pointer', tone: 'slate' },
     band: { title: 'Cognite', subtitle: 'Usability Testing + AI Product Ideation' },
     overview: [
-      'As a product design intern at Cognite, I worked on two projects. First, I ran a **full-scale usability test** on one of Cognite’s products, Atlas AI, **identifying core usability issues** that led to **key feature modifications** in upcoming product updates.',
+      'As a product design intern at Cognite, I worked on two projects. First, I ran a **full-scale usability test** on one of Cognite’s products, Atlas AI, across **10+ sessions with internal and external stakeholders**. The core usability issues I identified directly informed **3 high-impact feature redesigns** in upcoming product updates.',
       'In the second half of my internship, I contributed to an **end-to-end redesign** of an existing product’s interface to integrate an **AI-driven system**, establishing foundational UX assets: **user personas, workflows, and lo-fi UI designs**.',
     ],
     sections: [
@@ -374,13 +374,6 @@ const projectsChronological: Project[] = [
           {
             type: 'p',
             text: 'My team decided to take advantage of the fact that I was a new face at Cognite, completely unfamiliar with their product: **Cognite Data Fusion**, aka CDF. Within CDF, clients can use an AI agent builder called **Atlas AI**. My unfamiliarity was ironically a strength that let me assess the product with a blank slate, and I was tasked with running a **full-scale usability test** on Atlas AI. After exploring CDF for a few days, I came up with a plan for executing the testing.',
-          },
-          {
-            type: 'stats',
-            items: [
-              { value: '10+', label: 'usability sessions with internal and external stakeholders' },
-              { value: '3', label: 'high-impact feature redesigns informed by the findings' },
-            ],
           },
           { type: 'subheading', text: 'The Process' },
           {
@@ -393,24 +386,6 @@ const projectsChronological: Project[] = [
             ],
             note: '*Due to confidentiality agreements, I am limited in how much I can share about this process.',
           },
-          { type: 'subheading', text: 'Building a Base Understanding' },
-          {
-            type: 'cards',
-            items: [
-              {
-                title: 'Product Familiarity',
-                text: 'I spent about 3 days fully exploring CDF and understanding everything I could, in order to know the intentions behind the design.',
-              },
-              {
-                title: 'Company Standards',
-                text: 'Every company has its own design system. Fully understanding the values and baselines of Cognite’s design system was vital to running this test.',
-              },
-              {
-                title: 'Target Audience',
-                text: 'I watched recordings of concept validations for other Cognite products to better understand the client base Atlas AI targets.',
-              },
-            ],
-          },
           { type: 'subheading', text: 'Research Questions' },
           {
             type: 'list',
@@ -422,45 +397,18 @@ const projectsChronological: Project[] = [
           },
           { type: 'subheading', text: 'User Background' },
           {
-            type: 'columns',
-            items: [
-              {
-                title: 'Experienced',
-                items: ['“Super users” of Atlas AI', 'Strong understanding of agent-based models'],
-              },
-              {
-                title: 'Inexperienced',
-                items: [
-                  'Had never used CDF, Atlas AI, or other Cognite products',
-                  'Often familiar with AI systems, but not agent builders',
-                  'Computer science background',
-                ],
-              },
-            ],
+            type: 'p',
+            text: 'I tested with two groups to compare how familiarity shapes the experience. **Experienced users** were “super users” of Atlas AI with a strong understanding of agent-based models. **Inexperienced users** had never used CDF, Atlas AI or other Cognite products; most came from a computer science background and were familiar with AI systems, but not with agent builders.',
           },
           { type: 'subheading', text: 'Key Performance Indicators' },
           {
-            type: 'columns',
-            items: [
-              {
-                title: 'Qualitative',
-                items: [
-                  'Complaints: unique issues and consistent issues',
-                  'Personal complaints: hindered usability but didn’t prevent completing the task',
-                ],
-              },
-              {
-                title: 'Quantitative',
-                items: [
-                  'Time indicators: time to complete the task, or to say they couldn’t continue',
-                  'Failure/success rate: participants who couldn’t complete the task vs. those who did',
-                ],
-              },
-            ],
+            type: 'p',
+            text: 'I measured each session **qualitatively**, tracking unique and recurring complaints, along with personal frustrations that hindered usability without stopping the task, and **quantitatively**, through the time it took to complete the task (or to say they couldn’t continue) and the overall success and failure rate.',
           },
           { type: 'subheading', text: 'Methodology' },
           {
             type: 'callouts',
+            plain: true,
             items: [
               'Users are given a task',
               'Researchers can minimally assist users only if absolutely necessary',
@@ -484,19 +432,13 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'The Cognite design team began exploring how to evolve the product into an **AI-focused user experience**. I was tasked with building and internalizing the context behind the product by creating **user personas and use-case workflows** through in-depth research with Cognite’s customers. Following this research, the design team began building out storyboards and wireframes.',
-          },
-          {
-            type: 'stats',
-            items: [
-              {
-                value: '30%',
-                label: 'faster wireframe-to-prototype transition after bringing generative AI tools into the workflow',
-              },
-            ],
-            caption: 'Using Cursor, Gemini and Figma Make across the internship.',
+            text: 'The Cognite design team began exploring how to evolve the product into an **AI-focused user experience**. I was tasked with building and internalizing the context behind the product by creating **user personas and use-case workflows** through in-depth research with Cognite’s customers. Following this research, the design team began building out storyboards and wireframes, and I used **Cursor** and **Figma Make** to move from wireframes to interactive prototypes more quickly.',
           },
           { type: 'subheading', text: 'Use Cases & User Persona Synthesis' },
+          {
+            type: 'p',
+            text: 'To build a stronger understanding of our target users, I used **Dovetail** to read through transcripts from past customer research. I mapped out users’ **current pain points**, their **primary needs** and **wants**, and **how the current product does and doesn’t fulfill them**, then synthesized these findings into user personas and use-case workflows.',
+          },
           {
             type: 'gallery',
             items: [
@@ -518,16 +460,7 @@ const projectsChronological: Project[] = [
           { type: 'subheading', text: 'Impact' },
           {
             type: 'p',
-            text: 'While my internship ended before the team began a high-fidelity prototype, I helped **build the framework** for this project through my research and contributions to the wireframes and lo-fi designs. The personas and use cases I synthesized also **streamlined the research process** for future product ideation.',
-          },
-        ],
-      },
-      {
-        heading: 'Reflection',
-        blocks: [
-          {
-            type: 'p',
-            text: 'Learning how to **integrate AI into an existing system** is vital as technology keeps growing. I’m grateful I got to explore the impact and limitations of AI, and I can’t wait to use what I learned on future projects.',
+            text: 'While my internship ended before the team began a high-fidelity prototype, I helped **build the framework** for this project through my research and contributions to the wireframes and lo-fi designs. The personas and use cases I synthesized also **streamlined the research process** for future product ideation, and the **research framework I built in Part 1** served as the basis for the research conducted in Part 2.',
           },
         ],
       },

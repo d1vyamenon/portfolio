@@ -120,19 +120,37 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       )
 
     case 'flow':
+      // Steps in order, with small arrows between them (pointing right on wide screens, down on phones).
       return (
         <figure>
-          <ol className="grid gap-x-8 gap-y-5 md:auto-cols-fr md:grid-flow-col">
+          <ol className="flex flex-col gap-3 md:flex-row md:items-center md:gap-5">
             {block.items.map((item, i) => (
-              <li key={item} className="border-t-2 border-accent pt-3 leading-snug font-medium text-pretty">
-                <span aria-hidden="true" className="mb-1 block font-serif text-lg text-accent">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                {item}
-              </li>
+              <Fragment key={item}>
+                {i > 0 ? (
+                  <li aria-hidden="true" className="flex shrink-0">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-6 rotate-90 text-accent md:rotate-0"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </li>
+                ) : null}
+                <li className="min-w-0 leading-snug font-medium text-pretty md:flex-1">
+                  <span aria-hidden="true" className="mb-1 block font-serif text-lg text-accent">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  {item}
+                </li>
+              </Fragment>
             ))}
           </ol>
-          {block.note ? <figcaption className="mt-4 text-sm text-muted-foreground italic">{block.note}</figcaption> : null}
+          {block.note ? <figcaption className="mt-5 text-sm text-muted-foreground italic">{block.note}</figcaption> : null}
         </figure>
       )
 
@@ -190,11 +208,14 @@ export function CaseStudyBlock({ block }: { block: Block }) {
 
     case 'callouts':
       return (
-        <ul className="border-t border-foreground/15">
+        <ul className={cn(!block.plain && 'border-t border-foreground/15', block.plain && 'space-y-1')}>
           {block.items.map((item, i) => (
             <li
               key={item}
-              className="flex items-baseline gap-5 border-b border-foreground/15 py-4 text-lg leading-snug text-pretty"
+              className={cn(
+                'flex items-baseline gap-5 text-lg leading-snug text-pretty',
+                block.plain ? 'py-2' : 'border-b border-foreground/15 py-4',
+              )}
             >
               <span aria-hidden="true" className="w-7 shrink-0 font-serif text-lg text-accent">
                 {String(i + 1).padStart(2, '0')}
