@@ -50,7 +50,7 @@ export type Block =
   /** Side-by-side titled lists, e.g. experienced vs. inexperienced users. */
   | { type: 'columns'; items: { title: string; items: string[] }[] }
   | ({ type: 'image' } & ImageSlot)
-  | { type: 'gallery'; items: ImageSlot[]; /** Center the row at a smaller width. */ narrow?: boolean }
+  | { type: 'gallery'; items: ImageSlot[]; /** Center the row at a smaller width. */ narrow?: boolean; /** Center the row at a slightly smaller width. */ medium?: boolean }
   /** Small italic disclaimer text. */
   | { type: 'note'; text: string }
   /** Participant groups shown as outlined "ID cards": small label, name, then traits. */
@@ -211,7 +211,7 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Following interviews with college-aged students about their usage and understanding of Instagram Stories, we found:',
+            text: 'We conducted **usability testing** on the current design of Instagram Stories with college-aged students, then followed each session with **brief interviews** about their usage and understanding of the feature. Together, these revealed that:',
           },
           {
             type: 'list',
@@ -281,6 +281,7 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'gallery',
+            medium: true,
             items: [
               {
                 label: 'After: sticker menu',
