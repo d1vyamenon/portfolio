@@ -350,7 +350,7 @@ const projectsChronological: Project[] = [
   },
   {
     slug: 'cognite',
-    title: 'Usability Testing & AI Product Ideation',
+    title: 'Atlas AI & AI Product Ideation',
     org: 'Cognite',
     role: 'Product Design Intern',
     year: '2025',
@@ -364,7 +364,7 @@ const projectsChronological: Project[] = [
     image: '/projects/cognite.svg',
     imageAlt: 'Cognite logo',
     cover: { icon: 'pointer', tone: 'slate' },
-    band: { title: 'Cognite', subtitle: 'Usability Testing + AI Product Ideation' },
+    band: { title: 'Cognite', subtitle: 'Atlas AI + AI Product Ideation' },
     overview: [
       'As a product design intern at Cognite, I worked on two projects. First, I ran a **full-scale usability test** on one of Cognite’s products, Atlas AI, across **10+ sessions with internal and external stakeholders**. The core usability issues I identified directly informed **3 high-impact feature redesigns** in upcoming product updates.',
       'In the second half of my internship, I contributed to an **end-to-end redesign** of an existing product’s interface to integrate an **AI-driven system**, establishing foundational UX assets: **user personas, workflows, and lo-fi UI designs**.',
