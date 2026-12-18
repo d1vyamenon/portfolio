@@ -48,7 +48,7 @@ export type Block =
   /** Side-by-side titled lists, e.g. experienced vs. inexperienced users. */
   | { type: 'columns'; items: { title: string; items: string[] }[] }
   | ({ type: 'image' } & ImageSlot)
-  | { type: 'gallery'; items: ImageSlot[] }
+  | { type: 'gallery'; items: ImageSlot[]; /** Center the row at a smaller width. */ narrow?: boolean }
   /** Small italic disclaimer text. */
   | { type: 'note'; text: string }
   /** Participant groups shown as outlined "ID cards": small label, name, then traits. */
@@ -287,6 +287,7 @@ const projectsChronological: Project[] = [
           },
           {
             type: 'gallery',
+            narrow: true,
             items: [
               {
                 label: 'Hand sketches: first round',
@@ -311,6 +312,7 @@ const projectsChronological: Project[] = [
             alt: 'A digital sketch board in white lines on black collecting the strongest concepts, with green handwritten notes such as “mimics increase shape”, “represents higher stock” and “coding”, alongside bar-chart, monogram and wordmark variations.',
             width: 1024,
             height: 690,
+            medium: true,
           },
         ],
       },
@@ -322,31 +324,30 @@ const projectsChronological: Project[] = [
             text: 'After discussing these sketches with company leadership and getting a better sense of what they were looking for, I created a few **hi-fi mockups in Adobe Illustrator**. These helped me see what the logos could look like outside of messy sketches, kept the project grounded, and created a starting point for the next round of iteration.',
           },
           {
-            type: 'image',
-            label: 'Hi-fi mockup: rising bars',
-            src: '/work/amg/hifi-bars.png',
-            alt: 'Hi-fi logo mockup: five green bars stepping up from dark to bright green beside a serif “AMG” with “INVEST” spaced out below.',
-            width: 1146,
-            height: 491,
-            medium: true,
-          },
-          {
-            type: 'image',
-            label: 'Hi-fi mockup: 3D bars',
-            src: '/work/amg/hifi-3d-bars.png',
-            alt: 'Hi-fi logo mockup: a large serif “AMG” with “Invest” beneath, beside three overlapping translucent green 3D bars rising to the right.',
-            width: 1146,
-            height: 542,
-            medium: true,
-          },
-          {
-            type: 'image',
-            label: 'Hi-fi mockup: mountain peaks',
-            src: '/work/amg/hifi-mountains.png',
-            alt: 'Hi-fi logo mockup: a lowercase serif “amg” with “INVEST” below, followed by small overlapping triangles rising in a light-to-bright green gradient.',
-            width: 1146,
-            height: 549,
-            medium: true,
+            type: 'gallery',
+            items: [
+            {
+              label: 'Hi-fi mockup: rising bars',
+              src: '/work/amg/hifi-bars.png',
+              alt: 'Hi-fi logo mockup: five green bars stepping up from dark to bright green beside a serif “AMG” with “INVEST” spaced out below.',
+              width: 1146,
+              height: 491,
+            },
+            {
+              label: 'Hi-fi mockup: 3D bars',
+              src: '/work/amg/hifi-3d-bars.png',
+              alt: 'Hi-fi logo mockup: a large serif “AMG” with “Invest” beneath, beside three overlapping translucent green 3D bars rising to the right.',
+              width: 1146,
+              height: 542,
+            },
+            {
+              label: 'Hi-fi mockup: mountain peaks',
+              src: '/work/amg/hifi-mountains.png',
+              alt: 'Hi-fi logo mockup: a lowercase serif “amg” with “INVEST” below, followed by small overlapping triangles rising in a light-to-bright green gradient.',
+              width: 1146,
+              height: 549,
+            },
+            ],
           },
         ],
       },

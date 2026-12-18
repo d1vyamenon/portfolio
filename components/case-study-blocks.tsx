@@ -257,7 +257,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       // Real images with known sizes sit in one row at a shared height, each as wide as its shape needs.
       if (block.items.length <= 3 && block.items.every((s) => s.src && s.width && s.height && !s.shape)) {
         return (
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+          <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-start', block.narrow && 'mx-auto max-w-2xl')}>
             {block.items.map((slot, i) => (
               <div
                 key={`${slot.label}-${i}`}
