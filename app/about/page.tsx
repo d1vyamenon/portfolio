@@ -140,8 +140,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* A dotted trail from under the photo down to the next section (starts high enough to hint at scrolling) */}
-        <JourneyConnector from={26} to={10} variant="loop" className="relative z-0 mt-6 h-28 md:h-40 lg:-mt-10" />
+        {/* A dotted trail from the intro down to the next section, like the homepage journey */}
+        <JourneyConnector from={72} to={12} variant="loop" className="mt-2 h-28 md:h-40" />
 
         {/* Besides design: text on the left, the polaroids beside it on large screens */}
         <section
