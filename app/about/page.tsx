@@ -119,7 +119,7 @@ export default function AboutPage() {
 
           <div>
             <h1 id="about-title" className="font-serif text-5xl leading-[1] tracking-tight text-balance md:text-7xl">
-              Nice to meet <span className="text-accent italic">you</span>
+              Nice to meet you
             </h1>
             <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-pretty md:text-xl">
               <p>
@@ -146,7 +146,7 @@ export default function AboutPage() {
         >
           <div>
             <h2 id="outside-title" className="font-serif text-4xl leading-tight tracking-tight text-balance md:text-5xl">
-              Outside of <span className="text-accent italic">design</span>
+              Outside of design
             </h2>
             <p className="mt-8 text-lg leading-relaxed text-pretty">
               After a long day of work and classes, you’ll probably find me at a bouldering gym. When I’m not tearing up
@@ -155,9 +155,9 @@ export default function AboutPage() {
               destress.
             </p>
           </div>
-          <ul className="grid gap-12 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+          <ul className="grid gap-12 sm:flex sm:justify-center sm:gap-0">
             {hobbies.map((h) => (
-              <li key={h.title} className={h.offset}>
+              <li key={h.title} className={cn('relative transition-transform hover:z-10 sm:w-[36%] sm:[&:not(:first-child)]:-ml-[5%] sm:hover:-translate-y-1', h.offset)}>
                 <figure
                   className={cn(
                     'rounded-[0.875rem] bg-[#fbf8f3] p-2.5 pb-3 shadow-[0_14px_36px_-18px_rgba(36,24,26,0.4)]',
