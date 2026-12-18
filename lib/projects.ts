@@ -128,7 +128,7 @@ const projectsChronological: Project[] = [
   {
     slug: 'instagram-stories',
     title: 'Instagram Stories',
-    org: 'Course project',
+    org: 'UC San Diego · Course project',
     logoName: 'Instagram',
     role: 'Design Student',
     year: '2024',
