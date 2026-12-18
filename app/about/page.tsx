@@ -40,7 +40,7 @@ const hobbies: Hobby[] = [
     photo: { src: '', label: 'You on the wall' },
     // Optional looping clip (silent, ~30s). Shown instead of the photo when set.
     video: { src: '/about/bouldering.mp4', poster: '/about/bouldering-poster.jpg', label: 'Divya climbing a bouldering route' },
-    tilt: '-rotate-3', offset: 'lg:mt-0',
+    tilt: '-rotate-3', offset: 'sm:mt-0',
   },
   {
     title: 'Crafting',
@@ -55,7 +55,7 @@ const hobbies: Hobby[] = [
         alt: 'A hand holding a swirling twisted-wire sculpture with small blue beads, in sunlight on a white cushion',
       },
     ],
-    tilt: 'rotate-2', offset: 'lg:mt-20',
+    tilt: 'rotate-2', offset: 'sm:mt-10',
   },
   {
     title: 'Bharatanatyam',
@@ -65,7 +65,7 @@ const hobbies: Hobby[] = [
       poster: '/about/bharatanatyam-poster.jpg',
       label: 'Divya performing Bharatanatyam on stage in a red, orange and blue costume',
     },
-    tilt: '-rotate-2', offset: 'lg:mt-6',
+    tilt: '-rotate-2', offset: 'sm:mt-3',
   },
 ]
 
@@ -139,48 +139,45 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Outside of design: a short lead-in, then the polaroids */}
-        <section aria-labelledby="outside-title" className="mt-28 md:mt-36">
+        {/* Outside of design: text on the left, the polaroids beside it on large screens */}
+        <section
+          aria-labelledby="outside-title"
+          className="mt-20 grid items-center gap-12 md:mt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14"
+        >
           <div>
             <h2 id="outside-title" className="font-serif text-4xl leading-tight tracking-tight text-balance md:text-5xl">
               Outside of <span className="text-accent italic">design</span>
             </h2>
-            <div className="mt-8 grid gap-6 text-lg leading-relaxed text-pretty md:grid-cols-2 md:gap-12">
-              <p>
-                After a long day of work and classes, you’ll probably find me at a bouldering gym. When I’m not tearing
-                up my hands trying to climb little plastic rocks, I love to craft, especially jewelry and accessories!
-              </p>
-              <p>
-                I’m also a trained Bharatanatyam (Indian classical) dancer, and I often re-learn excerpts of past
-                dances as a way to destress.
-              </p>
-            </div>
+            <p className="mt-8 text-lg leading-relaxed text-pretty">
+              After a long day of work and classes, you’ll probably find me at a bouldering gym. When I’m not tearing up
+              my hands trying to climb little plastic rocks, I love to craft, especially jewelry and accessories! I’m also
+              a trained Bharatanatyam (Indian classical) dancer, and I often re-learn excerpts of past dances as a way to
+              destress.
+            </p>
           </div>
-          <div className="mt-16 md:mt-20">
-            <ul className="grid gap-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-14">
-              {hobbies.map((h) => (
-                <li key={h.title} className={h.offset}>
-                  <figure
-                    className={cn(
-                      'rounded-[0.875rem] bg-[#fbf8f3] p-3 pb-4 shadow-[0_14px_36px_-18px_rgba(36,24,26,0.4)]',
-                      h.tilt,
+          <ul className="grid gap-12 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+            {hobbies.map((h) => (
+              <li key={h.title} className={h.offset}>
+                <figure
+                  className={cn(
+                    'rounded-[0.875rem] bg-[#fbf8f3] p-2.5 pb-3 shadow-[0_14px_36px_-18px_rgba(36,24,26,0.4)]',
+                    h.tilt,
+                  )}
+                >
+                  <div className="aspect-[4/5] overflow-hidden rounded-[0.6rem]">
+                    {h.video ? (
+                      <LoopVideo {...h.video} className="rounded-[0.6rem]" />
+                    ) : h.slideshow ? (
+                      <PhotoCarousel photos={h.slideshow} interval={15} className="rounded-[0.6rem]" />
+                    ) : (
+                      <Photo src={h.photo.src} label={h.photo.label} className="rounded-[0.6rem]" />
                     )}
-                  >
-                    <div className="aspect-[4/5] overflow-hidden rounded-[0.6rem]">
-                      {h.video ? (
-                        <LoopVideo {...h.video} className="rounded-[0.6rem]" />
-                      ) : h.slideshow ? (
-                        <PhotoCarousel photos={h.slideshow} interval={15} className="rounded-[0.6rem]" />
-                      ) : (
-                        <Photo src={h.photo.src} label={h.photo.label} className="rounded-[0.6rem]" />
-                      )}
-                    </div>
-                    <figcaption className="pt-4 text-center font-serif text-2xl italic">{h.title}</figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  </div>
+                  <figcaption className="pt-3 text-center font-serif text-xl italic">{h.title}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <SiteFooter showContact={false} />
