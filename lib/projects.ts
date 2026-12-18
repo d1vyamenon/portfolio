@@ -253,24 +253,21 @@ const projectsChronological: Project[] = [
     image: '/projects/amg-invest-logo.png',
     imageAlt: 'AMG Invest logo',
     cover: { icon: 'growth', tone: 'moss' },
-    band: { title: 'AMG Invest', subtitle: 'Brand identity' },
+    band: { title: 'AMG Invest', subtitle: 'Logo Design + Brand Identity' },
     overview:
       'AMG Invest originally brought me on to redesign their website to prioritize usability and marketability. However, it quickly became clear that the company **did not have a unique identity**. The focus of the project then shifted towards **brand development**, and I took on the responsibility of creating the company’s new logo.',
     sections: [
       {
-        heading: 'Industry Research',
+        heading: 'Research',
         blocks: [
           {
             type: 'p',
             text: 'Before even picking up a pencil, I had to research the company’s target audience in order to create a brand that would connect with them. As a sophomore cognitive science and design student, my knowledge of financial tech was limited, so I researched **competitors, industry leaders, and the ideals and priorities** of the fintech industry. After a few days and hundreds of Google searches, I was ready to begin designing.',
           },
-        ],
-      },
-      {
-        heading: 'Goals',
-        blocks: [
+          { type: 'subheading', text: 'Goals' },
           {
             type: 'callouts',
+            plain: true,
             items: [
               'Communicate the company’s place in the fintech industry',
               'Build company brand and identity',
@@ -280,17 +277,13 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Design Strategy',
+        heading: 'Ideation',
         blocks: [
           {
             type: 'p',
             text: 'To **depict the industry and efficiency of the company**, I used the visual of an **upwards arrow** to indicate increasing investments. Keeping that in mind, I explored a **variety of aesthetics**, from minimalist designs to geometric patterns to letter-centric logos.',
           },
-        ],
-      },
-      {
-        heading: 'Initial Sketches',
-        blocks: [
+          { type: 'subheading', text: 'Initial Sketches' },
           {
             type: 'gallery',
             items: [
@@ -302,7 +295,7 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Iterations & Prototypes',
+        heading: 'Iteration',
         blocks: [
           {
             type: 'p',
@@ -316,11 +309,7 @@ const projectsChronological: Project[] = [
               { label: 'Hi-fi mockup: letter-centric', shape: 'landscape' },
             ],
           },
-        ],
-      },
-      {
-        heading: 'Thoughts',
-        blocks: [
+          { type: 'subheading', text: 'Choosing a Direction' },
           {
             type: 'p',
             text: 'After seeing the hi-fi logos, **geometric logos were the most appealing**. Geometric patterns allow for a clean, minimal look while still allowing individuality through color gradation. I wanted to keep using **triangles to signify upward growth**, something AMG Invest prioritizes, while making the company name more central. From this, the final logo was created.',
@@ -334,7 +323,15 @@ const projectsChronological: Project[] = [
             type: 'p',
             text: 'The final logo is a **geometric design with a gradient** that visualizes investments rising. It gives the brand personality while maintaining an overall smooth and simple aesthetic.',
           },
-          { type: 'image', label: 'Final AMG Invest logo', shape: 'wide' },
+          {
+            type: 'image',
+            label: 'Final AMG Invest logo',
+            src: '/projects/amg-invest-logo.png',
+            alt: 'The final AMG Invest logo: five overlapping triangles rising left to right in a light-to-bright green gradient, with a thin upward arrow tracing their peaks, above the lowercase letters “amg” and the word INVEST in spaced capitals.',
+            width: 918,
+            height: 709,
+            narrow: true,
+          },
         ],
       },
       {
