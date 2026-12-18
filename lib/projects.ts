@@ -163,6 +163,32 @@ const projectsChronological: Project[] = [
         ],
       },
       {
+        heading: 'Current Design',
+        blocks: [
+          { type: 'note', text: 'This project was conducted in 2024, so these screens reflect Instagram Stories at that time.' },
+          {
+            type: 'gallery',
+            narrow: true,
+            items: [
+              {
+                label: 'Before: sticker menu',
+                src: '/work/instagram/before-stickers.png',
+                alt: 'The original Instagram Stories sticker menu: a search bar above one long, unsorted cloud of stickers including Location, Mention, Add Yours, Backdrop, Questions, GIF, Music, Poll, Quiz, Link, Hashtag, Donation, Countdown and Photo, followed by decorative stickers.',
+                width: 310,
+                height: 610,
+              },
+              {
+                label: 'Before: story editor',
+                src: '/work/instagram/before-editor.png',
+                alt: 'The original Instagram Stories editor: a photo of a tree with icons along the top, a menu with Effects, Draw and Save, and Your Story and Close Friends buttons beside the share arrow at the bottom.',
+                width: 250,
+                height: 471,
+              },
+            ],
+          },
+        ],
+      },
+      {
         heading: 'Brainstorming',
         blocks: [
           {
@@ -247,14 +273,25 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Final Design',
+        heading: 'Final Redesign',
         blocks: [
           {
             type: 'gallery',
             items: [
-              { label: 'Final screen: story editor', shape: 'tall' },
-              { label: 'Final screen: collage menu', shape: 'tall' },
-              { label: 'Final screen: posting options', shape: 'tall' },
+              {
+                label: 'After: sticker menu',
+                src: '/work/instagram/after-stickers.png',
+                alt: 'The redesigned sticker menu, with stickers grouped under labeled categories: Tags (Location, Mention, Hashtag), Feedback (Questions, Poll, Quiz), Interact (Add Yours, Donation, Link), Image Content (GIF, Cutouts, Backdrop, AI Stickers, Countdown) and Stickers.',
+                width: 310,
+                height: 610,
+              },
+              {
+                label: 'After: story editor and share screen',
+                src: '/work/instagram/after-editor.png',
+                alt: 'The redesigned story editor with undo and redo buttons at the bottom and Collage and Add Photo added to the menu; an arrow leads from the share button to a next screen where you choose Your Story, Close Friends or Message before tapping Share.',
+                width: 536,
+                height: 471,
+              },
             ],
           },
         ],
