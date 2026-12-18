@@ -177,7 +177,8 @@ export function CaseStudyBlock({ block }: { block: Block }) {
                   </li>
                 ) : null}
                 <li className="min-w-0 md:flex-1">
-                  <h3 className="font-serif text-2xl">{card.title}</h3>
+                  {/* Titles reserve two lines on wide screens so the descriptions start level. */}
+                  <h3 className="font-serif text-2xl md:min-h-[2lh]">{card.title}</h3>
                   <p className="mt-3 leading-relaxed text-pretty text-foreground">
                     <Rich text={card.text} />
                   </p>

@@ -383,19 +383,19 @@ const projectsChronological: Project[] = [
             steps: true,
             items: [
               {
-                title: 'Build a Base Understanding',
+                title: 'Base Understanding',
                 text: 'I spent about 3 days exploring CDF, learning Cognite’s design system and watching past concept validations to understand who Atlas AI serves.',
               },
               {
-                title: 'Conduct Heuristic Evaluation',
+                title: 'Heuristic Evaluation',
                 text: 'I evaluated Atlas AI against usability heuristics to spot likely problem areas before testing with users.',
               },
               {
-                title: 'Formulate Research Plan',
+                title: 'Research Plan',
                 text: 'I defined the research questions, participant groups, KPIs and a think-aloud methodology for each session.',
               },
               {
-                title: 'Run Usability Testing',
+                title: 'Usability Testing',
                 text: 'I ran **10+ sessions** with internal and external stakeholders, documenting each user’s click path, thoughts and task success.',
               },
             ],
