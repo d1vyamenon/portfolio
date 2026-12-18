@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Camera } from 'lucide-react'
+import { JourneyConnector } from '@/components/journey-connector'
 import { LoopVideo } from '@/components/loop-video'
 import { PhotoCarousel } from '@/components/photo-carousel'
 import { SiteFooter } from '@/components/site-footer'
@@ -10,7 +11,7 @@ import { withBase } from '@/lib/base-path'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'About Divya Menon: her background in cognitive science and HCI, and life outside design.',
+  description: 'About Divya Menon: her background in cognitive science and HCI, and life besides design.',
 }
 
 // ---------------------------------------------------------------------------
@@ -119,13 +120,13 @@ export default function AboutPage() {
 
           <div>
             <h1 id="about-title" className="font-serif text-5xl leading-[1] tracking-tight text-balance md:text-7xl">
-              Nice to meet you
+              Nice to meet you!
             </h1>
             <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-pretty md:text-xl">
               <p>
-                I’m a Master of Human-Computer Interaction student at Carnegie Mellon University. Before CMU, I completed
-                my B.S. in Cognitive Science at UC San Diego and my A.S. in Health Sciences at Houston Community
-                College.
+                My name is Divya and I’m a Master of Human-Computer Interaction student at Carnegie Mellon University.
+                Before coming to CMU, I completed my B.S. in Cognitive Science at UC San Diego and my A.S. in Health
+                Sciences at Houston Community College.
               </p>
               <p>
                 Along the way, I’ve worked on many sides of the design process, from developing brand identities and
@@ -139,20 +140,24 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Outside of design: text on the left, the polaroids beside it on large screens */}
+        {/* A dotted trail from the intro down to the next section, like the homepage journey */}
+        <JourneyConnector from={72} to={12} variant="loop" className="mt-6 h-28 md:mt-10 md:h-40" />
+
+        {/* Besides design: text on the left, the polaroids beside it on large screens */}
         <section
           aria-labelledby="outside-title"
-          className="mt-20 grid items-center gap-12 md:mt-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14"
+          className="mt-6 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14"
         >
           <div>
             <h2 id="outside-title" className="font-serif text-4xl leading-tight tracking-tight text-balance md:text-5xl">
-              Outside of design
+              Besides Design
             </h2>
             <p className="mt-8 text-lg leading-relaxed text-pretty">
-              After a long day of work and classes, you’ll probably find me at a bouldering gym. When I’m not tearing up
-              my hands trying to climb little plastic rocks, I love to craft, especially jewelry and accessories! I’m also
-              a trained Bharatanatyam (Indian classical) dancer, and I often re-learn excerpts of past dances as a way to
-              destress.
+              After a long day of work and classes, I love to work out, especially at a bouldering gym. When I’m not
+              tearing up my hands trying to climb little plastic rocks, I love to craft, especially jewelry and
+              accessories! I’m also a trained Bharatanatyam (Indian classical) dancer, and I often re-learn excerpts of
+              past dances as a way to destress. Currently, I’m trying to expand into other dance genres and have been
+              dabbling in hip-hop and jazz!
             </p>
           </div>
           <ul className="grid gap-12 sm:flex sm:justify-center sm:gap-0">
