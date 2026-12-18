@@ -67,6 +67,10 @@ export type Block =
       /** Number the bullets to match numbered markers on the image. */
       numbered?: boolean
     }
+  /** Interview questions grouped by theme: one row per theme, with a sample question. */
+  | { type: 'questions'; items: { theme: string; question: string }[] }
+  /** Findings told as a story: each theme gets a headline and a short paragraph, stacked. */
+  | { type: 'themes'; items: { title: string; text: string }[] }
   /** A single key statement, set large, e.g. a "how might we" question. */
   | { type: 'statement'; label?: string; text: string; /** Center it like a pull quote. */ quote?: boolean }
   /** Research insights: a numbered headline, a supporting number or note, and one participant quote. */
@@ -602,8 +606,8 @@ const projectsChronological: Project[] = [
     cover: { icon: 'interviews', tone: 'plum' },
     band: { title: 'EPAM Systems', subtitle: 'Enterprise AI Adoption Research' },
     overview: [
-      'As a **UX Research Associate** at EPAM Systems, I set up a research initiative to understand **why enterprise AI adoption stalls** in the energy industry, even as companies invest heavily in it. I designed the research structure from the ground up, interviewed **8 senior technology and AI leaders**, and synthesized what I heard into **cross-interview themes and an article**.',
-      'Rather than a finished product, my outcome was a **repeatable research framework** and the early findings it produced. Participant and company details are kept anonymous.',
+      'As a **UX Research Associate** at EPAM Systems, I explored **why enterprise AI adoption stalls** in the energy industry, even as companies invest heavily in it. I wrote the **interview questions**, interviewed **8 senior technology and AI leaders**, and turned their long, open-ended answers into **synthesized data** the team could act on.',
+      'The result is a clearer picture of what helps and what holds back AI adoption, and a set of **new questions to explore in future interviews**. Participant and company details are kept anonymous.',
     ],
     sections: [
       {
@@ -611,85 +615,59 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'Across the energy industry, companies are pouring money into AI and celebrating early wins. Yet when it comes to **trusting AI in core operations**, adoption slows down. EPAM wanted to understand, from the people making these decisions, **what actually helps or holds back AI adoption** inside large enterprises.',
+            text: 'Over the past few years, AI has swept through the energy industry, with companies pouring money into it and promoting early gains. Yet when it comes to **trusting AI in core operations**, adoption slows down. EPAM wanted to understand, from the people making these decisions, **what actually helps or holds back AI adoption** inside large enterprises.',
           },
         ],
       },
       {
-        heading: 'Designing the Research',
+        heading: 'Interviews',
         blocks: [
           {
-            type: 'tools',
+            type: 'p',
+            text: 'I wrote about **16 open-ended questions across five themes**, leaving room for follow-ups so each conversation could go deeper where it mattered. A few of them:',
+          },
+          {
+            type: 'questions',
             items: [
-              {
-                name: 'Recruiting',
-                detail: '8 senior technology and AI leaders across the energy industry, spanning operators, service providers and technology vendors.',
-              },
-              {
-                name: 'Interview guide',
-                detail: 'About 16 core questions in five themes: background, trust, workflow, limitations and user experience, with room for follow-ups.',
-              },
-              {
-                name: 'Interview matrix',
-                detail: 'Every answer logged in one shared sheet, by question and participant, so responses could be compared side by side.',
-              },
-              {
-                name: 'Synthesis report',
-                detail: 'Cross-interview themes, points of disagreement, and a short profile of each participant’s stance on AI.',
-              },
+              { theme: 'Background', question: 'When did AI first become relevant to your role, and what changed operationally at that point?' },
+              { theme: 'Trust', question: 'In high-consequence workflows, what needs to be true for your organization to trust an AI system enough to act on its output?' },
+              { theme: 'Workflow', question: 'Where should the boundary sit between AI assistance, AI recommendation, and autonomous action?' },
+              { theme: 'Limitations', question: 'Many AI initiatives show promise in pilots but struggle to scale. Where does the breakdown happen?' },
+              { theme: 'User experience', question: 'At what point does user experience become more important than model performance?' },
             ],
           },
-          { type: 'subheading', text: 'The Process' },
+          { type: 'subheading', text: 'From ambiguous answers to synthesized data' },
           {
-            type: 'flow',
-            items: ['Write the interview guide', 'Interview senior leaders', 'Log answers in the matrix', 'Synthesize themes and tensions', 'Write the article'],
+            type: 'p',
+            text: 'Senior leaders rarely answer in neat, comparable ways. I logged every response by **question and participant**, then worked through the answers to pull out **recurring themes, points of agreement and disagreement**, and **where each leader stood on AI**. That turned hours of open-ended conversation into data the team could compare and build on.',
           },
         ],
       },
       {
         heading: 'Findings',
         blocks: [
-          { type: 'subheading', text: 'Where leaders agreed' },
           {
-            type: 'insights',
+            type: 'themes',
             items: [
               {
-                title: 'Trust, not technology, is what stalls adoption.',
-                evidence:
-                  'People forgive human error far more readily than machine error, and when an AI-driven decision goes wrong, there is no one to hold accountable. In high-consequence work, that makes leaders cautious.',
+                title: 'Trust follows transparency.',
+                text: 'The use of AI most leaders trusted was **code generation**, for a simple reason: code is transparent. Developers can trace what the AI did and check the output before running it. That trust **dissolves quickly in higher-consequence work**, where the reasoning behind an output is harder to see.',
               },
               {
-                title: 'Black boxes don’t get used.',
-                evidence:
-                  'AI code generation earned trust because developers can trace and check it. In complex physical work, leaders wanted to see confidence levels, adjust parameters and edit outputs before acting on them.',
+                title: 'Black boxes create doubt.',
+                text: 'AI’s efficiency comes with a catch: inputs and outputs are clear, but **the process in between is hidden**. The more abstract the calculations, the less domain experts trust the result. “One-button” tools have long been rejected for taking away control, and leaders said the same holds for AI when **reputations or costly decisions** are on the line.',
               },
               {
-                title: 'Friction kills adoption.',
-                evidence:
-                  'Standalone tools that pull people out of their everyday software are quickly abandoned. AI has to live inside existing workflows and reduce the steps people take.',
+                title: 'Speed and accountability are psychological hurdles.',
+                text: 'Work that once took a team of experts weeks can now be done in minutes, and that speed itself **breeds doubt about accuracy**. People also **forgive human error far more readily than machine error**: when a person makes a mistake, someone is accountable, but when a model does, that accountability disappears. Paired with worries about job security, experts can become **defensive of their expertise**.',
               },
               {
-                title: 'User experience is an afterthought.',
-                evidence:
-                  'Many leaders felt AI’s rapid evolution has left UX behind, and that domain experts need to be part of the design process from day one.',
-              },
-            ],
-          },
-          { type: 'subheading', text: 'Where leaders disagreed' },
-          {
-            type: 'cards',
-            items: [
-              {
-                title: 'How much autonomy',
-                text: 'Half wanted AI kept to assistance and recommendation, while only a quarter saw full autonomy as a realistic goal.',
+                title: 'Integration and user experience win.',
+                text: 'Successful projects **fit into the routines people already have** instead of forcing them to switch between tools. Yet many leaders felt AI’s rapid evolution has left **user experience as an afterthought**. Real integration means **reducing cognitive load** with interactive controls, intuitive visuals, and **domain experts involved in design from day one**.',
               },
               {
-                title: 'Build or buy',
-                text: 'Over 40% saw outside vendors as necessary for large-scale deployment; the rest were unsure whether internal teams or external solutions had the edge.',
-              },
-              {
-                title: 'What “scale” means',
-                text: 'Some saw the biggest return in tools tailored to a single operation; others said tools must work across many organizations to justify the cost.',
+                title: 'Leaders are still divided on the future.',
+                text: '**Half** wanted AI kept to assistance and recommendation, while only **a quarter** saw full autonomy as a realistic goal. The split extended to execution: **over 40%** saw outside vendors as necessary for large-scale deployment, while the rest were unsure whether internal teams or external solutions had the edge.',
               },
             ],
           },
@@ -700,11 +678,20 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'statement',
-            text: 'Adoption won’t come from computational power alone, but from balancing technological innovation with human agency.',
+            text: 'The future of enterprise AI won’t depend on computational power alone, but on balancing technological innovation with human agency.',
           },
           {
             type: 'p',
-            text: 'I turned the synthesis into a **short article** on why trust and transparency, not capability, decide whether AI is adopted. The guide, matrix and report were built so the team could **repeat the interviews and dig into the new questions my findings raised**, such as where autonomy should stop and when to build versus buy.',
+            text: 'The findings point to what real adoption requires: tools that **respect people’s cognitive load**, **keep domain experts in the loop**, and favor **transparent, intuitive experiences over black-box automation**. Building trust, not adding capability, is what unlocks adoption.',
+          },
+          { type: 'subheading', text: 'Next Steps' },
+          {
+            type: 'list',
+            items: [
+              '**Repeat the interviews** to see how leaders’ views shift as the technology matures.',
+              '**Expand the range of participants** to hear from more roles and perspectives.',
+              '**Explore the new questions** my findings raised, such as where autonomy should stop and when to build versus buy.',
+            ],
           },
         ],
       },

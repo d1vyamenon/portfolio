@@ -409,6 +409,37 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         </figure>
       )
 
+    case 'questions':
+      return (
+        <dl className="border-t border-foreground/15">
+          {block.items.map((item) => (
+            <div
+              key={item.theme}
+              className="grid gap-1 border-b border-foreground/15 py-5 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8"
+            >
+              <dt className="text-xs font-semibold tracking-[0.12em] text-accent uppercase md:pt-1.5">{item.theme}</dt>
+              <dd className="font-serif text-xl leading-snug text-pretty md:text-2xl">“{item.question}”</dd>
+            </div>
+          ))}
+        </dl>
+      )
+
+    case 'themes':
+      return (
+        <div className="space-y-12">
+          {block.items.map((item) => (
+            <section key={item.title}>
+              <h3 className="font-serif text-3xl leading-tight tracking-tight text-balance text-accent md:text-4xl">
+                {item.title}
+              </h3>
+              <p className="mt-4 text-lg leading-relaxed text-pretty text-foreground/80">
+                <Rich text={item.text} />
+              </p>
+            </section>
+          ))}
+        </div>
+      )
+
     case 'insights':
       return (
         <ol className="grid gap-x-12 border-y border-foreground/15 md:grid-cols-2">
