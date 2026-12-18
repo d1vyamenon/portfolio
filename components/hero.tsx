@@ -57,7 +57,7 @@ export function Hero() {
             </p>
             <p>
               Currently an MHCI student at CMU, I’m looking for{' '}
-              <strong className="font-semibold text-foreground">product design and UX research roles</strong> for once I graduate, especially roles where I can dig into the problems no one
+              <strong className="font-semibold text-foreground">product design and UX research roles</strong> for once I graduate, especially ones where I can dig into the problems no one
               knew existed.
             </p>
           </div>
