@@ -276,8 +276,11 @@ const projectsChronological: Project[] = [
         heading: 'Final Redesign',
         blocks: [
           {
+            type: 'p',
+            text: 'Taking the findings from our user research, we redesigned these features to **prevent user error** and **increase the discoverability** of features. Undo and redo buttons and a secondary screen with posting options help users catch mistakes before they share, while the new drop-down menu for collage and add-photo features and the categorized stickers and icons make tools easier to find.',
+          },
+          {
             type: 'gallery',
-            narrow: true,
             items: [
               {
                 label: 'After: sticker menu',
@@ -294,19 +297,6 @@ const projectsChronological: Project[] = [
                 height: 471,
               },
             ],
-          },
-        ],
-      },
-      {
-        heading: 'Reflection',
-        blocks: [
-          {
-            type: 'p',
-            text: 'If I could revisit this project, I would run a **second round of usability testing** on the redesign itself and feed those findings into the next iteration, continuing until the Stories experience was streamlined and achieved our goal of preventing user error.',
-          },
-          {
-            type: 'p',
-            text: 'This was one of the first times I got to conduct user research and usability testing, and it **solidified my interest in UX research**. It also taught me how to design as a team, using every member’s strengths to produce the best final product possible.',
           },
         ],
       },
