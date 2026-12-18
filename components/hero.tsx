@@ -45,7 +45,7 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="font-serif text-6xl leading-[0.95] font-normal tracking-tight text-balance text-accent sm:text-7xl md:text-8xl xl:text-9xl"
+            className="font-serif text-5xl leading-[0.95] font-normal tracking-tight whitespace-nowrap text-accent sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl"
           >
             Hi, I’m Divya!
           </h1>
