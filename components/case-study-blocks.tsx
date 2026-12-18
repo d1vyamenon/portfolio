@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, type CSSProperties } from 'react'
 import { LoopVideo } from '@/components/loop-video'
 import Image from 'next/image'
 import { ArrowUpRight, ImageIcon } from 'lucide-react'
@@ -253,6 +253,22 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       return <ImageBox slot={block} />
 
     case 'gallery':
+      // Real images with known sizes sit in one row at a shared height, each as wide as its shape needs.
+      if (block.items.length <= 3 && block.items.every((s) => s.src && s.width && s.height && !s.shape)) {
+        return (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
+            {block.items.map((slot, i) => (
+              <div
+                key={`${slot.label}-${i}`}
+                className="min-w-0 sm:[flex:var(--ratio)_1_0%]"
+                style={{ '--ratio': slot.width! / slot.height! } as CSSProperties}
+              >
+                <ImageBox slot={slot} />
+              </div>
+            ))}
+          </div>
+        )
+      }
       return (
         <div
           className={cn(
