@@ -277,6 +277,7 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'gallery',
+            narrow: true,
             items: [
               {
                 label: 'After: sticker menu',
