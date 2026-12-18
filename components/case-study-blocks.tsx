@@ -137,6 +137,38 @@ export function CaseStudyBlock({ block }: { block: Block }) {
       )
 
     case 'cards':
+      if (block.steps) {
+        // Ordered steps: small arrows between them (pointing right on wide screens, down on phones).
+        return (
+          <ol className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
+            {block.items.map((card, i) => (
+              <Fragment key={card.title}>
+                {i > 0 ? (
+                  <li aria-hidden="true" className="flex shrink-0 justify-start md:pt-2">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.75}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="size-6 rotate-90 text-accent md:rotate-0"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </li>
+                ) : null}
+                <li className="min-w-0 md:flex-1">
+                  <h3 className="font-serif text-2xl">{card.title}</h3>
+                  <p className="mt-3 leading-relaxed text-pretty text-foreground">
+                    <Rich text={card.text} />
+                  </p>
+                </li>
+              </Fragment>
+            ))}
+          </ol>
+        )
+      }
       return (
         <div className={cn('grid gap-x-10 gap-y-8', block.items.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3')}>
           {block.items.map((card) => (

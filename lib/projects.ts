@@ -40,7 +40,7 @@ export type Block =
   /** Process steps shown as connected boxes in a row. */
   | { type: 'flow'; items: string[]; note?: string }
   /** Titled cards in a grid. */
-  | { type: 'cards'; items: { title: string; text: string }[] }
+  | { type: 'cards'; items: { title: string; text: string }[]; /** Show as ordered steps with arrows between them. */ steps?: boolean }
   /** Full-width stacked boxes, e.g. goals or methodology rules. */
   | { type: 'callouts'; items: string[] }
   /** Side-by-side titled lists, e.g. experienced vs. inexperienced users. */
@@ -808,6 +808,7 @@ const projectsChronological: Project[] = [
           { type: 'subheading', text: 'How do we achieve this?' },
           {
             type: 'cards',
+            steps: true,
             items: [
               {
                 title: 'Establish trust',
