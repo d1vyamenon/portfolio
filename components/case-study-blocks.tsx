@@ -62,9 +62,9 @@ function ImageBox({ slot }: { slot: ImageSlot }) {
     </div>
   )
 
-  if (!slot.caption && !slot.narrow && !slot.centered) return media
+  if (!slot.caption && !slot.narrow && !slot.centered && !slot.medium) return media
   return (
-    <figure className={cn(slot.narrow && 'mx-auto max-w-md', slot.centered && 'mx-auto max-w-5xl')}>
+    <figure className={cn(slot.narrow && 'mx-auto max-w-md', slot.medium && 'mx-auto max-w-xl', slot.centered && 'mx-auto max-w-5xl')}>
       {media}
       {slot.caption ? (
         <figcaption className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground">{slot.caption}</figcaption>

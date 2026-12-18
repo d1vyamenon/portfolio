@@ -29,6 +29,8 @@ export type ImageSlot = {
   narrow?: boolean
   /** Center the image at a comfortable reading width (e.g. a poster). */
   centered?: boolean
+  /** Center the image at a medium width (e.g. a logo). */
+  medium?: boolean
 }
 
 export type Block =
@@ -283,7 +285,7 @@ const projectsChronological: Project[] = [
             type: 'p',
             text: 'To **depict the industry and efficiency of the company**, I used the visual of an **upwards arrow** to indicate increasing investments. Keeping that in mind, I explored a **variety of aesthetics**, from minimalist designs to geometric patterns to letter-centric logos.',
           },
-          { type: 'subheading', text: 'Initial Sketches' },
+          { type: 'subheading', text: 'Lo-Fi Sketches' },
           {
             type: 'gallery',
             items: [
@@ -314,19 +316,38 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Iteration',
+        heading: 'Hi-Fi Sketches',
         blocks: [
           {
             type: 'p',
             text: 'After discussing these sketches with company leadership and getting a better sense of what they were looking for, I created a few **hi-fi mockups in Adobe Illustrator**. These helped me see what the logos could look like outside of messy sketches, kept the project grounded, and created a starting point for the next round of iteration.',
           },
           {
-            type: 'gallery',
-            items: [
-              { label: 'Hi-fi mockup: minimalist', shape: 'landscape' },
-              { label: 'Hi-fi mockup: geometric', shape: 'landscape' },
-              { label: 'Hi-fi mockup: letter-centric', shape: 'landscape' },
-            ],
+            type: 'image',
+            label: 'Hi-fi mockup: rising bars',
+            src: '/work/amg/hifi-bars.png',
+            alt: 'Hi-fi logo mockup: five green bars stepping up from dark to bright green beside a serif “AMG” with “INVEST” spaced out below.',
+            width: 1024,
+            height: 369,
+            medium: true,
+          },
+          {
+            type: 'image',
+            label: 'Hi-fi mockup: 3D bars',
+            src: '/work/amg/hifi-3d-bars.png',
+            alt: 'Hi-fi logo mockup: a large serif “AMG” with “Invest” beneath, beside three overlapping translucent green 3D bars rising to the right.',
+            width: 1024,
+            height: 420,
+            medium: true,
+          },
+          {
+            type: 'image',
+            label: 'Hi-fi mockup: mountain peaks',
+            src: '/work/amg/hifi-mountains.png',
+            alt: 'Hi-fi logo mockup: a lowercase serif “amg” with “INVEST” below, followed by small overlapping triangles rising in a light-to-bright green gradient.',
+            width: 1024,
+            height: 427,
+            medium: true,
           },
           { type: 'subheading', text: 'Choosing a Direction' },
           {
@@ -345,11 +366,11 @@ const projectsChronological: Project[] = [
           {
             type: 'image',
             label: 'Final AMG Invest logo',
-            src: '/projects/amg-invest-logo.png',
-            alt: 'The final AMG Invest logo: five overlapping triangles rising left to right in a light-to-bright green gradient, with a thin upward arrow tracing their peaks, above the lowercase letters “amg” and the word INVEST in spaced capitals.',
-            width: 918,
-            height: 709,
-            narrow: true,
+            src: '/work/amg/final-logo.png',
+            alt: 'The final AMG Invest logo: five overlapping triangles rising left to right in a light-to-bright green gradient, with a thin upward arrow tracing their peaks, above a large lowercase serif “amg” and the word INVEST in spaced capitals.',
+            width: 1024,
+            height: 699,
+            medium: true,
           },
         ],
       },
