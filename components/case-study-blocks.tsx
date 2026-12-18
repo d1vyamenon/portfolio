@@ -45,7 +45,7 @@ function ImageBox({ slot }: { slot: ImageSlot }) {
       height={slot.height ?? 1200}
       className={cn(
         'h-auto w-full rounded-[1rem]',
-        natural ? 'border border-foreground/10 bg-card' : 'object-cover',
+        natural && !slot.bare ? 'border border-foreground/10 bg-card' : !natural && 'object-cover',
         shape,
       )}
       sizes="(min-width: 1024px) 896px, 100vw"
