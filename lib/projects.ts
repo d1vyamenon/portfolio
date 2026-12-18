@@ -596,7 +596,7 @@ const projectsChronological: Project[] = [
     summary:
       'Led an end-to-end research initiative on how energy enterprises adopt AI, interviewing senior executives about trust, friction and human agency.',
     tags: ['Executive interviews', 'Synthesis', 'Evaluation framework'],
-    skills: ['Research Strategy', 'Interview Guide Design', 'Executive Interviews', 'Qualitative Synthesis'],
+    skills: ['Enterprise Research', 'UX Research', 'Contextual Inquiry', 'Executive Interviews', 'Qualitative Data Analysis and Synthesis'],
     image: '/projects/epam.svg',
     imageAlt: 'EPAM Systems logo',
     cover: { icon: 'interviews', tone: 'plum' },
