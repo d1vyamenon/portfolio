@@ -49,7 +49,7 @@ export function Hero() {
           >
             Hi, I’m Divya!
           </h1>
-          <div className="mt-7 space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
+          <div className="mt-6 space-y-3 text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
             <p>
               I apply HCI principles and thoughtful UI design to make complex technology feel second nature. I
               approach my work with the user as my highest priority. That means designing experiences that
