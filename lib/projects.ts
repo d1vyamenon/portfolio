@@ -724,6 +724,10 @@ const projectsChronological: Project[] = [
           },
           { type: 'subheading', text: 'Next Steps' },
           {
+            type: 'p',
+            text: 'I wasn’t able to see the project through to the end, since I left EPAM to begin graduate school. The work will continue through these next steps:',
+          },
+          {
             type: 'list',
             items: [
               '**Repeat the interviews** to see how leaders’ views shift as the technology matures.',

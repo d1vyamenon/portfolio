@@ -438,7 +438,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         <div className="space-y-12">
           {block.items.map((item) => (
             <section key={item.title}>
-              <h3 className="font-serif text-3xl leading-tight tracking-tight text-balance text-accent md:text-4xl">
+              <h3 className="font-serif text-3xl leading-tight tracking-tight text-balance text-foreground md:text-4xl">
                 {item.title}
               </h3>
               <p className="mt-4 text-lg leading-relaxed text-pretty text-foreground/80">
