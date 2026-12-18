@@ -347,27 +347,29 @@ const projectsChronological: Project[] = [
     ],
   },
   {
-    slug: 'cognite-atlas-ai',
-    title: 'Atlas AI Usability Testing',
+    slug: 'cognite',
+    title: 'Usability Testing & AI Product Ideation',
     org: 'Cognite',
     role: 'Product Design Intern',
     year: '2025',
-    timeline: 'Jun – Jul 2025',
-    stamp: 'Jun — Jul 2025',
+    timeline: 'Jun – Sep 2025',
+    stamp: 'Jun — Sep 2025',
     summary:
-      'Ran a full-scale usability test of Atlas AI, an agent builder for an industrial data and AI platform. The findings directly informed 3 high-impact feature redesigns.',
-    tags: ['Usability testing', 'Heuristic evaluation', 'Research planning'],
-    tools: ['Dovetail', 'Figma', 'Miro'],
-    skills: ['Usability Testing', 'User Research', 'Heuristic Evaluation'],
+      'Ran a full-scale usability test of Atlas AI that informed 3 feature redesigns, then laid the research foundation for an AI-driven product redesign.',
+    tags: ['Usability testing', 'Personas', 'Lo-fi design'],
+    tools: ['Dovetail', 'Figma', 'Miro', 'Cursor'],
+    skills: ['Usability Testing', 'Heuristic Evaluation', 'User Research', 'User Personas', 'Wireframing', 'Lo-Fi Design'],
     image: '/projects/cognite.svg',
     imageAlt: 'Cognite logo',
     cover: { icon: 'pointer', tone: 'slate' },
-    band: { title: 'Cognite', subtitle: 'Atlas AI Usability Testing' },
-    overview:
-      'As a product design intern at Cognite, I was responsible for running a **full-scale usability test** on one of Cognite’s products: Atlas AI. I **identified core usability issues**, leading to **key feature modifications** in upcoming product updates.',
+    band: { title: 'Cognite', subtitle: 'Usability Testing + AI Product Ideation' },
+    overview: [
+      'As a product design intern at Cognite, I worked on two projects. First, I ran a **full-scale usability test** on one of Cognite’s products, Atlas AI, **identifying core usability issues** that led to **key feature modifications** in upcoming product updates.',
+      'In the second half of my internship, I contributed to an **end-to-end redesign** of an existing product’s interface to integrate an **AI-driven system**, establishing foundational UX assets: **user personas, workflows, and lo-fi UI designs**.',
+    ],
     sections: [
       {
-        heading: 'Task',
+        heading: 'Part 1: Usability Testing',
         blocks: [
           {
             type: 'p',
@@ -380,11 +382,7 @@ const projectsChronological: Project[] = [
               { value: '3', label: 'high-impact feature redesigns informed by the findings' },
             ],
           },
-        ],
-      },
-      {
-        heading: 'The Process',
-        blocks: [
+          { type: 'subheading', text: 'The Process' },
           {
             type: 'flow',
             items: [
@@ -395,11 +393,7 @@ const projectsChronological: Project[] = [
             ],
             note: '*Due to confidentiality agreements, I am limited in how much I can share about this process.',
           },
-        ],
-      },
-      {
-        heading: 'Build Base Understanding',
-        blocks: [
+          { type: 'subheading', text: 'Building a Base Understanding' },
           {
             type: 'cards',
             items: [
@@ -417,11 +411,7 @@ const projectsChronological: Project[] = [
               },
             ],
           },
-        ],
-      },
-      {
-        heading: 'Research Questions',
-        blocks: [
+          { type: 'subheading', text: 'Research Questions' },
           {
             type: 'list',
             items: [
@@ -430,11 +420,7 @@ const projectsChronological: Project[] = [
               'How do experienced users approach the product compared to inexperienced users?',
             ],
           },
-        ],
-      },
-      {
-        heading: 'User Background',
-        blocks: [
+          { type: 'subheading', text: 'User Background' },
           {
             type: 'columns',
             items: [
@@ -452,11 +438,7 @@ const projectsChronological: Project[] = [
               },
             ],
           },
-        ],
-      },
-      {
-        heading: 'Key Performance Indicators',
-        blocks: [
+          { type: 'subheading', text: 'Key Performance Indicators' },
           {
             type: 'columns',
             items: [
@@ -476,11 +458,7 @@ const projectsChronological: Project[] = [
               },
             ],
           },
-        ],
-      },
-      {
-        heading: 'Methodology',
-        blocks: [
+          { type: 'subheading', text: 'Methodology' },
           {
             type: 'callouts',
             items: [
@@ -490,11 +468,7 @@ const projectsChronological: Project[] = [
               'Researchers document the user’s click path, thought process, and success or failure at the main parts of the task',
             ],
           },
-        ],
-      },
-      {
-        heading: 'Impact',
-        blocks: [
+          { type: 'subheading', text: 'Impact' },
           {
             type: 'p',
             text: 'While I can’t share the results of these tests here, I can share the **impact of the testing itself**. The materials and templates I created were saved as a **base for usability testing going forward** at Cognite, setting the stage for testing other products.',
@@ -505,30 +479,8 @@ const projectsChronological: Project[] = [
           },
         ],
       },
-    ],
-  },
-  {
-    slug: 'cognite-future-ideation',
-    title: 'Future Product Ideation',
-    org: 'Cognite',
-    role: 'Product Design Intern',
-    year: '2025',
-    timeline: 'Jul – Sep 2025',
-    stamp: 'Jul — Sep 2025',
-    summary:
-      'Laid the research foundation for redesigning an existing product around an AI-driven system, from customer research to personas, workflows and lo-fi concepts.',
-    tags: ['Personas', 'Workflows', 'Lo-fi design'],
-    tools: ['Dovetail', 'Figma', 'Miro', 'Cursor'],
-    skills: ['User Personas', 'Wireframing', 'Lo-Fi Design'],
-    image: '/projects/cognite.svg',
-    imageAlt: 'Cognite logo',
-    cover: { icon: 'lightbulb', tone: 'ember' },
-    band: { title: 'Cognite', subtitle: 'Future Product Ideation' },
-    overview:
-      'In the second half of my internship at Cognite, I contributed to an **end-to-end redesign** of an existing product’s interface to integrate an **AI-driven system**. My role focused on establishing foundational UX assets: **user personas, workflows, and lo-fi UI designs**.',
-    sections: [
       {
-        heading: 'Task',
+        heading: 'Part 2: AI Product Ideation',
         blocks: [
           {
             type: 'p',
@@ -544,11 +496,7 @@ const projectsChronological: Project[] = [
             ],
             caption: 'Using Cursor, Gemini and Figma Make across the internship.',
           },
-        ],
-      },
-      {
-        heading: 'Use Cases & User Persona Synthesis',
-        blocks: [
+          { type: 'subheading', text: 'Use Cases & User Persona Synthesis' },
           {
             type: 'gallery',
             items: [
@@ -557,11 +505,7 @@ const projectsChronological: Project[] = [
             ],
           },
           { type: 'image', label: 'Use-case workflow', shape: 'wide' },
-        ],
-      },
-      {
-        heading: 'Concept Exploration (Lo-Fi Design)',
-        blocks: [
+          { type: 'subheading', text: 'Concept Exploration (Lo-Fi Design)' },
           {
             type: 'gallery',
             items: [
@@ -571,15 +515,16 @@ const projectsChronological: Project[] = [
               { label: 'Lo-fi concept', shape: 'landscape' },
             ],
           },
-        ],
-      },
-      {
-        heading: 'Impact & Reflection',
-        blocks: [
+          { type: 'subheading', text: 'Impact' },
           {
             type: 'p',
             text: 'While my internship ended before the team began a high-fidelity prototype, I helped **build the framework** for this project through my research and contributions to the wireframes and lo-fi designs. The personas and use cases I synthesized also **streamlined the research process** for future product ideation.',
           },
+        ],
+      },
+      {
+        heading: 'Reflection',
+        blocks: [
           {
             type: 'p',
             text: 'Learning how to **integrate AI into an existing system** is vital as technology keeps growing. I’m grateful I got to explore the impact and limitations of AI, and I can’t wait to use what I learned on future projects.',
