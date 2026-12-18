@@ -149,12 +149,12 @@ const projectsChronological: Project[] = [
     imageAlt: 'Instagram logo',
     imageStyle: 'tile',
     cover: { icon: 'phone', tone: 'plum' },
-    band: { title: 'Stories', subtitle: 'An Instagram case study' },
+    band: { title: 'Instagram', subtitle: 'Stories Redesign' },
     overview:
       'I was part of a team of design students who decided to redesign the UI of one of Instagram’s products. We explored the app to choose a feature to analyze, **conducted user research**, and **ideated and iterated** upon a redesign of Instagram Stories.',
     sections: [
       {
-        heading: 'Problem Statement',
+        heading: 'The Problem',
         blocks: [
           {
             type: 'p',
@@ -169,6 +169,15 @@ const projectsChronological: Project[] = [
             type: 'p',
             text: 'Covering the entire app would be too complex for our **8-week** time frame, so we ran user research to discover which feature people had the most trouble with. Our interview questions focused on three parts of Instagram: **posts, stories and reels**. We looked specifically at the posting side of each feature, not viewing, since posting is the core experience of a social media app.',
           },
+          {
+            type: 'image',
+            label: 'Instagram feature mind map',
+            src: '/work/instagram/mind-map.png',
+            alt: 'A hand-drawn mind map with Instagram at the center branching into Profile, General Settings, Notifications, Stories, Posts and Reels, each broken down into features such as editing, viewing, posting, saving and privacy settings.',
+            width: 740,
+            height: 584,
+            medium: true,
+          },
         ],
       },
       {
@@ -179,18 +188,18 @@ const projectsChronological: Project[] = [
             text: 'Following interviews with college-aged students about their usage and understanding of Instagram Stories, we found:',
           },
           {
-            type: 'stats',
+            type: 'list',
             items: [
-              { value: '~27%', label: 'mistakenly posted stories to the wrong account' },
-              { value: '~40%', label: 'struggled with posting posts to their stories' },
-              { value: '~40%', label: 'struggled to find story features (stickers, clocks, locations)' },
-              { value: '~61%', label: 'had difficulty adding multiple photos with the photo sticker' },
+              '**~27%** mistakenly posted stories to the wrong account',
+              '**~40%** struggled with posting posts to their stories',
+              '**~40%** struggled to find story features (stickers, clocks, locations)',
+              '**~61%** had difficulty adding multiple photos with the photo sticker',
             ],
           },
         ],
       },
       {
-        heading: 'Wireframes',
+        heading: 'Lo-Fi Wireframes',
         blocks: [
           { type: 'p', text: 'With **simplicity and consistency** in mind, our redesign included:' },
           {
@@ -205,15 +214,40 @@ const projectsChronological: Project[] = [
           {
             type: 'gallery',
             items: [
-              { label: 'Wireframe: story editor', shape: 'tall' },
-              { label: 'Wireframe: add-photo menu', shape: 'tall' },
-              { label: 'Wireframe: posting options', shape: 'tall' },
+              {
+                label: 'Wireframe: delete a photo',
+                src: '/work/instagram/lofi-delete-photo.png',
+                alt: 'Lo-fi story editor wireframe with two overlapping photos, annotated “hold down photo to delete!” and “moving trash icon” next to a trash can on the right edge.',
+                width: 218,
+                height: 412,
+              },
+              {
+                label: 'Wireframe: new icons and sticker menu',
+                src: '/work/instagram/lofi-new-icons.png',
+                alt: 'Two lo-fi wireframes: the story editor’s top bar with new icons, annotated “changing camera roll icon and location”, and a sticker menu with search plus Location, Mention, Add Yours, Camera Roll, Questions, Collage and Music options.',
+                width: 493,
+                height: 442,
+              },
+              {
+                label: 'Wireframe: collage feature',
+                src: '/work/instagram/lofi-collage.png',
+                alt: 'Two lo-fi wireframes of a new collage feature: a “Create a collage” photo picker for selecting multiple photos, and the resulting grid collage in the story editor, annotated “select multiple photos to make a collage instantly!”',
+                width: 456,
+                height: 414,
+              },
+              {
+                label: 'Wireframe: posting confirmation',
+                src: '/work/instagram/lofi-posting-warning.png',
+                alt: 'Lo-fi wireframe of a warning dialog asking “Are you sure you want to post this to your story?” with a “Don’t show this again” checkbox and No and Yes buttons, annotated “adding constraint when posting”.',
+                width: 225,
+                height: 412,
+              },
             ],
           },
         ],
       },
       {
-        heading: 'Final Redesign',
+        heading: 'Final Design',
         blocks: [
           {
             type: 'gallery',
