@@ -52,23 +52,12 @@ export function Hero() {
           <p className="mt-8 max-w-2xl text-xl leading-snug text-balance md:text-2xl">
             Bridging human cognition and intuitive interaction.
           </p>
-          <p className="mt-3 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
-            I apply HCI principles and thoughtful UI design to make complex technology feel second nature.
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
+            I apply HCI principles and thoughtful UI design to make complex technology feel second nature, always
+            designing <strong className="font-semibold text-foreground">for the user first, for good and for everyone</strong>. That means no manipulative patterns, and
+            experiences that adapt to differences in ability. I’m looking for <strong className="font-semibold text-foreground">product design</strong> and{' '}
+            <strong className="font-semibold text-foreground">UX research</strong> roles, especially in healthcare, where I can dig into the problems no one knew existed.
           </p>
-          {/* How I design + what I'm looking for, condensed from the About page */}
-          <div className="mt-8 max-w-xl space-y-3 border-t border-foreground/15 pt-6 text-base leading-relaxed text-pretty text-foreground/85 md:text-lg">
-            <p>
-              I design <strong className="font-semibold text-foreground">for the user first</strong>,{' '}
-              <strong className="font-semibold text-foreground">for good</strong> and{' '}
-              <strong className="font-semibold text-foreground">for everyone</strong>: people at the center, no
-              manipulative patterns, and experiences that adapt to differences in ability.
-            </p>
-            <p>
-              I’m looking for <strong className="font-semibold text-foreground">product design</strong> and{' '}
-              <strong className="font-semibold text-foreground">UX research</strong> roles, especially in healthcare,
-              where I can dig into the problems no one knew existed.
-            </p>
-          </div>
           <p className="mt-9 text-lg font-medium text-accent md:text-xl">
             View my journey
             {/* The dotted trail starts right here, just after the word "journey". */}
