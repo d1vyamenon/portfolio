@@ -251,7 +251,7 @@ const projectsChronological: Project[] = [
       'Created the brand identity for a fintech company, leading the visual assets that align its core values with what clients expect.',
     tags: ['Brand development', 'Logo design', 'Heuristic evaluation'],
     tools: ['Adobe Illustrator', 'Figma'],
-    skills: ['Brand Development', 'Logo Creation', 'UX Research'],
+    skills: ['Brand Identity Development', 'Logo Design'],
     image: '/projects/amg-invest-logo.png',
     imageAlt: 'AMG Invest logo',
     cover: { icon: 'growth', tone: 'moss' },
@@ -260,7 +260,7 @@ const projectsChronological: Project[] = [
       'AMG Invest originally brought me on to redesign their website to prioritize usability and marketability. However, it quickly became clear that the company **did not have a unique identity**. The focus of the project then shifted towards **brand development**, and I took on the responsibility of creating the company’s new logo.',
     sections: [
       {
-        heading: 'Research',
+        heading: 'Background Research',
         blocks: [
           {
             type: 'p',
@@ -279,13 +279,12 @@ const projectsChronological: Project[] = [
         ],
       },
       {
-        heading: 'Ideation',
+        heading: 'Lo-Fi Sketches',
         blocks: [
           {
             type: 'p',
             text: 'To **depict the industry and efficiency of the company**, I used the visual of an **upwards arrow** to indicate increasing investments. Keeping that in mind, I explored a **variety of aesthetics**, from minimalist designs to geometric patterns to letter-centric logos.',
           },
-          { type: 'subheading', text: 'Lo-Fi Sketches' },
           {
             type: 'gallery',
             items: [
@@ -349,11 +348,6 @@ const projectsChronological: Project[] = [
             height: 427,
             medium: true,
           },
-          { type: 'subheading', text: 'Choosing a Direction' },
-          {
-            type: 'p',
-            text: 'After seeing the hi-fi logos, **geometric logos were the most appealing**. Geometric patterns allow for a clean, minimal look while still allowing individuality through color gradation. I wanted to keep using **triangles to signify upward growth**, something AMG Invest prioritizes, while making the company name more central. From this, the final logo was created.',
-          },
         ],
       },
       {
@@ -361,7 +355,7 @@ const projectsChronological: Project[] = [
         blocks: [
           {
             type: 'p',
-            text: 'The final logo is a **geometric design with a gradient** that visualizes investments rising. It gives the brand personality while maintaining an overall smooth and simple aesthetic.',
+            text: '**Geometric logos** offered a clean, minimal look while still allowing individuality through color gradation, so I carried forward the use of **triangles to signify upward growth**, something AMG Invest prioritizes, while making the company name more central. The final logo is a **geometric design with a gradient** that visualizes investments rising, giving the brand personality while maintaining an overall smooth and simple aesthetic.',
           },
           {
             type: 'image',
