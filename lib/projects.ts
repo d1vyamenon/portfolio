@@ -722,19 +722,6 @@ const projectsChronological: Project[] = [
             type: 'p',
             text: 'The findings point to what real adoption requires: tools that **respect people’s cognitive load**, **keep domain experts in the loop**, and favor **transparent, intuitive experiences over black-box automation**. Building trust, not adding capability, is what unlocks adoption.',
           },
-          { type: 'subheading', text: 'Next Steps' },
-          {
-            type: 'p',
-            text: 'I wasn’t able to see the project through to the end, since I left EPAM to begin graduate school. The work will continue through these next steps:',
-          },
-          {
-            type: 'list',
-            items: [
-              '**Repeat the interviews** to see how leaders’ views shift as the technology matures.',
-              '**Expand the range of participants** to hear from more roles and perspectives.',
-              '**Explore the new questions** my findings raised, such as where autonomy should stop and when to build versus buy.',
-            ],
-          },
         ],
       },
     ],
