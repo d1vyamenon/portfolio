@@ -63,7 +63,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <div className="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-0">
                 <div className="lg:pr-14">
                   <h1 id="case-title">
-                    <span className="block font-serif text-6xl leading-[0.95] tracking-tight text-balance [text-box:trim-both_cap_alphabetic] md:text-8xl">
+                    <span className="block font-serif text-5xl leading-[0.98] tracking-tight text-balance [text-box:trim-both_cap_alphabetic] md:text-7xl">
                       {project.band.title}
                     </span>
                     {project.band.subtitle ? (
