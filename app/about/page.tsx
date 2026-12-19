@@ -153,12 +153,12 @@ export default function AboutPage() {
               Besides Design
             </h2>
             <p className="mt-8 text-lg leading-relaxed text-pretty">
-              After a long day of work and classes, I love to work out as a way to destress. Ironically, this often
-              includes going climbing, more specifically bouldering, and spending over an hour trying (and often failing)
-              at topping a route. When I’m not tearing up my hands trying to climb little plastic rocks, I enjoy crafting
-              jewelry and various accessories! I’m also a trained Bharatanatyam (Indian classical) dancer, and I often
-              re-learn excerpts of past dances as a way to avoid getting rusty. Currently, I’m trying to expand into other
-              dance genres and have been dabbling in hip-hop and jazz!
+              After a long day of work and classes, I love to work out as a way to destress. Ironically, this includes
+              going climbing, more specifically bouldering, and spending over an hour trying (and failing) at topping a
+              route. When I’m not tearing up my hands trying to climb little plastic rocks, I enjoy crafting jewelry and
+              various accessories! I’m also a trained Bharatanatyam (Indian classical) dancer, and every week I re-learn
+              excerpts of past dances to avoid getting rusty. Currently, I’m trying to expand into other dance genres and
+              have been dabbling in hip-hop and jazz!
             </p>
           </div>
           <ul className="grid gap-12 sm:flex sm:justify-center sm:gap-0">
