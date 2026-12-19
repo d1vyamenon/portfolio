@@ -133,7 +133,7 @@ export type Project = {
 const projectsChronological: Project[] = [
   {
     slug: 'instagram-stories',
-    title: 'Instagram Stories',
+    title: 'Instagram Stories Redesign',
     org: 'UC San Diego · Course project',
     logoName: 'Instagram',
     role: 'Design Student',
@@ -308,7 +308,7 @@ const projectsChronological: Project[] = [
   },
   {
     slug: 'amg-invest',
-    title: 'AMG Invest',
+    title: 'Logo Design',
     org: 'AMG Invest',
     kind: 'brand',
     role: 'UI/UX Consultant Intern',
@@ -683,7 +683,7 @@ const projectsChronological: Project[] = [
     image: '/projects/epam.svg',
     imageAlt: 'EPAM Systems logo',
     cover: { icon: 'interviews', tone: 'plum' },
-    band: { title: 'EPAM Systems', subtitle: 'Enterprise AI Adoption Research' },
+    band: { title: 'Enterprise AI Adoption Research', subtitle: 'EPAM Systems' },
     overview: [
       'As a **UX Research Associate** at EPAM Systems, I explored **why enterprise AI adoption stalls** in the energy industry, even as companies invest heavily in it. I interviewed **senior technology and AI leaders** at multiple companies across the industry to build a stronger understanding of where the core hesitation exists in full AI adoption. By synthesizing data from these interviews, I was able to paint a **clearer picture of what helps and what holds back AI adoption**.',
     ],
