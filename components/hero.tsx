@@ -40,7 +40,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="site-container pt-8 md:pt-12">
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <p className="mb-6 text-sm font-bold tracking-[0.12em] text-foreground uppercase">
+          <p className="mb-8 text-sm font-bold tracking-[0.12em] text-foreground uppercase">
             Product Designer &amp; UX Researcher
           </p>
           <h1
@@ -49,7 +49,7 @@ export function Hero() {
           >
             Hi, I’m Divya!
           </h1>
-          <div className="mt-6 space-y-3 text-lg leading-relaxed text-pretty text-foreground md:text-xl">
+          <div className="mt-10 space-y-3 text-lg leading-relaxed text-pretty text-foreground md:text-xl">
             <p>
               I apply HCI principles and thoughtful UI design to make complex technology feel second nature. I
               approach my work with the user as my highest priority. That means designing experiences that
