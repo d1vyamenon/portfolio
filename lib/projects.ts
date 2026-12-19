@@ -149,7 +149,7 @@ const projectsChronological: Project[] = [
     imageAlt: 'Instagram logo',
     imageStyle: 'tile',
     cover: { icon: 'phone', tone: 'plum' },
-    band: { title: 'Instagram', subtitle: 'Stories Redesign' },
+    band: { title: 'Instagram Stories Redesign', subtitle: 'UC San Diego' },
     overview:
       'I was part of a team of design students who decided to redesign the UI of one of Instagram’s products. We explored the app to choose a feature to analyze, **conducted user research**, and **ideated and iterated** upon a redesign of Instagram Stories.',
     sections: [
@@ -323,7 +323,7 @@ const projectsChronological: Project[] = [
     image: '/projects/amg-invest-logo.png',
     imageAlt: 'AMG Invest logo',
     cover: { icon: 'growth', tone: 'moss' },
-    band: { title: 'AMG Invest', subtitle: 'Logo Design + Brand Identity' },
+    band: { title: 'Logo Design', subtitle: 'AMG Invest' },
     overview:
       'AMG Invest originally brought me on to redesign their website to prioritize usability and marketability. However, it quickly became clear that the company **did not have a unique identity**. The focus of the project then shifted towards **brand development**, and I took on the responsibility of creating the company’s new logo.',
     sections: [
@@ -456,7 +456,7 @@ const projectsChronological: Project[] = [
     image: '/projects/cognite.svg',
     imageAlt: 'Cognite logo',
     cover: { icon: 'pointer', tone: 'slate' },
-    band: { title: 'Cognite', subtitle: 'Atlas AI + AI Product Ideation' },
+    band: { title: 'Atlas AI & AI Product Ideation', subtitle: 'Cognite' },
     overview: [
       'As a product design intern at Cognite, I worked on two projects. First, I ran a **full-scale usability test** on one of Cognite’s products, Atlas AI, across **10+ sessions with internal and external stakeholders**. The core usability issues I identified directly informed **3 high-impact feature redesigns** in upcoming product updates.',
       'In the second half of my internship, I contributed to an **end-to-end redesign** of an existing product’s interface to integrate an **AI-driven system**, establishing foundational UX assets: **user personas, workflows, and lo-fi UI designs**.',
@@ -1013,7 +1013,7 @@ const projectsChronological: Project[] = [
     image: '/projects/oli-torus.svg',
     imageAlt: 'OLI Torus logo',
     cover: { icon: 'accessibility', tone: 'slate' },
-    band: { title: 'OLI Torus', subtitle: 'Instructor Audit + Filter Redesign' },
+    band: { title: 'Accessible Filters', subtitle: 'OLI Torus' },
     overview: [
       'As a UX Accessibility Intern at Carnegie Mellon’s **Open Learning Initiative (OLI)**, I audited the instructor workflow of Torus against WCAG. Torus is OLI’s learning platform, where instructors host and track their courses, from readings to quizzes to homework, and see how their students are learning in real time. Using my findings, I redesigned the filtering system to prioritize accessibility and efficiency.',
       'My and my fellow interns’ audit findings were turned into **35 tickets** for developers to use to increase the accessibility of the instructor workflow of OLI Torus. Beyond the tickets, our audit **opened our colleagues’ eyes to the importance of designing and developing with accessibility in mind from the start**. Many of the issues that we discovered were parts of the core design system that compounded into the way that the website was developed. Had accessibility been a priority at the start of the design process, many of these issues would not have come to exist.',
