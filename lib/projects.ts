@@ -678,8 +678,8 @@ const projectsChronological: Project[] = [
     kind: 'research',
     role: 'UX Research Associate',
     year: '2026',
-    timeline: 'Apr – Aug 2026',
-    stamp: 'Apr — Aug 2026',
+    timeline: 'Apr – Jul 2026',
+    stamp: 'Apr — Jul 2026',
     summary:
       'Led an end-to-end research initiative on how energy enterprises adopt AI, interviewing senior executives about trust, friction and human agency.',
     tags: ['Executive interviews', 'Synthesis', 'Evaluation framework'],
