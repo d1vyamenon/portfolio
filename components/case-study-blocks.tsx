@@ -229,15 +229,22 @@ export function CaseStudyBlock({ block }: { block: Block }) {
         </ul>
       )
 
-    case 'columns':
+    case 'columns': {
+      // On wide screens the columns share one row grid (subgrid), so the titles line up and
+      // each bullet starts level with its neighbour in the other column.
+      const rows = 1 + Math.max(...block.items.map((col) => col.items.length))
       return (
-        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 md:gap-y-0">
           {block.items.map((col) => (
-            <div key={col.title} className="md:border-l md:border-foreground/15 md:pl-10 md:first:border-l-0 md:first:pl-0">
-              <h3 className="font-serif text-2xl">{col.title}</h3>
-              <ul className="mt-4 space-y-2.5">
+            <div
+              key={col.title}
+              className="md:row-span-(--rows) md:grid md:grid-rows-subgrid md:border-l md:border-foreground/15 md:pl-10 md:first:border-l-0 md:first:pl-0"
+              style={{ '--rows': rows } as CSSProperties}
+            >
+              <h3 className="font-serif text-2xl md:pb-4">{col.title}</h3>
+              <ul className="mt-4 space-y-2.5 md:contents">
                 {col.items.map((item) => (
-                  <li key={item} className="flex gap-3 leading-relaxed text-foreground/80">
+                  <li key={item} className="flex gap-3 leading-relaxed text-foreground/80 md:pb-2.5">
                     <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
                     <span className="text-pretty">
                       <Rich text={item} />
@@ -249,6 +256,7 @@ export function CaseStudyBlock({ block }: { block: Block }) {
           ))}
         </div>
       )
+    }
 
     case 'image':
       return <ImageBox slot={block} />

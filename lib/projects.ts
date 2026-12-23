@@ -1185,7 +1185,7 @@ const projectsChronological: Project[] = [
                 ],
               },
               {
-                title: 'Improvements',
+                title: 'Issues Found',
                 items: [
                   'The slider was less efficient than simply typing a number into a text box.',
                   'Chips weren’t always clear about which category a filter belonged to.',
