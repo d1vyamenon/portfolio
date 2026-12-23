@@ -113,7 +113,6 @@ export function CaseStudiesMenu({ onBanner, active }: { onBanner: boolean; activ
                   >
                     <span>
                       {g.label}
-                      <span className="ml-1.5 text-sm font-normal text-muted-foreground">({g.items.length})</span>
                     </span>
                     <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   </button>
