@@ -2,7 +2,7 @@ import { Hero } from '@/components/hero'
 import { Journey } from '@/components/journey'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { projects, upcomingProjects } from '@/lib/projects'
+import { visibleProjects as projects, upcomingProjects } from '@/lib/projects'
 
 export default function Page() {
   return (

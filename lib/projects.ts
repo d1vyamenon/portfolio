@@ -118,6 +118,8 @@ export type Project = {
   team?: { name: string; href?: string }[]
   /** Kind of work, shown as a label on the homepage. Defaults to 'design'. */
   kind?: 'design' | 'research' | 'brand'
+  /** Kept and still built, but left off the homepage, the menu and the prev/next links. */
+  hidden?: boolean
   /** Big title and subtitle in the case study's colored header band. */
   band: { title: string; subtitle?: string }
   /** One paragraph, or several. */
@@ -133,6 +135,7 @@ export type Project = {
 const projectsChronological: Project[] = [
   {
     slug: 'instagram-stories',
+    hidden: true, // Set aside for now; portions may move to a future Playground.
     title: 'Instagram Stories Redesign',
     org: 'UC San Diego · Course project',
     logoName: 'Instagram',
@@ -308,6 +311,7 @@ const projectsChronological: Project[] = [
   },
   {
     slug: 'amg-invest',
+    hidden: true, // Set aside for now; portions may move to a future Playground.
     title: 'Logo Design',
     org: 'AMG Invest',
     kind: 'brand',
@@ -1255,6 +1259,9 @@ const projectsChronological: Project[] = [
 
 /** Most recent first: the order of the homepage journey and the case study prev/next links. */
 export const projects: Project[] = [...projectsChronological].reverse()
+
+/** The case studies linked from the site: everything except hidden ones. */
+export const visibleProjects: Project[] = projects.filter((project) => !project.hidden)
 
 /** Projects shown on the homepage and in the menu before their case studies are ready. */
 export const upcomingProjects: Project[] = []

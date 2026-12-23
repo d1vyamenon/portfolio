@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { CaseStudyBlock, Rich } from '@/components/case-study-blocks'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { getProject, projects, type Block } from '@/lib/projects'
+import { getProject, projects, visibleProjects, type Block } from '@/lib/projects'
 
 /** Groups runs of consecutive 'media-notes' blocks; everything else stays on its own. */
 function groupBlocks(blocks: Block[]): Block[][] {
@@ -31,7 +31,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params
   const project = getProject(slug)
   if (!project) return {}
-  return { title: project.band.subtitle ? `${project.band.title}: ${project.band.subtitle}` : project.band.title, description: project.summary }
+  return {
+    title: project.band.subtitle ? `${project.band.title}: ${project.band.subtitle}` : project.band.title,
+    description: project.summary,
+    // Hidden case studies stay out of search results.
+    ...(project.hidden ? { robots: { index: false, follow: false } } : {}),
+  }
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -40,9 +45,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
   if (!project) notFound()
 
   // `projects` is newest first, so "earlier" is one step further along the journey.
-  const index = projects.findIndex((p) => p.slug === project.slug)
-  const newer = projects[index - 1]
-  const older = projects[index + 1]
+  // Hidden case studies are left out of the chain (and get no links of their own).
+  const index = visibleProjects.findIndex((p) => p.slug === project.slug)
+  const newer = index >= 0 ? visibleProjects[index - 1] : undefined
+  const older = index >= 0 ? visibleProjects[index + 1] : undefined
 
   const details: { label: string; values: string[] }[] = [
     { label: 'Role', values: [project.role] },

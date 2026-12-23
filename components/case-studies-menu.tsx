@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronDown, ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { projects, upcomingProjects } from '@/lib/projects'
+import { visibleProjects as projects, upcomingProjects } from '@/lib/projects'
 
 type Item = { slug: string; title: string; org: string; comingSoon?: boolean }
 
