@@ -30,6 +30,8 @@ export type PlaygroundItem = {
   media?: PlaygroundMedia
   /** A clickable prototype, live demo or video link. */
   link?: { href: string; label: string }
+  /** A stand-in card while the real project is being written. Remove before publishing. */
+  placeholder?: boolean
 }
 
 export const playground: PlaygroundItem[] = [
@@ -68,5 +70,36 @@ export const playground: PlaygroundItem[] = [
       height: 471,
       fit: 'contain',
     },
+  },
+  // Placeholders: stand-ins to see the layout with more cards. Replace or remove before publishing.
+  {
+    id: 'placeholder-1',
+    title: 'Project Title',
+    org: 'Company or University',
+    role: 'Role',
+    timeframe: 'Time Frame',
+    skills: ['Skill', 'Skill', 'Skill'],
+    description: 'A one to three sentence description of the project will go here.',
+    placeholder: true,
+  },
+  {
+    id: 'placeholder-2',
+    title: 'Project Title',
+    org: 'Company or University',
+    role: 'Role',
+    timeframe: 'Time Frame',
+    skills: ['Skill', 'Skill', 'Skill'],
+    description: 'A one to three sentence description of the project will go here.',
+    placeholder: true,
+  },
+  {
+    id: 'placeholder-3',
+    title: 'Project Title',
+    org: 'Company or University',
+    role: 'Role',
+    timeframe: 'Time Frame',
+    skills: ['Skill', 'Skill', 'Skill'],
+    description: 'A one to three sentence description of the project will go here.',
+    placeholder: true,
   },
 ]
