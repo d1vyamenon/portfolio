@@ -64,11 +64,11 @@ export const playground: PlaygroundItem[] = [
       'With a team of design students, I ran **usability testing** and interviews on Instagram Stories, then redesigned the posting flow to **prevent user error** and **make features easier to find**, adding undo and redo, a separate posting-options screen and categorized stickers.',
     media: {
       type: 'image',
-      src: '/work/instagram/lofi-wireframes-collage.png',
-      alt: 'Four sets of hand-drawn lo-fi wireframes for Instagram Stories, annotated in purple: hold a photo to delete it with a moving trash icon, a new collage feature for selecting multiple photos, new icons with a reorganized sticker menu, and a warning before posting to your story.',
-      width: 1019,
-      height: 1236,
-      fit: 'contain',
+      src: '/work/instagram/lofi-wireframes-polaroid.jpg',
+      alt: 'Six hand-drawn lo-fi wireframes for Instagram Stories, overlapping like a pile of sketches and annotated in purple: a new collage feature, new icons and a reorganized sticker menu, holding a photo to delete it, and a warning before posting to your story.',
+      width: 1600,
+      height: 1200,
+      fit: 'cover',
     },
   },
   // Placeholders: stand-ins to see the layout with more cards. Replace or remove before publishing.
