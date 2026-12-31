@@ -58,13 +58,18 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
             >
               <Polaroid
                 tilt={TILTS[i % TILTS.length]}
+                bare={entry.cover?.bare}
                 className="transition duration-300 group-hover:-translate-y-1 group-hover:rotate-0 group-focus-visible:rotate-0 group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background"
                 caption={
                   <h2 className="font-serif text-xl italic transition-colors group-hover:text-accent">{entry.title}</h2>
                 }
               >
                 <div
-                  className={`flex aspect-[4/3] items-center justify-center ${entry.cover?.fit === 'cover' ? '' : 'p-4'}`}
+                  className={
+                    entry.cover?.bare
+                      ? ''
+                      : `flex aspect-[4/3] items-center justify-center ${entry.cover?.fit === 'cover' ? '' : 'p-4'}`
+                  }
                 >
                   {entry.cover ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -75,7 +80,9 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
                       height={entry.cover.height}
                       loading="lazy"
                       className={
-                        entry.cover.fit === 'cover'
+                        entry.cover.bare
+                          ? 'block h-auto w-full'
+                          : entry.cover.fit === 'cover'
                           ? 'h-full w-full object-cover'
                           : 'max-h-full w-auto max-w-full object-contain'
                       }
@@ -144,7 +151,11 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
 
         {/* The final work */}
         <div className="mt-9">
-          <Polaroid tilt="-rotate-[0.6deg]">
+          <Polaroid
+            tilt="-rotate-[0.6deg]"
+            bare={item.hero?.type === 'image' && item.hero.bare}
+            className={item.hero?.type === 'image' && item.hero.bare ? 'mx-auto max-w-xl' : ''}
+          >
             {item.hero ? <Hero media={item.hero} /> : <Empty>Final work coming soon</Empty>}
           </Polaroid>
         </div>
@@ -195,7 +206,7 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                     className={`mt-6 grid gap-6 px-1 sm:gap-8 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
                   >
                     {step.images.map((img, i) => (
-                      <Polaroid key={img.src} tilt={TILTS[(s + i) % TILTS.length]}>
+                      <Polaroid key={img.src} tilt={TILTS[(s + i) % TILTS.length]} bare={img.bare} className="self-start">
                         <Photo image={img} />
                       </Polaroid>
                     ))}
@@ -222,17 +233,20 @@ function Polaroid({
   className = '',
   caption,
   children,
+  bare = false,
 }: {
   tilt: string
   className?: string
   caption?: ReactNode
   children: ReactNode
+  /** No beige backing behind the picture. */
+  bare?: boolean
 }) {
   return (
     <figure
       className={`rounded-[0.875rem] bg-[#fbf8f3] p-2.5 pb-3 shadow-[0_14px_36px_-18px_rgba(36,24,26,0.4)] ${tilt} ${className}`}
     >
-      <div className="overflow-hidden rounded-[0.6rem] bg-card">{children}</div>
+      <div className={`overflow-hidden rounded-[0.6rem] ${bare ? '' : 'bg-card'}`}>{children}</div>
       {caption ? <figcaption className="pt-3 pb-0.5 text-center">{caption}</figcaption> : null}
     </figure>
   )
@@ -244,6 +258,19 @@ function Empty({ children }: { children: ReactNode }) {
 
 /** A process image in a 4:3 window: photos fill it, logos and screens sit whole inside it. */
 function Photo({ image }: { image: PlaygroundImage }) {
+  if (image.bare) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={withBase(image.src)}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        className="block h-auto w-full"
+      />
+    )
+  }
   const cover = image.fit === 'cover'
   return (
     <div className={`flex aspect-[4/3] items-center justify-center ${cover ? '' : 'p-4'}`}>
@@ -273,6 +300,12 @@ function Hero({ media }: { media: PlaygroundMedia }) {
         aria-label={media.label}
         className="block aspect-video w-full bg-black"
       />
+    )
+  }
+  if (media.bare) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={withBase(media.src)} alt={media.alt} width={media.width} height={media.height} className="block h-auto w-full" />
     )
   }
   return (
