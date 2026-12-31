@@ -39,9 +39,13 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
     <>
       {/* Polaroid-style cards, like the photos on the About page: gentle alternating tilts that straighten on hover. */}
       {/* Wrapping rows, centered, so a short last row sits in the middle. */}
-      <ul className="flex flex-wrap justify-center gap-x-10 gap-y-14 px-2">
+      {/* Cards overlap slightly, like photos laid out on a table; the hovered one comes to the front. */}
+      <ul className="flex flex-wrap justify-center gap-y-10 sm:gap-y-6">
         {items.map((entry, i) => (
-          <li key={entry.id} className="w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc((100%-5rem)/3)]">
+          <li
+            key={entry.id}
+            className={`relative w-full transition-[z-index] hover:z-10 focus-within:z-10 sm:-mx-[1.5%] sm:w-[53%] lg:w-[36%] ${OFFSETS[i % OFFSETS.length]}`}
+          >
             <button
               type="button"
               onClick={() => open(entry.id)}
@@ -149,6 +153,9 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
     </>
   )
 }
+
+/** Small vertical offsets, cycling across the grid, so overlapping cards don't line up too neatly. */
+const OFFSETS = ['lg:mt-0', 'lg:mt-10', 'lg:mt-4']
 
 /** Card tilts, cycling across the grid. */
 const TILTS = ['-rotate-[1.5deg]', 'rotate-[1.25deg]', '-rotate-[0.75deg]']
