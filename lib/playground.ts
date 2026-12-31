@@ -73,8 +73,8 @@ export const playground: PlaygroundItem[] = [
     timeframe: 'Oct – Dec 2026',
     skills: ['VR Prototyping', 'Spatial Design', 'Playtesting', 'Figma', 'Unity'],
     cover: {
-      src: '/playground/virtual-maze/maze-cover-2.jpg',
-      alt: 'Inside the virtual maze: a stone hallway, with a top-down view of the maze piece and the player’s position in the corner.',
+      src: '/playground/virtual-maze/maze-cover-3.jpg',
+      alt: 'A top-down view of one maze piece built in Unity: stone walls, torches, an unreachable room in the corner and the player’s position marked in pink.',
       width: 1200,
       height: 900,
       fit: 'cover',
