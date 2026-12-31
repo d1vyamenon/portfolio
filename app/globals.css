@@ -83,3 +83,24 @@
     }
   }
 }
+
+/* Playground header stars: a slow, gentle twinkle (off for visitors who prefer reduced motion). */
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: rotate(var(--tilt, 0deg)) scale(1);
+  }
+  50% {
+    transform: rotate(calc(var(--tilt, 0deg) + 14deg)) scale(0.86);
+  }
+}
+.star {
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star {
+    animation: twinkle 4.5s ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+}

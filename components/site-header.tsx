@@ -8,8 +8,7 @@ import { site } from '@/lib/site'
 import { CaseStudiesMenu } from '@/components/case-studies-menu'
 
 const links = [
-  // Playground is hidden for now. To bring it back, restore this line and move app/_playground back to app/playground.
-  // { href: '/playground', label: 'Playground', match: (p: string) => p.startsWith('/playground'), hideOnPhone: false },
+  { href: '/playground', label: 'Playground', match: (p: string) => p.startsWith('/playground'), hideOnPhone: false },
   { href: '/#contact', label: 'Contact', match: () => false, hideOnPhone: true },
   { href: '/about', label: 'About Me', match: (p: string) => p.startsWith('/about'), hideOnPhone: false },
 ]
