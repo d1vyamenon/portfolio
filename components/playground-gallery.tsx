@@ -59,7 +59,7 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
                   <h2 className="font-serif text-xl italic transition-colors group-hover:text-accent">{entry.title}</h2>
                 }
               >
-                <div className="flex aspect-[4/3] items-center justify-center p-6">
+                <div className="flex aspect-[4/3] items-center justify-center p-4">
                   {entry.media?.type === 'image' ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
