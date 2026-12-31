@@ -36,6 +36,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [`${basePath}/og-image.png`],
   },
+  // Draft previews (NEXT_PUBLIC_DRAFT) are kept out of search results.
+  ...(process.env.NEXT_PUBLIC_DRAFT ? { robots: { index: false, follow: false } } : {}),
   // "DM" monogram icons, generated at build time (see lib/monogram.tsx). Listed by hand so they include the base path.
   icons: {
     icon: [{ url: `${basePath}/favicon.png`, type: 'image/png', sizes: '192x192' }],
@@ -57,6 +59,11 @@ export default function RootLayout({
     <html lang="en" className={`${dmSans.variable} ${newsreader.variable} bg-background`}>
       <body className="font-sans antialiased">
         <ScrollToTop />
+        {process.env.NEXT_PUBLIC_DRAFT ? (
+          <div className="fixed bottom-4 left-4 z-50 rounded-full bg-foreground px-3 py-1.5 text-xs font-semibold tracking-wide text-background shadow-lg">
+            Draft preview
+          </div>
+        ) : null}
         {children}
       </body>
     </html>

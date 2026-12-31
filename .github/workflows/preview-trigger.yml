@@ -1,0 +1,18 @@
+# When the playground branch changes, rebuild and redeploy from main so the private
+# draft preview picks up the change. The live site itself is still built only from main.
+name: Refresh draft preview
+
+on:
+  push:
+    branches: [playground]
+
+permissions:
+  actions: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run deploy-pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

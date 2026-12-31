@@ -1,5 +1,10 @@
 # Builds the site as static files and publishes it to GitHub Pages.
 # Runs on every push to main, and can be started by hand from the Actions tab.
+#
+# The live site is always built from main. If a `playground` branch exists, a private draft
+# of it is built too and placed in an unlinked, search-hidden folder (DRAFT_DIR below), so work
+# in progress can be previewed without changing the live site. Pushes to `playground` start this
+# workflow on main (see preview-trigger.yml).
 name: Deploy to GitHub Pages
 
 on:
@@ -16,11 +21,16 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  DRAFT_DIR: draft-cf39f71f
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       # Uses the pnpm version pinned in package.json ("packageManager").
       - uses: pnpm/action-setup@v4
@@ -40,6 +50,26 @@ jobs:
       - run: pnpm build
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      # Private draft of the playground branch (skipped if the branch doesn't exist).
+      - id: draft
+        run: |
+          if git ls-remote --exit-code --heads origin playground > /dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.draft.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: playground
+          path: draft-src
+      - if: steps.draft.outputs.exists == 'true'
+        working-directory: draft-src
+        run: pnpm install --frozen-lockfile && pnpm build
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}/${{ env.DRAFT_DIR }}
+          NEXT_PUBLIC_DRAFT: '1'
+      - if: steps.draft.outputs.exists == 'true'
+        run: cp -r draft-src/out "out/${DRAFT_DIR}"
 
       - uses: actions/upload-pages-artifact@v3
         with:
