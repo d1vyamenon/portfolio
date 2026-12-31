@@ -62,18 +62,18 @@ const AMG_LOGO: PlaygroundImage = {
 
 export const playground: PlaygroundItem[] = [
   {
-    id: 'virtual-maze',
-    title: 'Virtual Maze',
+    id: 'vr-maze-research',
+    title: 'VR Maze Research',
     // TODO(Divya): confirm the course or context, your role, the time frame and the skills.
     org: 'Carnegie Mellon University',
     role: 'Role',
     timeframe: 'Fall 2026',
     skills: ['VR Prototyping', 'Spatial Design', 'Playtesting', 'Figma', 'Unity'],
     cover: {
-      src: '/playground/virtual-maze/maze-card.jpg',
-      alt: 'A torch-lit stone hallway inside the virtual maze.',
-      width: 1200,
-      height: 900,
+      src: '/playground/virtual-maze/maze-cover.jpg',
+      alt: 'A top-down view of one maze piece built in Unity: stone walls, torches, and the path highlighted in pale blue and red.',
+      width: 227,
+      height: 227,
       fit: 'cover',
     },
     hero: {
