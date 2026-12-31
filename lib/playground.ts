@@ -150,11 +150,11 @@ export const playground: PlaygroundItem[] = [
     },
     hero: {
       type: 'image',
-      src: '/playground/sav-bike/visual-display.jpg',
-      alt: 'Project display: who we designed for (Nina, a nighttime social rider), what she needs (visibility, safety, efficiency, security) and what we built, a bike with a screen, brakes, auto mode, indicators, accelerator, lights and a fingerprint lock.',
-      width: 1800,
-      height: 1013,
-      fit: 'contain',
+      src: '/playground/sav-bike/demo-day-cover.jpg',
+      alt: 'Our final setup at demo day: the pink cardboard bike prototype with a phone mounted as its screen, beside laptops running the bike’s app and our project display.',
+      width: 1154,
+      height: 869,
+      fit: 'cover',
     },
     overview: [
       'With a team of five, I designed a **semi-autonomous bike for Nina**, a nighttime social rider whose top priorities are **safety, visibility and security**. We built a **cardboard prototype** with working lights and turn signals, a **screen flow built into the frame**, and an **app** Nina can use to operate her bike.',
