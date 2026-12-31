@@ -156,7 +156,7 @@ export const playground: PlaygroundItem[] = [
     },
     overview: [
       'Hocus Croakus is a VR game where you’ve been **turned into a frog** by a witch. Using your **tongue to grab ingredients**, you brew potions against the clock that compound into a human transformation potion, your only way back.',
-      'As project manager and UI designer, I helped our team move from a basic tongue-throwing alpha to a finished game through **rounds of playtesting**: we built a tutorial into the first phase, shortened the opening dialogue, switched tongue grabs to the trigger with frog hands, and redesigned the potion book into an **easy-to-read potion tapestry**.',
+      'As project manager and UI designer, I helped our team move from a basic tongue-throwing alpha to a finished game through **rounds of playtesting**: we built a tutorial into the first phase, shortened the opening dialogue, switched tongue grabs to the trigger with frog hands, and evolved the potion book into an **easy-to-read potion tapestry**.',
     ],
     process: [
       {
@@ -210,8 +210,8 @@ export const playground: PlaygroundItem[] = [
         images: [],
       },
       {
-        title: 'UI: Potion Book to Potion Tapestry',
-        text: 'As UI designer, I redesigned the in-game potion book into a potion tapestry that lays out each recipe as a row of ingredient icons.',
+        title: 'UI Iteration: Potion Book to Tapestry',
+        text: 'Our first version showed recipes in a potion book. As UI designer, I iterated on it into a potion tapestry that lays out each recipe as a row of ingredient icons.',
         images: [
           {
             src: '/playground/hocus-croakus/ui-potion-book.jpg',
