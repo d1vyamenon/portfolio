@@ -105,7 +105,7 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
               </h2>
               {/* Same style as the role/time line on the homepage journey */}
               <p className="mt-3 text-base text-muted-foreground md:text-lg">
-                {item.role} · {item.org} · {item.timeframe}
+                {item.role} · {item.org} · <span className="whitespace-nowrap">{item.timeframe}</span>
               </p>
               <p className="mt-1 text-base text-muted-foreground md:text-lg">{item.skills.join(' · ')}</p>
               <p className="mt-6 text-lg leading-relaxed text-pretty text-foreground/80">
