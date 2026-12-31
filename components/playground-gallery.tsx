@@ -1,15 +1,16 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { Rich } from '@/components/case-study-blocks'
+import { JourneyConnector } from '@/components/journey-connector'
 import { withBase } from '@/lib/base-path'
-import type { PlaygroundItem, PlaygroundMedia } from '@/lib/playground'
+import type { PlaygroundImage, PlaygroundItem, PlaygroundMedia } from '@/lib/playground'
 
 /**
- * Playground cards in a grid. Each card opens a pop-up (a native <dialog>, so focus,
- * Escape and screen readers work as expected) with the short version of the project.
- * The open pop-up is reflected in the address (#id), so a link can open straight to it.
+ * Playground cards (polaroids) that each open a scrollable pop-up: an abridged case study with the
+ * final work, an overview and the process. The pop-up is a native <dialog>, so focus, Escape and
+ * screen readers work as expected, and the open one is reflected in the address (#id).
  */
 export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -23,13 +24,16 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
 
   const close = useCallback(() => dialogRef.current?.close(), [])
 
-  // Show the dialog once its content is ready.
+  // Show the dialog once its content is ready, starting at the top.
   useEffect(() => {
     const dialog = dialogRef.current
-    if (item && dialog && !dialog.open) dialog.showModal()
+    if (item && dialog && !dialog.open) {
+      dialog.showModal()
+      dialog.scrollTop = 0
+    }
   }, [item])
 
-  // Open from the address on load (e.g. /playground/#logo-design).
+  // Open from the address on load (e.g. /playground/#virtual-maze).
   useEffect(() => {
     const id = window.location.hash.slice(1)
     if (items.some((i) => i.id === id)) setOpenId(id)
@@ -60,18 +64,18 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
                 }
               >
                 <div
-                  className={`flex aspect-[4/3] items-center justify-center ${entry.media?.type === 'image' && entry.media.fit === 'cover' ? '' : 'p-4'}`}
+                  className={`flex aspect-[4/3] items-center justify-center ${entry.cover?.fit === 'cover' ? '' : 'p-4'}`}
                 >
-                  {entry.media?.type === 'image' ? (
+                  {entry.cover ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={withBase(entry.media.src)}
+                      src={withBase(entry.cover.src)}
                       alt=""
-                      width={entry.media.width}
-                      height={entry.media.height}
+                      width={entry.cover.width}
+                      height={entry.cover.height}
                       loading="lazy"
                       className={
-                        entry.media.fit === 'cover'
+                        entry.cover.fit === 'cover'
                           ? 'h-full w-full object-cover'
                           : 'max-h-full w-auto max-w-full object-contain'
                       }
@@ -97,62 +101,112 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
         onClick={(e) => {
           if (e.target === e.currentTarget) close()
         }}
-        className="m-auto w-[min(60rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.75rem] border-0 bg-background p-0 text-foreground shadow-[0_30px_80px_-30px_rgba(36,24,26,0.6)] backdrop:bg-foreground/45 backdrop:backdrop-blur-[2px]"
+        className="m-auto w-[min(58rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] border-0 bg-background p-0 text-foreground shadow-[0_30px_80px_-30px_rgba(36,24,26,0.6)] backdrop:bg-foreground/45 backdrop:backdrop-blur-[2px]"
       >
-        {item ? (
-          <div className="relative grid items-start gap-10 p-7 sm:p-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] md:gap-12 md:p-12">
-            <button
-              type="button"
-              onClick={close}
-              className="absolute top-4 right-4 z-10 flex size-11 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-foreground/5 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
-            >
-              <X className="size-5" aria-hidden="true" />
-              <span className="sr-only">Close</span>
-            </button>
-
-            {/* The work, in a polaroid */}
-            <Polaroid tilt="-rotate-[1.5deg]" className="mx-auto w-full max-w-md">
-              {item.media ? (
-                <Media media={item.media} />
-              ) : (
-                <div className="flex aspect-[4/3] items-center justify-center text-sm text-muted-foreground">
-                  Image coming soon
-                </div>
-              )}
-            </Polaroid>
-
-            <div className="md:pt-2">
-              {/* Title and company, in the same pairing as the case study banners */}
-              <h2 id="playground-dialog-title" className="pr-10 font-serif text-4xl leading-[1.05] tracking-tight md:text-[2.75rem]">
-                {item.title}
-              </h2>
-              <p className="mt-3 text-sm font-semibold tracking-[0.14em] text-accent uppercase">{item.org}</p>
-              <div className="mt-5 space-y-1 text-[0.95rem] text-muted-foreground">
-                <p>
-                  {item.role} · <span className="whitespace-nowrap">{item.timeframe}</span>
-                </p>
-                <p>{item.skills.join(' · ')}</p>
-              </div>
-              <p className="mt-5 leading-relaxed text-pretty text-foreground/80">
-                <Rich text={item.description} />
-              </p>
-              {item.link ? (
-                <a
-                  href={item.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-primary-foreground transition-colors hover:bg-foreground"
-                >
-                  {item.link.label}
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
+        {item ? <Story item={item} onClose={close} /> : null}
       </dialog>
     </>
+  )
+}
+
+/** The abridged case study inside the pop-up. */
+function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void }) {
+  return (
+    <article>
+      {/* Close button stays in reach while scrolling */}
+      <div className="pointer-events-none sticky top-0 z-20 flex justify-end p-3 sm:p-4">
+        <button
+          type="button"
+          onClick={onClose}
+          className="pointer-events-auto flex size-11 items-center justify-center rounded-full bg-background/90 text-foreground/70 shadow-sm backdrop-blur transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+        >
+          <X className="size-5" aria-hidden="true" />
+          <span className="sr-only">Close</span>
+        </button>
+      </div>
+
+      <div className="-mt-14 px-6 pb-12 sm:-mt-16 sm:px-10 md:px-14 md:pb-16">
+        {/* Title and company (like the case study banners), with the details to the right */}
+        <header className="grid gap-5 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] md:items-end md:gap-10 md:pt-10">
+          <div>
+            <h2 id="playground-dialog-title" className="pr-12 font-serif text-4xl leading-[1.05] tracking-tight md:text-5xl">
+              {item.title}
+            </h2>
+            <p className="mt-3 text-sm font-semibold tracking-[0.14em] text-accent uppercase">{item.org}</p>
+          </div>
+          <div className="space-y-1 text-[0.95rem] text-muted-foreground md:text-right">
+            <p>
+              {item.role} · <span className="whitespace-nowrap">{item.timeframe}</span>
+            </p>
+            <p>{item.skills.join(' · ')}</p>
+          </div>
+        </header>
+
+        {/* The final work */}
+        <div className="mt-9">
+          <Polaroid tilt="-rotate-[0.6deg]">
+            {item.hero ? <Hero media={item.hero} /> : <Empty>Final work coming soon</Empty>}
+          </Polaroid>
+        </div>
+
+        {/* Overview */}
+        <div className="mt-10 max-w-3xl space-y-4 text-lg leading-relaxed text-pretty text-foreground/80">
+          {item.overview.map((para, i) => (
+            <p key={i}>
+              <Rich text={para} />
+            </p>
+          ))}
+        </div>
+        {item.link ? (
+          <a
+            href={item.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-primary-foreground transition-colors hover:bg-foreground"
+          >
+            {item.link.label}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        ) : null}
+
+        {/* Process: each step's images side by side, joined by a dotted trail */}
+        {item.process?.length ? (
+          <section aria-label="Process" className="mt-14">
+            <h3 className="font-serif text-3xl tracking-tight md:text-4xl">Process</h3>
+            {item.process.map((step, s) => (
+              <Fragment key={step.title}>
+                {s > 0 ? (
+                  <JourneyConnector
+                    from={s % 2 ? 30 : 70}
+                    to={s % 2 ? 70 : 30}
+                    variant="small-loop"
+                    className="my-3 h-16 md:h-20"
+                  />
+                ) : null}
+                <div className={s === 0 ? 'mt-6' : ''}>
+                  <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">{step.title}</p>
+                  {step.text ? (
+                    <p className="mt-2 max-w-3xl leading-relaxed text-pretty text-foreground/80">
+                      <Rich text={step.text} />
+                    </p>
+                  ) : null}
+                  <div
+                    className={`mt-6 grid gap-6 px-1 sm:gap-8 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
+                  >
+                    {step.images.map((img, i) => (
+                      <Polaroid key={img.src} tilt={TILTS[(s + i) % TILTS.length]}>
+                        <Photo image={img} />
+                      </Polaroid>
+                    ))}
+                  </div>
+                </div>
+              </Fragment>
+            ))}
+          </section>
+        ) : null}
+      </div>
+    </article>
   )
 }
 
@@ -184,7 +238,30 @@ function Polaroid({
   )
 }
 
-function Media({ media }: { media: PlaygroundMedia }) {
+function Empty({ children }: { children: ReactNode }) {
+  return <div className="flex aspect-video items-center justify-center text-sm text-muted-foreground">{children}</div>
+}
+
+/** A process image in a 4:3 window: photos fill it, logos and screens sit whole inside it. */
+function Photo({ image }: { image: PlaygroundImage }) {
+  const cover = image.fit === 'cover'
+  return (
+    <div className={`flex aspect-[4/3] items-center justify-center ${cover ? '' : 'p-4'}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={withBase(image.src)}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        className={cover ? 'h-full w-full object-cover' : 'max-h-full w-auto max-w-full object-contain'}
+      />
+    </div>
+  )
+}
+
+/** The final work: a video with controls, or an image shown whole. */
+function Hero({ media }: { media: PlaygroundMedia }) {
   if (media.type === 'video') {
     return (
       <video
@@ -192,20 +269,21 @@ function Media({ media }: { media: PlaygroundMedia }) {
         poster={media.poster ? withBase(media.poster) : undefined}
         controls
         playsInline
+        preload="metadata"
         aria-label={media.label}
-        className="block w-full"
+        className="block aspect-video w-full bg-black"
       />
     )
   }
   return (
-    <div className={media.fit === 'cover' ? '' : 'flex aspect-[4/3] items-center justify-center p-6'}>
+    <div className="flex max-h-[34rem] items-center justify-center p-6 md:p-10">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={withBase(media.src)}
         alt={media.alt}
         width={media.width}
         height={media.height}
-        className={media.fit === 'cover' ? 'block w-full object-cover' : 'max-h-full w-auto max-w-full object-contain'}
+        className="max-h-[30rem] w-auto max-w-full object-contain"
       />
     </div>
   )
