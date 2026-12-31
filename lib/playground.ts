@@ -344,7 +344,7 @@ export const playground: PlaygroundItem[] = [
     ],
   },
   // Placeholders: stand-ins to see the layout with more cards. Replace or remove before publishing.
-  ...[1, 2].map(
+  ...[1].map(
     (n): PlaygroundItem => ({
       id: `placeholder-${n}`,
       title: 'Project Title',
