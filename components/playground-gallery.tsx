@@ -37,8 +37,9 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
 
   return (
     <>
-      <ul className="grid gap-x-10 gap-y-12 md:grid-cols-2">
-        {items.map((entry) => (
+      {/* Polaroid-style cards, like the photos on the About page: alternating tilts that straighten on hover. */}
+      <ul className="grid gap-x-14 gap-y-16 px-2 md:grid-cols-2">
+        {items.map((entry, i) => (
           <li key={entry.id}>
             <button
               type="button"
@@ -46,8 +47,12 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
               aria-haspopup="dialog"
               className="group block w-full text-left focus-visible:outline-none"
             >
-              <div className="overflow-hidden rounded-[1.25rem] border border-foreground/10 bg-card transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_40px_-24px_rgba(36,24,26,0.45)] group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background">
-                <div className="flex aspect-[16/10] items-center justify-center p-8">
+              <figure
+                className={`rounded-[0.875rem] bg-[#fbf8f3] p-3 pb-4 shadow-[0_14px_36px_-18px_rgba(36,24,26,0.4)] transition duration-300 group-hover:-translate-y-1 group-hover:rotate-0 group-focus-visible:rotate-0 group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background ${
+                  i % 2 === 0 ? '-rotate-[1.5deg]' : 'rotate-[1.25deg]'
+                }`}
+              >
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[0.6rem] bg-card p-8">
                   {entry.media?.type === 'image' ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -58,16 +63,16 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
                       loading="lazy"
                       className={
                         entry.media.fit === 'cover'
-                          ? 'h-full w-full rounded-[0.75rem] object-cover'
+                          ? 'h-full w-full rounded-[0.4rem] object-cover'
                           : 'max-h-full w-auto max-w-full object-contain'
                       }
                     />
                   ) : null}
                 </div>
-              </div>
-              <h2 className="mt-5 font-serif text-3xl leading-tight tracking-tight transition-colors group-hover:text-accent">
-                {entry.title}
-              </h2>
+                <figcaption className="pt-4 pb-1 text-center font-serif text-2xl italic transition-colors group-hover:text-accent">
+                  <h2 className="contents">{entry.title}</h2>
+                </figcaption>
+              </figure>
             </button>
           </li>
         ))}
