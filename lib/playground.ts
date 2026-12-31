@@ -68,16 +68,15 @@ export const playground: PlaygroundItem[] = [
   {
     id: 'vr-maze-research',
     title: 'VR Maze Research',
-    // TODO(Divya): confirm the course or context, your role, the time frame and the skills.
     org: 'Carnegie Mellon University',
-    role: 'Role',
-    timeframe: 'Fall 2026',
+    role: 'Researcher',
+    timeframe: 'Oct – Dec 2026',
     skills: ['VR Prototyping', 'Spatial Design', 'Playtesting', 'Figma', 'Unity'],
     cover: {
-      src: '/playground/virtual-maze/maze-cover.jpg',
-      alt: 'A top-down view of one maze piece built in Unity: stone walls, torches, and the path highlighted in pale blue and red.',
-      width: 227,
-      height: 227,
+      src: '/playground/virtual-maze/maze-cover-2.jpg',
+      alt: 'Inside the virtual maze: a stone hallway, with a top-down view of the maze piece and the player’s position in the corner.',
+      width: 1200,
+      height: 900,
       fit: 'cover',
     },
     hero: {
