@@ -142,11 +142,11 @@ export const playground: PlaygroundItem[] = [
     timeframe: 'Oct – Dec 2026',
     skills: ['Product Design', 'Physical Prototyping', 'User Testing', 'Figma', 'Claude'],
     cover: {
-      src: '/playground/sav-bike/demo-day-cover.jpg',
-      alt: 'Our demo day table: a pink cardboard bike prototype with a phone mounted as its screen, beside laptops showing the bike’s app and our project display.',
-      width: 1154,
-      height: 869,
-      fit: 'cover',
+      src: '/playground/sav-bike/info-display.jpg',
+      alt: 'Project display: who we designed for (Nina, a nighttime social rider), what she needs (visibility, safety, efficiency, security) and what we built, a bike with a screen, brakes, auto mode, indicators, accelerator, lights and a fingerprint lock.',
+      width: 1600,
+      height: 900,
+      fit: 'contain',
     },
     hero: {
       type: 'image',
