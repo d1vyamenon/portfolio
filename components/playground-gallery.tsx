@@ -217,6 +217,20 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                       <Rich text={step.text} />
                     </p>
                   ) : null}
+                  {step.video ? (
+                    <Polaroid tilt={TILTS[s % TILTS.length]} className="mx-auto mt-6 max-w-2xl">
+                      <video
+                        src={withBase(step.video.src)}
+                        poster={step.video.poster ? withBase(step.video.poster) : undefined}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        aria-label={step.video.label}
+                        className="block aspect-video w-full bg-black"
+                      />
+                    </Polaroid>
+                  ) : null}
+                  {step.images.length ? (
                   <div
                     className={`mt-6 grid gap-6 px-1 sm:gap-8 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
                   >
@@ -232,6 +246,7 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                       </Polaroid>
                     ))}
                   </div>
+                  ) : null}
                 </div>
               </Fragment>
             ))}

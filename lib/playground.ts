@@ -30,6 +30,8 @@ export type PlaygroundStep = {
   title: string
   /** One or two sentences on this step. */
   text?: string
+  /** A clip for this step (e.g. an early playtest), shown above its images. */
+  video?: { src: string; poster?: string; label: string }
   images: PlaygroundImage[]
 }
 
@@ -69,7 +71,7 @@ export const playground: PlaygroundItem[] = [
     id: 'vr-maze-research',
     title: 'VR Maze Research',
     org: 'Carnegie Mellon University',
-    role: 'Researcher',
+    role: 'Project Manager & Researcher',
     timeframe: 'Oct – Dec 2026',
     skills: ['VR Prototyping', 'Spatial Design', 'Playtesting', 'Figma', 'Unity'],
     cover: {
@@ -129,6 +131,83 @@ export const playground: PlaygroundItem[] = [
             fit: 'contain',
           },
         ],
+      },
+    ],
+  },
+  {
+    id: 'hocus-croakus',
+    title: 'Hocus Croakus',
+    org: 'Carnegie Mellon University',
+    role: 'Project Manager & UI Designer',
+    timeframe: 'Aug – Oct 2026',
+    skills: ['Project Management', 'UI Design', 'Playtesting', 'Figma', 'Unity'],
+    cover: {
+      src: '/playground/hocus-croakus/hocus-cover.jpg',
+      alt: 'The Hocus Croakus start screen inside the witch’s cottage: a stone frog statue by a crackling fireplace beside a sign reading Hocus Croakus with Start Game and Quit Game.',
+      width: 1200,
+      height: 900,
+      fit: 'cover',
+    },
+    hero: {
+      type: 'video',
+      src: '/playground/hocus-croakus/hocus-final-gameplay.mp4',
+      poster: '/playground/hocus-croakus/hocus-final-poster.jpg',
+      label: 'Final gameplay of Hocus Croakus: grabbing ingredients with a frog tongue and brewing potions to win.',
+    },
+    overview: [
+      'Hocus Croakus is a VR game where you’ve been **turned into a frog** by a witch. Using your **tongue to grab ingredients**, you brew potions against the clock that compound into a human transformation potion, your only way back.',
+      'As project manager and UI designer, I helped our team move from a basic tongue-throwing alpha to a finished game through **rounds of playtesting**: we built a tutorial into the first phase, shortened the opening dialogue, switched tongue grabs to the trigger with frog hands, and redesigned the potion book into an **easy-to-read potion tapestry**.',
+    ],
+    process: [
+      {
+        title: 'Early Concept Art',
+        text: 'Our first conversations centered on the game’s vibe, cute vs. spooky, and what would motivate players to keep playing.',
+        images: [
+          {
+            src: '/playground/hocus-croakus/concept-tent.jpg',
+            alt: 'Concept art of a purple witch’s tent among giant mushrooms, with a cauldron over a fire and marked potential places for items.',
+            width: 1400,
+            height: 980,
+            fit: 'cover',
+          },
+          {
+            src: '/playground/hocus-croakus/concept-window.jpg',
+            alt: 'Concept art of a spooky cauldron spilling pink goo beneath tall blue windows, with skulls, a skeleton and marked potential places for items.',
+            width: 1400,
+            height: 974,
+            fit: 'cover',
+          },
+        ],
+      },
+      {
+        title: '3D Models',
+        text: 'We modeled the frog tongue for the core mechanic, and a fellow frog who was once human to guide players through the game.',
+        images: [
+          {
+            src: '/playground/hocus-croakus/model-tongue.jpg',
+            alt: 'A 3D model of a pink frog tongue in Blender.',
+            width: 818,
+            height: 700,
+            fit: 'cover',
+          },
+          {
+            src: '/playground/hocus-croakus/model-frog-guide.jpg',
+            alt: 'A 3D model of a standing frog character who guides the player.',
+            width: 250,
+            height: 290,
+            fit: 'cover',
+          },
+        ],
+      },
+      {
+        title: 'Alpha Gameplay',
+        text: 'The alpha had one goal: throw a tongue. Playtesters struggled to aim it, so we adjusted the throw to follow where the player is looking.',
+        video: {
+          src: '/playground/hocus-croakus/hocus-alpha-demo.mp4',
+          poster: '/playground/hocus-croakus/hocus-alpha-poster.jpg',
+          label: 'Alpha demo: throwing a pink tongue at colored blocks in a gray test scene.',
+        },
+        images: [],
       },
     ],
   },
