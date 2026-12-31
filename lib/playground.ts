@@ -135,6 +135,88 @@ export const playground: PlaygroundItem[] = [
     ],
   },
   {
+    id: 'semi-autonomous-bike',
+    title: 'Semi-Autonomous Bike',
+    org: 'Carnegie Mellon University',
+    role: 'Product Designer',
+    timeframe: 'Oct – Dec 2026',
+    skills: ['Product Design', 'Physical Prototyping', 'User Testing', 'Figma', 'Claude'],
+    cover: {
+      src: '/playground/sav-bike/demo-day-cover.jpg',
+      alt: 'Our demo day table: a pink cardboard bike prototype with a phone mounted as its screen, beside laptops showing the bike’s app and our project display.',
+      width: 1154,
+      height: 869,
+      fit: 'cover',
+    },
+    hero: {
+      type: 'image',
+      src: '/playground/sav-bike/visual-display.jpg',
+      alt: 'Project display: who we designed for (Nina, a nighttime social rider), what she needs (visibility, safety, efficiency, security) and what we built, a bike with a screen, brakes, auto mode, indicators, accelerator, lights and a fingerprint lock.',
+      width: 1800,
+      height: 1013,
+      fit: 'contain',
+    },
+    overview: [
+      'With a team of five, I designed a **semi-autonomous bike for Nina**, a nighttime social rider whose top priorities are **safety, visibility and security**. We built a **cardboard prototype** with working lights and turn signals, a **screen flow built into the frame**, and an **app** Nina can use to operate her bike.',
+      'The bike also works without her phone: it unlocks with a **fingerprint sensor**, so a dead battery after a long night never leaves her stranded. A bright frame with always-on handlebar lights keeps her visible, and the app compares the safest, fastest and best-lit routes and shares her location with friends.',
+    ],
+    process: [
+      {
+        title: 'Ideation',
+        text: 'We each sketched 32 thumbnails, turned the strongest ideas into four storyboards of Nina in common riding situations, and mapped controls to spots on the bike she could reach while riding.',
+        images: [
+          {
+            src: '/playground/sav-bike/storyboards.jpg',
+            alt: 'Hand-drawn storyboards showing Nina’s riding scenario, the problem she runs into, how the bike helps and how her ride ends.',
+            width: 1400,
+            height: 533,
+            fit: 'cover',
+          },
+        ],
+      },
+      {
+        title: 'Cardboard Prototypes & Testing',
+        text: 'We built four versions of a cardboard prototype and ran three rounds of user testing with nine participants. Testing turned auto mode into a switch, reshaped the accelerator into a push-down tab, moved the turn signals and combined lock and power into one fingerprint button.',
+        images: [
+          {
+            src: '/playground/sav-bike/cardboard-prototype.jpg',
+            alt: 'A white cardboard bike prototype with handlebars, brake levers and a control box on a stem.',
+            width: 925,
+            height: 1229,
+            fit: 'cover',
+          },
+          {
+            src: '/playground/sav-bike/user-testing.jpg',
+            alt: 'A participant testing the cardboard prototype, with a phone mounted as the bike’s screen showing a left turn.',
+            width: 925,
+            height: 1229,
+            fit: 'cover',
+          },
+        ],
+      },
+      {
+        title: 'Screen Flow & App',
+        text: 'The built-in screen uses a dark-mode display for night rides, with red takeover warnings and a blue glow for auto mode. Nina’s app lets her pick a route, send it to her bike and share her ETA.',
+        images: [
+          {
+            src: '/playground/sav-bike/dashboard-screens.png',
+            alt: 'Three dark-mode bike screens: scan fingerprint to unlock, turn left in 1 mile at 15 mph, and auto mode active with a blue glow.',
+            width: 1689,
+            height: 814,
+            fit: 'contain',
+          },
+          {
+            src: '/playground/sav-bike/app-screens.png',
+            alt: 'Three app screens: a map with friends and safest, fastest and best-lit route options; route directions with Send to bike and Share location and ETA; and Nina’s profile with safety settings.',
+            width: 1675,
+            height: 1100,
+            fit: 'contain',
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: 'hocus-croakus',
     title: 'Hocus Croakus',
     org: 'Carnegie Mellon University',
@@ -363,8 +445,8 @@ export const playground: PlaygroundItem[] = [
       },
     ],
   },
-  // Placeholders: stand-ins to see the layout with more cards. Replace or remove before publishing.
-  ...[1].map(
+  // Placeholders: stand-ins to see the layout with more cards. Add numbers to the list to show some.
+  ...([] as number[]).map(
     (n): PlaygroundItem => ({
       id: `placeholder-${n}`,
       title: 'Project Title',
