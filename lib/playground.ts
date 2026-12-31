@@ -12,7 +12,10 @@ export type PlaygroundImage = {
   height: number
   /** 'cover' fills the frame (photos, screenshots); 'contain' keeps the whole image visible (logos). */
   fit?: 'contain' | 'cover'
-  /** Show the image as it is, wrapped by the polaroid frame (no beige backing or fixed 4:3 window). */
+  /**
+   * By default the polaroid wraps the image as it is. Set to false to show it inside a beige 4:3 window
+   * instead (useful for small or oddly shaped images).
+   */
   bare?: boolean
 }
 
@@ -57,7 +60,6 @@ const AMG_LOGO: PlaygroundImage = {
   width: 1146,
   height: 821,
   fit: 'contain',
-  bare: true,
 }
 
 export const playground: PlaygroundItem[] = [
@@ -172,7 +174,6 @@ export const playground: PlaygroundItem[] = [
             width: 727,
             height: 1024,
             fit: 'contain',
-            bare: true,
           },
           {
             src: '/work/amg/sketch-concepts.png',
@@ -180,7 +181,6 @@ export const playground: PlaygroundItem[] = [
             width: 727,
             height: 1024,
             fit: 'contain',
-            bare: true,
           },
         ],
       },
@@ -194,7 +194,6 @@ export const playground: PlaygroundItem[] = [
             width: 1146,
             height: 491,
             fit: 'contain',
-            bare: true,
           },
           {
             src: '/work/amg/hifi-mountains-clear.png',
@@ -202,7 +201,6 @@ export const playground: PlaygroundItem[] = [
             width: 1146,
             height: 549,
             fit: 'contain',
-            bare: true,
           },
         ],
       },

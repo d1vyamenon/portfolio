@@ -58,7 +58,7 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
             >
               <Polaroid
                 tilt={TILTS[i % TILTS.length]}
-                bare={entry.cover?.bare}
+                bare={wraps(entry.cover)}
                 className="transition duration-300 group-hover:-translate-y-1 group-hover:rotate-0 group-focus-visible:rotate-0 group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background"
                 caption={
                   <h2 className="font-serif text-xl italic transition-colors group-hover:text-accent">{entry.title}</h2>
@@ -66,7 +66,7 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
               >
                 <div
                   className={
-                    entry.cover?.bare
+                    wraps(entry.cover)
                       ? ''
                       : `flex aspect-[4/3] items-center justify-center ${entry.cover?.fit === 'cover' ? '' : 'p-4'}`
                   }
@@ -80,7 +80,7 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
                       height={entry.cover.height}
                       loading="lazy"
                       className={
-                        entry.cover.bare
+                        wraps(entry.cover)
                           ? 'block h-auto w-full'
                           : entry.cover.fit === 'cover'
                           ? 'h-full w-full object-cover'
@@ -153,8 +153,8 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
         <div className="mt-9">
           <Polaroid
             tilt="-rotate-[0.6deg]"
-            bare={item.hero?.type === 'image' && item.hero.bare}
-            className={item.hero?.type === 'image' && item.hero.bare ? 'mx-auto max-w-xl' : ''}
+            bare={item.hero?.type === 'image' && wraps(item.hero)}
+            className={item.hero?.type === 'image' && wraps(item.hero) && item.hero.fit === 'contain' ? 'mx-auto max-w-xl' : ''}
           >
             {item.hero ? <Hero media={item.hero} /> : <Empty>Final work coming soon</Empty>}
           </Polaroid>
@@ -206,7 +206,13 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                     className={`mt-6 grid gap-6 px-1 sm:gap-8 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
                   >
                     {step.images.map((img, i) => (
-                      <Polaroid key={img.src} tilt={TILTS[(s + i) % TILTS.length]} bare={img.bare} className="self-start">
+                      <Polaroid
+                        key={img.src}
+                        tilt={TILTS[(s + i) % TILTS.length]}
+                        bare={wraps(img)}
+                        // Tall images (phone screens, sketch pages) stay a comfortable size.
+                        className={`self-start ${wraps(img) && img.height > img.width * 1.15 ? 'mx-auto w-full max-w-[20rem]' : ''}`}
+                      >
                         <Photo image={img} />
                       </Polaroid>
                     ))}
@@ -219,6 +225,11 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
       </div>
     </article>
   )
+}
+
+/** Images are wrapped directly by the polaroid unless they opt out with `bare: false`. */
+function wraps(image?: { bare?: boolean }) {
+  return image ? image.bare !== false : false
 }
 
 /** Small vertical offsets, cycling across the grid, so overlapping cards don't line up too neatly. */
@@ -258,7 +269,7 @@ function Empty({ children }: { children: ReactNode }) {
 
 /** A process image in a 4:3 window: photos fill it, logos and screens sit whole inside it. */
 function Photo({ image }: { image: PlaygroundImage }) {
-  if (image.bare) {
+  if (wraps(image)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
@@ -302,7 +313,7 @@ function Hero({ media }: { media: PlaygroundMedia }) {
       />
     )
   }
-  if (media.bare) {
+  if (wraps(media)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img src={withBase(media.src)} alt={media.alt} width={media.width} height={media.height} className="block h-auto w-full" />
