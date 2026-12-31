@@ -163,13 +163,20 @@ export const playground: PlaygroundItem[] = [
     process: [
       {
         title: 'Ideation',
-        text: 'We each sketched 32 thumbnails, turned the strongest ideas into four storyboards of Nina in common riding situations, and mapped controls to spots on the bike she could reach while riding.',
+        text: 'We each sketched 32 thumbnails, turned the strongest ideas into four storyboards of Nina in common riding situations, and mapped controls to spots on the bike she could reach while riding, bringing them together in one concept sketch.',
         images: [
           {
             src: '/playground/sav-bike/storyboards.jpg',
             alt: 'Hand-drawn storyboards showing Nina’s riding scenario, the problem she runs into, how the bike helps and how her ride ends.',
             width: 1400,
             height: 533,
+            fit: 'cover',
+          },
+          {
+            src: '/playground/sav-bike/concept-sketch.jpg',
+            alt: 'A hand-drawn concept sketch of the handlebars, labeling the semi-auto button, accelerator, power button, speed display, battery and miles remaining, fingerprint lock and brakes.',
+            width: 570,
+            height: 403,
             fit: 'cover',
           },
         ],
