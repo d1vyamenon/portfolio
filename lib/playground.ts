@@ -3,7 +3,7 @@
  * the main case studies. Each one is a card on /playground that opens a pop-up.
  *
  * To add one, copy an entry below. Images and videos go in /public/playground (or reuse
- * files already in /public). `description` can use **bold**. `media` and `link` are optional.
+ * files already in /public). `description` is 1–3 sentences and can use **bold**. `media` and `link` are optional.
  */
 export type PlaygroundMedia =
   | {
@@ -21,7 +21,7 @@ export type PlaygroundItem = {
   /** Used in the page address when a pop-up is open, e.g. #logo-design. */
   id: string
   title: string
-  /** Company, class or context, e.g. 'AMG Invest' or 'UC San Diego · Course project'. */
+  /** Company, class or context, e.g. 'AMG Invest' or 'UC San Diego'. Shown in the pop-up only. */
   org: string
   role: string
   timeframe: string
@@ -41,7 +41,7 @@ export const playground: PlaygroundItem[] = [
     timeframe: 'Aug 2024 – Apr 2025',
     skills: ['Brand Identity Development', 'Logo Design'],
     description:
-      'AMG Invest originally brought me on to redesign their website to prioritize usability and marketability. However, it quickly became clear that the company **did not have a unique identity**, so the focus shifted to **brand development** and I created the company’s new logo. The final logo is a **geometric design with a gradient** that visualizes investments rising, using **triangles to signify upward growth** while keeping an overall smooth and simple aesthetic.',
+      'When it became clear AMG Invest **didn’t have a unique identity**, my role shifted from redesigning their website to **brand development**. I created a **geometric logo with a gradient** that uses rising triangles to signify upward growth while keeping a clean, simple look.',
     media: {
       type: 'image',
       src: '/work/amg/final-logo-clear.png',
@@ -54,12 +54,12 @@ export const playground: PlaygroundItem[] = [
   {
     id: 'instagram-stories',
     title: 'Instagram Stories Redesign',
-    org: 'UC San Diego · Course project',
+    org: 'UC San Diego',
     role: 'Design Student',
     timeframe: 'Jan – Mar 2024',
     skills: ['User Research', 'Usability Testing', 'UX Design'],
     description:
-      'As part of a team of design students, I helped redesign Instagram Stories. We ran **usability testing** and brief interviews with college-aged students, then redesigned the posting flow to **prevent user error** and **increase the discoverability** of features: undo and redo buttons, a secondary screen with posting options, a drop-down for collage and add-photo features, and categorized stickers.',
+      'With a team of design students, I ran **usability testing** and interviews on Instagram Stories, then redesigned the posting flow to **prevent user error** and **make features easier to find**, adding undo and redo, a separate posting-options screen and categorized stickers.',
     media: {
       type: 'image',
       src: '/work/instagram/after-editor.png',

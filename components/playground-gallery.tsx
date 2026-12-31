@@ -65,17 +65,9 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
                   ) : null}
                 </div>
               </div>
-              <div className="mt-5 flex items-start justify-between gap-6">
-                <div>
-                  <h2 className="font-serif text-3xl leading-tight tracking-tight group-hover:text-accent">
-                    {entry.title}
-                  </h2>
-                  <p className="mt-1.5 text-muted-foreground">{entry.org}</p>
-                </div>
-                <span className="mt-2 shrink-0 text-sm font-medium text-accent">
-                  Take a look <span aria-hidden="true">→</span>
-                </span>
-              </div>
+              <h2 className="mt-5 font-serif text-3xl leading-tight tracking-tight transition-colors group-hover:text-accent">
+                {entry.title}
+              </h2>
             </button>
           </li>
         ))}
@@ -92,10 +84,10 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
         onClick={(e) => {
           if (e.target === e.currentTarget) close()
         }}
-        className="m-auto w-[min(64rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.75rem] border-2 border-accent bg-background p-0 text-foreground shadow-[0_30px_80px_-30px_rgba(36,24,26,0.6)] backdrop:bg-foreground/45 backdrop:backdrop-blur-[2px]"
+        className="m-auto w-[min(64rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[1.75rem] border-0 bg-background p-0 text-foreground shadow-[0_30px_80px_-30px_rgba(36,24,26,0.6)] backdrop:bg-foreground/45 backdrop:backdrop-blur-[2px]"
       >
         {item ? (
-          <div className="relative grid gap-8 p-6 sm:p-10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-12 md:p-12">
+          <div className="relative grid items-center gap-8 p-6 sm:p-10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-12 md:p-12">
             <button
               type="button"
               onClick={close}
@@ -108,16 +100,15 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
             {item.media ? <Media media={item.media} /> : null}
 
             <div className={item.media ? '' : 'md:col-span-2'}>
-              <h2 id="playground-dialog-title" className="pr-10 font-serif text-4xl leading-tight tracking-tight text-accent">
+              <h2 id="playground-dialog-title" className="pr-10 font-serif text-4xl leading-tight tracking-tight md:text-5xl">
                 {item.title}
               </h2>
-              <dl className="mt-5 space-y-3 text-[0.95rem]">
-                <Detail label="Context" value={item.org} />
-                <Detail label="Role" value={item.role} />
-                <Detail label="Time frame" value={item.timeframe} />
-                <Detail label="Skills" value={item.skills.join(', ')} />
-              </dl>
-              <p className="mt-6 border-t border-foreground/15 pt-6 leading-relaxed text-pretty text-foreground/85">
+              {/* Same style as the role/time line on the homepage journey */}
+              <p className="mt-3 text-base text-muted-foreground md:text-lg">
+                {item.role} · {item.org} · {item.timeframe}
+              </p>
+              <p className="mt-1 text-base text-muted-foreground md:text-lg">{item.skills.join(' · ')}</p>
+              <p className="mt-6 text-lg leading-relaxed text-pretty text-foreground/80">
                 <Rich text={item.description} />
               </p>
               {item.link ? (
@@ -140,15 +131,6 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
   )
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3">
-      <dt className="text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase leading-6">{label}</dt>
-      <dd className="leading-6">{value}</dd>
-    </div>
-  )
-}
-
 function Media({ media }: { media: PlaygroundMedia }) {
   if (media.type === 'video') {
     return (
@@ -158,12 +140,14 @@ function Media({ media }: { media: PlaygroundMedia }) {
         controls
         playsInline
         aria-label={media.label}
-        className="w-full self-start rounded-[1rem] bg-card"
+        className="w-full self-center rounded-[1rem] bg-card"
       />
     )
   }
+  // Transparent PNGs (logos, cut-outs) sit straight on the page; other images get a soft frame.
+  const bare = media.src.toLowerCase().endsWith('.png')
   return (
-    <div className="flex items-center justify-center self-start rounded-[1rem] bg-card p-6">
+    <div className={bare ? 'flex items-center justify-center self-center' : 'flex items-center justify-center self-center rounded-[1rem] bg-card p-6'}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={withBase(media.src)}
