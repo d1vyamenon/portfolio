@@ -133,19 +133,22 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
       </div>
 
       <div className="-mt-14 px-6 pb-12 sm:-mt-16 sm:px-10 md:px-14 md:pb-16">
-        {/* Title and company (like the case study banners), with the details to the right */}
-        <header className="grid gap-5 pt-6 md:grid-cols-[minmax(0,1fr)_minmax(0,17rem)] md:items-end md:gap-10 md:pt-10">
-          <div>
-            <h2 id="playground-dialog-title" className="pr-12 font-serif text-4xl leading-[1.05] tracking-tight md:text-5xl">
-              {item.title}
-            </h2>
-            <p className="mt-3 text-sm font-semibold tracking-[0.14em] text-accent uppercase">{item.org}</p>
-          </div>
-          <div className="space-y-1 text-[0.95rem] text-muted-foreground md:text-right">
-            <p>
-              {item.role} · <span className="whitespace-nowrap">{item.timeframe}</span>
-            </p>
-            <p>{item.skills.join(' · ')}</p>
+        {/* Title on one line; below it, the company (like the case study banners) with the details aligned to it */}
+        <header className="pt-6 md:pt-10">
+          <h2
+            id="playground-dialog-title"
+            className="pr-12 font-serif text-4xl leading-[1.05] tracking-tight md:text-5xl md:whitespace-nowrap"
+          >
+            {item.title}
+          </h2>
+          <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-10">
+            <p className="shrink-0 pt-0.5 text-sm font-semibold tracking-[0.14em] text-accent uppercase">{item.org}</p>
+            <div className="min-w-0 space-y-0.5 text-[0.95rem] leading-6 text-muted-foreground md:text-right">
+              <p>
+                {item.role} · <span className="whitespace-nowrap">{item.timeframe}</span>
+              </p>
+              <p>{item.skills.join(' · ')}</p>
+            </div>
           </div>
         </header>
 
