@@ -209,6 +209,26 @@ export const playground: PlaygroundItem[] = [
         },
         images: [],
       },
+      {
+        title: 'UI: Potion Book to Potion Tapestry',
+        text: 'As UI designer, I redesigned the in-game potion book into a potion tapestry that lays out each recipe as a row of ingredient icons.',
+        images: [
+          {
+            src: '/playground/hocus-croakus/ui-potion-book.jpg',
+            alt: 'Before: an open potion book in the game with handwritten recipes for potions like Nightmare Potion, Love Potion and Frog Potion.',
+            width: 1400,
+            height: 1005,
+            fit: 'cover',
+          },
+          {
+            src: '/playground/hocus-croakus/ui-potion-tapestry.jpg',
+            alt: 'After: a potion tapestry showing each recipe, like Love Essence, Frog Elixir and Flightful Dream, as a row of ingredient icons adding up to a potion.',
+            width: 1087,
+            height: 1400,
+            fit: 'cover',
+          },
+        ],
+      },
     ],
   },
   {
