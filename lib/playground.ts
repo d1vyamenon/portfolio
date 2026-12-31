@@ -21,6 +21,8 @@ export type PlaygroundImage = {
 
 export type PlaygroundMedia =
   | ({ type: 'image' } & PlaygroundImage)
+  /** Two or three images shown side by side, e.g. final screens. */
+  | { type: 'images'; images: PlaygroundImage[] }
   | { type: 'video'; src: string; poster?: string; label: string }
 
 export type PlaygroundStep = {
@@ -129,26 +131,6 @@ export const playground: PlaygroundItem[] = [
           },
         ],
       },
-      {
-        title: 'Final: Bring to VR',
-        text: 'Thicker outer walls keep players from peeking through, and unreachable rooms like a jail make the maze feel bigger while players walk safely around a physical space.',
-        images: [
-          {
-            src: '/playground/virtual-maze/torch-lighting.jpg',
-            alt: 'A flickering torch lighting a stone wall inside the maze.',
-            width: 892,
-            height: 1098,
-            fit: 'cover',
-          },
-          {
-            src: '/playground/virtual-maze/unreachable-jail.jpg',
-            alt: 'An unreachable jail room seen from above, visible to players but closed off.',
-            width: 972,
-            height: 862,
-            fit: 'cover',
-          },
-        ],
-      },
     ],
   },
   {
@@ -221,12 +203,21 @@ export const playground: PlaygroundItem[] = [
       fit: 'cover',
     },
     hero: {
-      type: 'image',
-      src: '/work/instagram/after-editor.png',
-      alt: 'The redesigned story editor with undo and redo buttons and Collage and Add Photo in the menu, with an arrow to a share screen for choosing Your Story, Close Friends or Message.',
-      width: 536,
-      height: 471,
-      fit: 'contain',
+      type: 'images',
+      images: [
+        {
+          src: '/work/instagram/final-stickers.png',
+          alt: 'The redesigned sticker menu, with stickers grouped under Tags, Feedback, Interact, Image Content and Stickers.',
+          width: 310,
+          height: 610,
+        },
+        {
+          src: '/work/instagram/final-editor.png',
+          alt: 'The redesigned story editor with undo and redo buttons at the bottom and Collage and Add Photo in the menu.',
+          width: 297,
+          height: 571,
+        },
+      ],
     },
     overview: [
       'With a team of design students, I ran **usability testing** and interviews on Instagram Stories, then redesigned the posting flow to **prevent user error** and **make features easier to find**, adding undo and redo, a separate posting-options screen and categorized stickers.',
@@ -268,19 +259,6 @@ export const playground: PlaygroundItem[] = [
             alt: 'Lo-fi wireframes of new editor icons and a reorganized sticker menu.',
             width: 493,
             height: 442,
-            fit: 'contain',
-          },
-        ],
-      },
-      {
-        title: 'Final Redesign',
-        text: 'Stickers are grouped into labeled categories, and sharing moves to its own screen so posts go where people intend.',
-        images: [
-          {
-            src: '/work/instagram/after-stickers.png',
-            alt: 'The redesigned sticker menu with stickers grouped under Tags, Feedback, Interact, Image Content and Stickers.',
-            width: 310,
-            height: 610,
             fit: 'contain',
           },
         ],

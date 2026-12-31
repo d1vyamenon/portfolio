@@ -151,6 +151,15 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
 
         {/* The final work */}
         <div className="mt-9">
+          {item.hero?.type === 'images' ? (
+            <div className="flex flex-wrap items-start justify-center gap-8 px-2">
+              {item.hero.images.map((img, i) => (
+                <Polaroid key={img.src} tilt={TILTS[i % TILTS.length]} className="w-[min(18rem,100%)]">
+                  <Photo image={img} />
+                </Polaroid>
+              ))}
+            </div>
+          ) : (
           <Polaroid
             tilt="-rotate-[0.6deg]"
             bare={item.hero?.type === 'image' && wraps(item.hero)}
@@ -158,6 +167,7 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
           >
             {item.hero ? <Hero media={item.hero} /> : <Empty>Final work coming soon</Empty>}
           </Polaroid>
+          )}
         </div>
 
         {/* Overview */}
@@ -300,6 +310,7 @@ function Photo({ image }: { image: PlaygroundImage }) {
 
 /** The final work: a video with controls, or an image shown whole. */
 function Hero({ media }: { media: PlaygroundMedia }) {
+  if (media.type === 'images') return null // shown as separate polaroids above
   if (media.type === 'video') {
     return (
       <video
