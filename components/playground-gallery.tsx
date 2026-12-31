@@ -100,7 +100,9 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
       <dialog
         ref={dialogRef}
         aria-labelledby="playground-dialog-title"
-        onClose={() => {
+        onClose={(e) => {
+          // The close event arrives a moment later; ignore it if another card has opened since.
+          if (e.currentTarget.open) return
           setOpenId(null)
           if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search)
         }}
