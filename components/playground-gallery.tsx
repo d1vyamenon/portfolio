@@ -38,9 +38,10 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
   return (
     <>
       {/* Polaroid-style cards, like the photos on the About page: gentle alternating tilts that straighten on hover. */}
-      <ul className="grid gap-x-10 gap-y-14 px-2 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Wrapping rows, centered, so a short last row sits in the middle. */}
+      <ul className="flex flex-wrap justify-center gap-x-10 gap-y-14 px-2">
         {items.map((entry, i) => (
-          <li key={entry.id}>
+          <li key={entry.id} className="w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc((100%-5rem)/3)]">
             <button
               type="button"
               onClick={() => open(entry.id)}
