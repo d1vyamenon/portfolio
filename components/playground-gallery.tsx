@@ -7,7 +7,6 @@ import { ArrowUpRight, X } from 'lucide-react'
 import { Rich } from '@/components/case-study-blocks'
 import { JourneyConnector } from '@/components/journey-connector'
 import { withBase } from '@/lib/base-path'
-import { StarField } from '@/components/playground-stars'
 import type { PlaygroundImage, PlaygroundItem, PlaygroundMedia } from '@/lib/playground'
 
 /**
@@ -62,13 +61,11 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
     }
   }, [item])
 
-  // Draft comparison: the star field is the default; ?cards=plain or ?cards=polaroid shows the earlier layouts.
-  const [mode, setMode] = useState<'stars' | 'plain' | 'polaroid'>('stars')
+  // Cards are the default; ?cards=polaroid shows the earlier polaroid layout for comparison.
+  const [plain, setPlain] = useState(true)
   useEffect(() => {
-    const m = new URLSearchParams(window.location.search).get('cards')
-    if (m === 'plain' || m === 'polaroid') setMode(m)
+    setPlain(new URLSearchParams(window.location.search).get('cards') !== 'polaroid')
   }, [])
-  const plain = mode === 'plain'
 
   // Open from the address on load (e.g. /playground/#virtual-maze).
   useEffect(() => {
@@ -78,9 +75,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
 
   return (
     <>
-      {mode === 'stars' ? (
-        <StarField items={items} titleFont={titleFont} onOpen={open} />
-      ) : plain ? (
+      {plain ? (
         /* Plain cards: an even grid, each a rounded image with the title and company beneath. */
         <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((entry, i) => (
@@ -201,7 +196,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
         onClick={(e) => {
           if (e.target === e.currentTarget) close()
         }}
-        className="pop m-auto w-[min(58rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] border-x-0 border-b-0 border-t-[10px] border-solid border-accent bg-[#fbf8f3] p-0 text-foreground shadow-[0_30px_80px_-30px_rgba(36,24,26,0.6)] backdrop:bg-accent/40 backdrop:backdrop-blur-[3px]"
+        className="m-auto w-[min(58rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-[1.75rem] border-0 bg-background p-0 text-foreground shadow-[0_30px_80px_-30px_rgba(36,24,26,0.6)] backdrop:bg-foreground/45 backdrop:backdrop-blur-[2px]"
       >
         {item ? <Story item={item} onClose={close} /> : null}
       </dialog>
@@ -232,10 +227,7 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
             id="playground-dialog-title"
             className="pr-12 font-serif text-4xl leading-[1.05] tracking-tight md:text-5xl md:whitespace-nowrap"
           >
-            {/* Maroon highlighter stroke behind the title */}
-            <span className="bg-[linear-gradient(transparent_60%,rgba(110,31,44,0.16)_60%,rgba(110,31,44,0.16)_92%,transparent_92%)] box-decoration-clone px-1">
-              {item.title}
-            </span>
+            {item.title}
           </h2>
           <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-10">
             <p className="shrink-0 pt-0.5 text-sm font-semibold tracking-[0.14em] text-accent uppercase">{item.org}</p>
