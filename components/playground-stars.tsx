@@ -12,9 +12,9 @@ const STAR_PATH = 'M12.2 1.6 14.9 8.6 22.6 8.9 16.5 13.6 18.8 21.5 12 16.9 5.1 2
  */
 const SPOTS: { x: number; y: number; tilt: number; bob: number; title: string; peek: string }[] = [
   // Top left, title tucked under its right side
-  { x: 25, y: 19, tilt: -8, bob: 0, title: 'md:left-[56%] md:bottom-[2%] md:-rotate-[4deg]', peek: 'md:-right-[18%] md:-top-[12%] rotate-[9deg]' },
+  { x: 25, y: 16, tilt: -8, bob: 0, title: 'md:left-[66%] md:-bottom-[4%] md:-rotate-[4deg]', peek: 'md:-right-[18%] md:-top-[12%] rotate-[9deg]' },
   // Middle right, title angled up along its upper left
-  { x: 73, y: 49, tilt: 10, bob: 1.6, title: 'md:right-[70%] md:top-[6%] md:origin-bottom-right md:-rotate-[22deg]', peek: 'md:-right-[20%] md:-top-[14%] rotate-[8deg]' },
+  { x: 73, y: 49, tilt: 10, bob: 1.6, title: 'md:right-[84%] md:top-[4%] md:origin-bottom-right md:-rotate-[22deg]', peek: 'md:-right-[20%] md:-top-[14%] rotate-[8deg]' },
   // Bottom left, title beneath it
   { x: 36, y: 81, tilt: -3, bob: 0.8, title: 'md:left-[10%] md:-bottom-[10%] md:rotate-[3deg]', peek: 'md:-left-[22%] md:-top-[10%] -rotate-[9deg]' },
 ]
@@ -29,7 +29,7 @@ export function StarField({
   onOpen: (id: string) => void
 }) {
   return (
-    <ul className="flex flex-col gap-20 md:relative md:block md:h-[60rem]">
+    <ul className="flex flex-col gap-20 md:relative md:block md:h-[56rem]">
       {items.map((entry, i) => {
         const spot = SPOTS[i % SPOTS.length]
         return (
