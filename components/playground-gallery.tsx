@@ -33,6 +33,12 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
     }
   }, [item])
 
+  // Draft comparison: ?cards=plain shows simple cards instead of polaroids.
+  const [plain, setPlain] = useState(false)
+  useEffect(() => {
+    setPlain(new URLSearchParams(window.location.search).get('cards') === 'plain')
+  }, [])
+
   // Open from the address on load (e.g. /playground/#virtual-maze).
   useEffect(() => {
     const id = window.location.hash.slice(1)
@@ -41,6 +47,48 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
 
   return (
     <>
+      {plain ? (
+        /* Plain cards: an even grid, each a rounded image with the title and company beneath. */
+        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((entry) => (
+            <li key={entry.id}>
+              <button
+                type="button"
+                onClick={() => open(entry.id)}
+                aria-haspopup="dialog"
+                className="group block w-full text-left focus-visible:outline-none"
+              >
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[1.25rem] bg-card transition duration-300 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background">
+                  {entry.cover ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={withBase(entry.cover.src)}
+                      alt=""
+                      width={entry.cover.width}
+                      height={entry.cover.height}
+                      loading="lazy"
+                      className={
+                        entry.cover.fit === 'contain'
+                          ? 'max-h-full w-auto max-w-full object-contain p-6 transition duration-500 group-hover:scale-[1.03]'
+                          : 'h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]'
+                      }
+                    />
+                  ) : entry.placeholder ? (
+                    <span className="text-sm text-muted-foreground">Coming soon</span>
+                  ) : null}
+                </div>
+                <h2 className="mt-4 font-serif text-2xl leading-tight tracking-tight transition-colors group-hover:text-accent">
+                  {entry.title}
+                </h2>
+                <p className="mt-1 text-[0.95rem] text-muted-foreground">
+                  {entry.org} · {entry.timeframe}
+                </p>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+      <>
       {/* Polaroid-style cards, like the photos on the About page: gentle alternating tilts that straighten on hover. */}
       {/* Wrapping rows, centered, so a short last row sits in the middle. */}
       {/* Cards overlap slightly, like photos laid out on a table; the hovered one comes to the front. */}
@@ -96,6 +144,8 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
           </li>
         ))}
       </ul>
+      </>
+      )}
 
       <dialog
         ref={dialogRef}
