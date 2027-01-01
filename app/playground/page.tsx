@@ -15,9 +15,6 @@ export const metadata: Metadata = {
 }
 
 // Stars scattered around the title: [left %, top %, size px, tilt deg, delay s]. Positions are relative to the title box.
-// In the left-aligned (plain cards) preview, the left-hand stars move above the word so they stay on the page.
-const PLAIN_LEFT: Record<number, [number, number]> = { 0: [1, -52], 1: [12, -44], 2: [-3, -14] }
-
 const STARS: [number, number, number, number, number][] = [
   [-17, -16, 46, -12, 0],
   [-6, -20, 26, 18, 1.2],
@@ -27,14 +24,14 @@ const STARS: [number, number, number, number, number][] = [
   [106, 58, 48, 8, 2.6],
 ]
 
-function Star({ size, style, plain }: { size: number; style: CSSProperties; plain?: boolean }) {
+function Star({ size, style }: { size: number; style: CSSProperties }) {
   return (
     <svg
       viewBox="0 0 24 24"
       width={size}
       height={size}
       aria-hidden="true"
-      className={`star absolute fill-accent ${plain ? '[html[data-cards=plain]_&]:left-[var(--pl)]! [html[data-cards=plain]_&]:top-[var(--pt)]!' : ''}`}
+      className="star absolute fill-accent"
       style={style}
     >
       {/* A slightly uneven, hand-drawn five-point star */}
@@ -48,21 +45,19 @@ export default function PlaygroundPage() {
     <>
       <SiteHeader />
       <main className="site-container pt-14 pb-12 md:pt-20">
-        <header className="mx-auto max-w-3xl text-center [html[data-cards=plain]_&]:mx-0 [html[data-cards=plain]_&]:text-left">
+        <header className="mx-auto max-w-3xl text-center">
           <h1 className={`${marker.className} relative inline-block text-7xl leading-none text-accent md:text-8xl`}>
             Playground
             {STARS.map(([left, top, size, tilt, delay], i) => (
               <Star
                 key={i}
                 size={size}
-                plain={i in PLAIN_LEFT}
                 style={
                   {
                     left: `${left}%`,
                     top: `${top}%`,
                     '--tilt': `${tilt}deg`,
                     '--delay': `${delay}s`,
-                    ...(i in PLAIN_LEFT ? { '--pl': `${PLAIN_LEFT[i][0]}%`, '--pt': `${PLAIN_LEFT[i][1]}%` } : {}),
                   } as CSSProperties
                 }
               />
@@ -75,7 +70,7 @@ export default function PlaygroundPage() {
         </header>
 
         <div className="mt-16 md:mt-20">
-          <PlaygroundGallery items={playground} />
+          <PlaygroundGallery items={playground} titleFont={marker.className} />
         </div>
       </main>
       <SiteFooter showContact={false} />
