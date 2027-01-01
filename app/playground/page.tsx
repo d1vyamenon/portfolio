@@ -35,7 +35,7 @@ function Star({ size, style }: { size: number; style: CSSProperties }) {
       style={style}
     >
       {/* A slightly uneven, hand-drawn five-point star */}
-      <path d="M12.2 1.6 14.9 8.6 22.6 8.9 16.5 13.6 18.8 21.5 12 16.9 5.1 21.2 7.6 13.5 1.5 8.6 9.3 8.5Z" />
+      <path filter="url(#pg-wobble)" d="M12.2 1.6 14.9 8.6 22.6 8.9 16.5 13.6 18.8 21.5 12 16.9 5.1 21.2 7.6 13.5 1.5 8.6 9.3 8.5Z" />
     </svg>
   )
 }
