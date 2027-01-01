@@ -272,7 +272,7 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                     </p>
                   ) : null}
                   {step.video ? (
-                    <Framed doodle={s} className="mx-auto mt-8 max-w-2xl">
+                    <Framed className="mx-auto mt-6 max-w-2xl">
                       <video
                         src={withBase(step.video.src)}
                         poster={step.video.poster ? withBase(step.video.poster) : undefined}
@@ -286,13 +286,12 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                   ) : null}
                   {step.images.length ? (
                   <div
-                    className={`mt-8 grid gap-10 px-1 sm:gap-12 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
+                    className={`mt-6 grid gap-6 px-1 sm:gap-8 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
                   >
                     {step.images.map((img, i) => (
                       <Framed
                         key={img.src}
                         image={img}
-                        doodle={s * 2 + i}
                         // Tall images (phone screens, sketch pages) stay a comfortable size.
                         className={`self-start ${wraps(img) && img.height > img.width * 1.15 ? 'mx-auto w-full max-w-[20rem]' : ''}`}
                       >
@@ -380,53 +379,13 @@ function Sparkled({ className = '', children }: { className?: string; children: 
   )
 }
 
-/** Small hand-drawn maroon doodles (40×40 box) tucked at the corners of process images. */
-const DOODLES: Record<string, string> = {
-  burst: 'M9 15 L15 19 M20 5 L20 13 M31 15 L25 19',
-  squiggle: 'M3 22 q4 -9 8.5 0 t8.5 0 t8.5 0 t8.5 0',
-  spiral: 'M21 21 c2 -3 6 -1 5 3 c-1 5 -9 5 -10 -1 c-1 -8 11 -11 15 -3 c4 9 -5 16 -14 13',
-  heart: 'M20 33 C9 25 5 16 11 12 C15 9.5 18.5 12 20 15.5 C21.5 12 25 9.5 29 12 C35 16 31 25 20 33Z',
-  arrow: 'M5 33 C9 20 21 25 20 15 C19.5 9 13 10 16 15.5 C19 21 30 17 33 8 M27.5 8.5 L33.5 7 L35 13',
-  zigzag: 'M3 25 l5.5 -8 l5.5 8 l5.5 -8 l5.5 8 l5.5 -8 l5.5 8',
-  scribble: 'M21 6 C31 6 37 14 35 22 C33 32 14 36 8 28 C2 20 10 8 23 9.5',
-}
-const DOODLE_SPOTS: [keyof typeof DOODLES, string, number][] = [
-  ['burst', '-top-10 -left-7', -20],
-  ['squiggle', '-bottom-9 -right-6', -8],
-  ['spiral', '-top-9 -right-7', 0],
-  ['heart', '-bottom-9 -left-7', -12],
-  ['arrow', '-top-11 right-[12%]', 6],
-  ['zigzag', '-bottom-8 left-[10%]', 4],
-  ['scribble', '-top-9 -left-7', 10],
-]
-
-function Doodle({ index }: { index: number }) {
-  const [name, pos, tilt] = DOODLE_SPOTS[index % DOODLE_SPOTS.length]
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      aria-hidden="true"
-      className={`pointer-events-none absolute size-14 overflow-visible stroke-accent ${pos}`}
-      style={{ rotate: `${tilt}deg` }}
-      fill="none"
-      strokeWidth="2.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={DOODLES[name]} />
-    </svg>
-  )
-}
-
-/** An image or video in the pop-up: rounded, softly shadowed (no frame), with an optional doodle at a corner. */
+/** An image or video in the pop-up: rounded and softly shadowed, with no frame. */
 function Framed({
   image,
-  doodle,
   className = '',
   children,
 }: {
   image?: PlaygroundImage
-  doodle?: number
   className?: string
   children: ReactNode
 }) {
@@ -443,7 +402,6 @@ function Framed({
       >
         {children}
       </div>
-      {doodle !== undefined ? <Doodle index={doodle} /> : null}
     </figure>
   )
 }
