@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 }
 
 // Stars scattered around the title: [left %, top %, size px, tilt deg, delay s]. Positions are relative to the title box.
+// In the left-aligned (plain cards) preview, the left-hand stars move above the word so they stay on the page.
+const PLAIN_LEFT: Record<number, [number, number]> = { 0: [1, -52], 1: [12, -44], 2: [-3, -14] }
+
 const STARS: [number, number, number, number, number][] = [
   [-17, -16, 46, -12, 0],
   [-6, -20, 26, 18, 1.2],
@@ -24,14 +27,14 @@ const STARS: [number, number, number, number, number][] = [
   [106, 58, 48, 8, 2.6],
 ]
 
-function Star({ size, style }: { size: number; style: CSSProperties }) {
+function Star({ size, style, plain }: { size: number; style: CSSProperties; plain?: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
       width={size}
       height={size}
       aria-hidden="true"
-      className="star absolute fill-accent"
+      className={`star absolute fill-accent ${plain ? '[html[data-cards=plain]_&]:left-[var(--pl)]! [html[data-cards=plain]_&]:top-[var(--pt)]!' : ''}`}
       style={style}
     >
       {/* A slightly uneven, hand-drawn five-point star */}
@@ -52,12 +55,14 @@ export default function PlaygroundPage() {
               <Star
                 key={i}
                 size={size}
+                plain={i in PLAIN_LEFT}
                 style={
                   {
                     left: `${left}%`,
                     top: `${top}%`,
                     '--tilt': `${tilt}deg`,
                     '--delay': `${delay}s`,
+                    ...(i in PLAIN_LEFT ? { '--pl': `${PLAIN_LEFT[i][0]}%`, '--pt': `${PLAIN_LEFT[i][1]}%` } : {}),
                   } as CSSProperties
                 }
               />
