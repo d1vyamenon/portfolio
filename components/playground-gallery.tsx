@@ -173,7 +173,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
 /** The abridged case study inside the pop-up. */
 function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void }) {
   return (
-    <article>
+    <article className="overflow-x-clip">
       {/* Close button stays in reach while scrolling */}
       <div className="pointer-events-none sticky top-0 z-20 flex justify-end p-3 sm:p-4">
         <button
