@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { Rich } from '@/components/case-study-blocks'
 import { JourneyConnector } from '@/components/journey-connector'
@@ -206,24 +206,26 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
           </div>
         </header>
 
-        {/* The final work */}
-        <div className="mt-9">
+        {/* The final work, with little stars scattered around it */}
+        <div className="mt-10">
           {item.hero?.type === 'images' ? (
-            <div className="flex flex-wrap items-start justify-center gap-8 px-2">
-              {item.hero.images.map((img, i) => (
-                <Polaroid key={img.src} tilt={TILTS[i % TILTS.length]} className="w-[min(18rem,100%)]">
-                  <Photo image={img} />
-                </Polaroid>
-              ))}
-            </div>
+            <Sparkled className="mx-auto w-fit">
+              <div className="flex flex-wrap items-start justify-center gap-8">
+                {item.hero.images.map((img) => (
+                  <Framed key={img.src} image={img} className="w-[min(16rem,100%)]">
+                    <Photo image={img} />
+                  </Framed>
+                ))}
+              </div>
+            </Sparkled>
           ) : (
-          <Polaroid
-            tilt="-rotate-[0.6deg]"
-            bare={item.hero?.type === 'image' && wraps(item.hero)}
-            className={item.hero?.type === 'image' && wraps(item.hero) && item.hero.fit === 'contain' ? 'mx-auto max-w-xl' : ''}
-          >
-            {item.hero ? <Hero media={item.hero} /> : <Empty>Final work coming soon</Empty>}
-          </Polaroid>
+            <Sparkled
+              className={item.hero?.type === 'image' && wraps(item.hero) && item.hero.fit === 'contain' ? 'mx-auto max-w-xl' : ''}
+            >
+              <Framed image={item.hero?.type === 'image' ? item.hero : undefined}>
+                {item.hero ? <Hero media={item.hero} /> : <Empty>Final work coming soon</Empty>}
+              </Framed>
+            </Sparkled>
           )}
         </div>
 
@@ -270,7 +272,7 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                     </p>
                   ) : null}
                   {step.video ? (
-                    <Polaroid tilt={TILTS[s % TILTS.length]} className="mx-auto mt-6 max-w-2xl">
+                    <Framed doodle={s} className="mx-auto mt-8 max-w-2xl">
                       <video
                         src={withBase(step.video.src)}
                         poster={step.video.poster ? withBase(step.video.poster) : undefined}
@@ -280,22 +282,22 @@ function Story({ item, onClose }: { item: PlaygroundItem; onClose: () => void })
                         aria-label={step.video.label}
                         className="block aspect-video w-full bg-black"
                       />
-                    </Polaroid>
+                    </Framed>
                   ) : null}
                   {step.images.length ? (
                   <div
-                    className={`mt-6 grid gap-6 px-1 sm:gap-8 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
+                    className={`mt-8 grid gap-10 px-1 sm:gap-12 ${step.images.length > 1 ? 'sm:grid-cols-2' : 'mx-auto max-w-md'}`}
                   >
                     {step.images.map((img, i) => (
-                      <Polaroid
+                      <Framed
                         key={img.src}
-                        tilt={TILTS[(s + i) % TILTS.length]}
-                        bare={wraps(img)}
+                        image={img}
+                        doodle={s * 2 + i}
                         // Tall images (phone screens, sketch pages) stay a comfortable size.
                         className={`self-start ${wraps(img) && img.height > img.width * 1.15 ? 'mx-auto w-full max-w-[20rem]' : ''}`}
                       >
                         <Photo image={img} />
-                      </Polaroid>
+                      </Framed>
                     ))}
                   </div>
                   ) : null}
@@ -341,6 +343,107 @@ function Polaroid({
     >
       <div className={`overflow-hidden rounded-[0.6rem] ${bare ? '' : 'bg-card'}`}>{children}</div>
       {caption ? <figcaption className="pt-3 pb-0.5 text-center">{caption}</figcaption> : null}
+    </figure>
+  )
+}
+
+const STAR = 'M12.2 1.6 14.9 8.6 22.6 8.9 16.5 13.6 18.8 21.5 12 16.9 5.1 21.2 7.6 13.5 1.5 8.6 9.3 8.5Z'
+
+/** Little maroon stars scattered around the final work: [position, size px, tilt deg, twinkle delay s]. */
+const SPARKLES: [string, number, number, number][] = [
+  ['-top-5 -left-4', 26, -12, 0],
+  ['-top-7 left-5', 14, 18, 1.1],
+  ['top-[18%] -right-5', 18, 10, 2.2],
+  ['-bottom-6 -right-3', 28, 8, 0.6],
+  ['-bottom-3 right-7', 13, -20, 1.7],
+  ['bottom-[22%] -left-5', 15, -6, 2.8],
+]
+
+function Sparkled({ className = '', children }: { className?: string; children: ReactNode }) {
+  return (
+    <div className={`relative ${className}`}>
+      {children}
+      {SPARKLES.map(([pos, size, tilt, delay], k) => (
+        <svg
+          key={k}
+          viewBox="0 0 24 24"
+          width={size}
+          height={size}
+          aria-hidden="true"
+          className={`star pointer-events-none absolute fill-accent ${pos}`}
+          style={{ '--tilt': `${tilt}deg`, '--delay': `${delay}s` } as CSSProperties}
+        >
+          <path d={STAR} />
+        </svg>
+      ))}
+    </div>
+  )
+}
+
+/** Small hand-drawn maroon doodles (40×40 box) tucked at the corners of process images. */
+const DOODLES: Record<string, string> = {
+  burst: 'M9 15 L15 19 M20 5 L20 13 M31 15 L25 19',
+  squiggle: 'M3 22 q4 -9 8.5 0 t8.5 0 t8.5 0 t8.5 0',
+  spiral: 'M21 21 c2 -3 6 -1 5 3 c-1 5 -9 5 -10 -1 c-1 -8 11 -11 15 -3 c4 9 -5 16 -14 13',
+  heart: 'M20 33 C9 25 5 16 11 12 C15 9.5 18.5 12 20 15.5 C21.5 12 25 9.5 29 12 C35 16 31 25 20 33Z',
+  arrow: 'M5 33 C9 20 21 25 20 15 C19.5 9 13 10 16 15.5 C19 21 30 17 33 8 M27.5 8.5 L33.5 7 L35 13',
+  zigzag: 'M3 25 l5.5 -8 l5.5 8 l5.5 -8 l5.5 8 l5.5 -8 l5.5 8',
+  scribble: 'M21 6 C31 6 37 14 35 22 C33 32 14 36 8 28 C2 20 10 8 23 9.5',
+}
+const DOODLE_SPOTS: [keyof typeof DOODLES, string, number][] = [
+  ['burst', '-top-8 -left-6', -20],
+  ['squiggle', '-bottom-7 -right-5', -8],
+  ['spiral', '-top-7 -right-6', 0],
+  ['heart', '-bottom-7 -left-6', -12],
+  ['arrow', '-top-9 right-[12%]', 6],
+  ['zigzag', '-bottom-6 left-[10%]', 4],
+  ['scribble', '-top-7 -left-6', 10],
+]
+
+function Doodle({ index }: { index: number }) {
+  const [name, pos, tilt] = DOODLE_SPOTS[index % DOODLE_SPOTS.length]
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden="true"
+      className={`pointer-events-none absolute size-11 overflow-visible stroke-accent ${pos}`}
+      style={{ rotate: `${tilt}deg` }}
+      fill="none"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={DOODLES[name]} />
+    </svg>
+  )
+}
+
+/** An image or video in the pop-up: rounded, softly shadowed (no frame), with an optional doodle at a corner. */
+function Framed({
+  image,
+  doodle,
+  className = '',
+  children,
+}: {
+  image?: PlaygroundImage
+  doodle?: number
+  className?: string
+  children: ReactNode
+}) {
+  // Cut-out pictures with clear backgrounds (like the logos) sit straight on the page, without a shadow.
+  const cutout = image ? wraps(image) && image.src.endsWith('-clear.png') : false
+  return (
+    <figure className={`relative ${className}`}>
+      <div
+        className={
+          cutout
+            ? ''
+            : `overflow-hidden rounded-[0.9rem] shadow-[0_14px_36px_-18px_rgba(36,24,26,0.45)] ${image && !wraps(image) ? 'bg-card' : ''}`
+        }
+      >
+        {children}
+      </div>
+      {doodle !== undefined ? <Doodle index={doodle} /> : null}
     </figure>
   )
 }
