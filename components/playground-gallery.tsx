@@ -351,12 +351,12 @@ const STAR = 'M12.2 1.6 14.9 8.6 22.6 8.9 16.5 13.6 18.8 21.5 12 16.9 5.1 21.2 7
 
 /** Little maroon stars scattered around the final work: [position, size px, tilt deg, twinkle delay s]. */
 const SPARKLES: [string, number, number, number][] = [
-  ['-top-5 -left-4', 26, -12, 0],
-  ['-top-7 left-5', 14, 18, 1.1],
-  ['top-[18%] -right-5', 18, 10, 2.2],
-  ['-bottom-6 -right-3', 28, 8, 0.6],
-  ['-bottom-3 right-7', 13, -20, 1.7],
-  ['bottom-[22%] -left-5', 15, -6, 2.8],
+  ['-top-7 -left-6', 36, -12, 0],
+  ['-top-9 left-7', 20, 18, 1.1],
+  ['top-[18%] -right-6', 24, 10, 2.2],
+  ['-bottom-8 -right-5', 38, 8, 0.6],
+  ['-bottom-4 right-11', 18, -20, 1.7],
+  ['bottom-[22%] -left-6', 22, -6, 2.8],
 ]
 
 function Sparkled({ className = '', children }: { className?: string; children: ReactNode }) {
@@ -391,13 +391,13 @@ const DOODLES: Record<string, string> = {
   scribble: 'M21 6 C31 6 37 14 35 22 C33 32 14 36 8 28 C2 20 10 8 23 9.5',
 }
 const DOODLE_SPOTS: [keyof typeof DOODLES, string, number][] = [
-  ['burst', '-top-8 -left-6', -20],
-  ['squiggle', '-bottom-7 -right-5', -8],
-  ['spiral', '-top-7 -right-6', 0],
-  ['heart', '-bottom-7 -left-6', -12],
-  ['arrow', '-top-9 right-[12%]', 6],
-  ['zigzag', '-bottom-6 left-[10%]', 4],
-  ['scribble', '-top-7 -left-6', 10],
+  ['burst', '-top-10 -left-7', -20],
+  ['squiggle', '-bottom-9 -right-6', -8],
+  ['spiral', '-top-9 -right-7', 0],
+  ['heart', '-bottom-9 -left-7', -12],
+  ['arrow', '-top-11 right-[12%]', 6],
+  ['zigzag', '-bottom-8 left-[10%]', 4],
+  ['scribble', '-top-9 -left-7', 10],
 ]
 
 function Doodle({ index }: { index: number }) {
@@ -406,10 +406,10 @@ function Doodle({ index }: { index: number }) {
     <svg
       viewBox="0 0 40 40"
       aria-hidden="true"
-      className={`pointer-events-none absolute size-11 overflow-visible stroke-accent ${pos}`}
+      className={`pointer-events-none absolute size-14 overflow-visible stroke-accent ${pos}`}
       style={{ rotate: `${tilt}deg` }}
       fill="none"
-      strokeWidth="2.4"
+      strokeWidth="2.6"
       strokeLinecap="round"
       strokeLinejoin="round"
     >
