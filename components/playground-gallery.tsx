@@ -49,7 +49,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
     <>
       {plain ? (
         /* Plain cards: an even grid, each a rounded image with the title and company beneath. */
-        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2">
           {items.map((entry, i) => (
             <li key={entry.id}>
               <button
@@ -59,7 +59,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
                 className="group block w-full text-left focus-visible:outline-none"
               >
                 <div className={`transition duration-300 group-hover:-translate-y-1 ${i % 2 ? 'group-hover:rotate-[0.8deg]' : 'group-hover:-rotate-[0.8deg]'}`}>
-                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[1.25rem] bg-card group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background">
+                <div className="aspect-[4/3] overflow-hidden rounded-[1.25rem] group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background">
                   {entry.cover ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -68,11 +68,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
                       width={entry.cover.width}
                       height={entry.cover.height}
                       loading="lazy"
-                      className={
-                        entry.cover.fit === 'contain'
-                          ? 'max-h-full w-auto max-w-full object-contain p-6 transition duration-500 group-hover:scale-[1.03]'
-                          : 'h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]'
-                      }
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                     />
                   ) : entry.placeholder ? (
                     <span className="text-sm text-muted-foreground">Coming soon</span>
