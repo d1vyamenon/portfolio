@@ -82,11 +82,11 @@ export function HandDrawnFilters() {
  */
 const SPOTS: { x: number; y: number; tilt: number; bob: number; title: string; peek: string }[] = [
   // Top left, title tucked under its right side
-  { x: 27, y: 15, tilt: -8, bob: 0, title: 'md:left-[74%] md:bottom-[4%] md:-rotate-[4deg] md:text-left', peek: 'md:-right-[18%] md:-top-[12%] rotate-[9deg]' },
+  { x: 27, y: 15, tilt: -8, bob: 0, title: 'md:left-[86%] md:bottom-[2%] md:-rotate-[4deg] md:text-left', peek: 'md:-right-[18%] md:-top-[12%] rotate-[9deg]' },
   // Middle right, title angled up along its upper left
-  { x: 71, y: 49, tilt: 10, bob: 1.6, title: 'md:right-[86%] md:top-[6%] md:origin-bottom-right md:-rotate-[16deg] md:text-right', peek: 'md:-right-[20%] md:-top-[14%] rotate-[8deg]' },
+  { x: 71, y: 49, tilt: 10, bob: 1.6, title: 'md:right-[90%] md:top-[10%] md:origin-bottom-right md:-rotate-[16deg] md:text-right', peek: 'md:-right-[20%] md:-top-[14%] rotate-[8deg]' },
   // Bottom left, title beneath it
-  { x: 35, y: 84, tilt: -3, bob: 0.8, title: 'md:left-[72%] md:bottom-[0%] md:rotate-[3deg] md:text-left', peek: 'md:-left-[22%] md:-top-[10%] -rotate-[9deg]' },
+  { x: 35, y: 84, tilt: -3, bob: 0.8, title: 'md:left-[88%] md:bottom-[6%] md:rotate-[3deg] md:text-left', peek: 'md:-left-[22%] md:-top-[10%] -rotate-[9deg]' },
 ]
 
 export function StarField({
@@ -171,7 +171,7 @@ export function StarField({
 
                 {/* Title, like a hand-written label */}
                 <span
-                  className={`${titleFont} absolute w-[13rem] text-center text-4xl leading-[0.95] text-accent max-md:top-full max-md:left-1/2 max-md:mt-3 max-md:-translate-x-1/2 md:w-[12rem] md:text-[2.9rem] ${spot.title}`}
+                  className={`${titleFont} absolute w-[15rem] text-center text-4xl leading-[0.95] text-accent max-md:top-full max-md:left-1/2 max-md:mt-3 max-md:-translate-x-1/2 md:w-[16rem] md:text-[2.9rem] ${spot.title}`}
                 >
                   <span className="bg-[linear-gradient(transparent_62%,rgba(110,31,44,0.14)_62%)] box-decoration-clone bg-no-repeat transition-[background-size] duration-300 [background-size:0%_100%] group-hover:[background-size:100%_100%] group-focus-visible:[background-size:100%_100%]">
                     {entry.title}
