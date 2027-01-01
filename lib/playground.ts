@@ -324,7 +324,6 @@ export const playground: PlaygroundItem[] = [
   },
   {
     id: 'logo-design',
-    hidden: true,
     title: 'Logo Design',
     org: 'AMG Invest',
     role: 'UI/UX Consultant Intern',
@@ -380,7 +379,6 @@ export const playground: PlaygroundItem[] = [
   },
   {
     id: 'instagram-stories',
-    hidden: true,
     title: 'Instagram Stories Redesign',
     org: 'UC San Diego',
     role: 'Design Student',

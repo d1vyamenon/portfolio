@@ -1,7 +1,5 @@
 'use client'
 
-import type React from 'react'
-
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { Rich } from '@/components/case-study-blocks'
@@ -14,32 +12,6 @@ import type { PlaygroundImage, PlaygroundItem, PlaygroundMedia } from '@/lib/pla
  * final work, an overview and the process. The pop-up is a native <dialog>, so focus, Escape and
  * screen readers work as expected, and the open one is reflected in the address (#id).
  */
-// Star "stickers" on the plain cards: [corner, size px, tilt deg, twinkle delay s], cycling per card.
-const STICKERS: ['left' | 'right', number, number, number][] = [
-  ['right', 44, 12, 0],
-  ['right', 36, -14, 1.4],
-  ['right', 40, -8, 0.7],
-]
-
-function StarSticker({ corner, size, tilt, delay }: { corner: 'left' | 'right'; size: number; tilt: number; delay: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`pointer-events-none absolute -top-4 z-10 transition-transform duration-500 ease-out group-hover:scale-125 group-hover:rotate-[72deg] ${corner === 'right' ? '-right-3' : '-left-3'}`}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        width={size}
-        height={size}
-        className="star fill-accent drop-shadow-[0_2px_3px_rgba(36,24,26,0.25)]"
-        style={{ '--tilt': `${tilt}deg`, '--delay': `${delay}s` } as React.CSSProperties}
-      >
-        <path d="M12.2 1.6 14.9 8.6 22.6 8.9 16.5 13.6 18.8 21.5 12 16.9 5.1 21.2 7.6 13.5 1.5 8.6 9.3 8.5Z" />
-      </svg>
-    </span>
-  )
-}
-
 export function PlaygroundGallery({ items, titleFont = '' }: { items: PlaygroundItem[]; titleFont?: string }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -86,13 +58,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
                 aria-haspopup="dialog"
                 className="group block w-full text-left focus-visible:outline-none"
               >
-                <div className={`relative transition duration-300 group-hover:-translate-y-1 ${i % 2 ? 'group-hover:rotate-[0.8deg]' : 'group-hover:-rotate-[0.8deg]'}`}>
-                <StarSticker
-                  corner={STICKERS[i % STICKERS.length][0]}
-                  size={STICKERS[i % STICKERS.length][1]}
-                  tilt={STICKERS[i % STICKERS.length][2]}
-                  delay={STICKERS[i % STICKERS.length][3]}
-                />
+                <div className={`transition duration-300 group-hover:-translate-y-1 ${i % 2 ? 'group-hover:rotate-[0.8deg]' : 'group-hover:-rotate-[0.8deg]'}`}>
                 <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[1.25rem] bg-card group-focus-visible:ring-2 group-focus-visible:ring-accent group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-background">
                   {entry.cover ? (
                     // eslint-disable-next-line @next/next/no-img-element
