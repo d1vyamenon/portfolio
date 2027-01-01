@@ -36,7 +36,9 @@ export function PlaygroundGallery({ items }: { items: PlaygroundItem[] }) {
   // Draft comparison: ?cards=plain shows simple cards instead of polaroids.
   const [plain, setPlain] = useState(false)
   useEffect(() => {
-    setPlain(new URLSearchParams(window.location.search).get('cards') === 'plain')
+    const on = new URLSearchParams(window.location.search).get('cards') === 'plain'
+    setPlain(on)
+    if (on) document.documentElement.dataset.cards = 'plain'
   }, [])
 
   // Open from the address on load (e.g. /playground/#virtual-maze).

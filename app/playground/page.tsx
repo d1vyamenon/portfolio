@@ -45,7 +45,7 @@ export default function PlaygroundPage() {
     <>
       <SiteHeader />
       <main className="site-container pt-14 pb-12 md:pt-20">
-        <header className="mx-auto max-w-3xl text-center">
+        <header className="mx-auto max-w-3xl text-center [html[data-cards=plain]_&]:mx-0 [html[data-cards=plain]_&]:text-left">
           <h1 className={`${marker.className} relative inline-block text-7xl leading-none text-accent md:text-8xl`}>
             Playground
             {STARS.map(([left, top, size, tilt, delay], i) => (
