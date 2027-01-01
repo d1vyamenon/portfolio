@@ -56,6 +56,8 @@ export type PlaygroundItem = {
   link?: { href: string; label: string }
   /** A stand-in card while the real project is being written. Remove before publishing. */
   placeholder?: boolean
+  /** Kept in the data but not shown on the Playground for now. */
+  hidden?: boolean
 }
 
 const AMG_LOGO: PlaygroundImage = {
@@ -322,6 +324,7 @@ export const playground: PlaygroundItem[] = [
   },
   {
     id: 'logo-design',
+    hidden: true,
     title: 'Logo Design',
     org: 'AMG Invest',
     role: 'UI/UX Consultant Intern',
@@ -377,6 +380,7 @@ export const playground: PlaygroundItem[] = [
   },
   {
     id: 'instagram-stories',
+    hidden: true,
     title: 'Instagram Stories Redesign',
     org: 'UC San Diego',
     role: 'Design Student',

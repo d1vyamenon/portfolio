@@ -31,7 +31,7 @@ function Star({ size, style }: { size: number; style: CSSProperties }) {
       width={size}
       height={size}
       aria-hidden="true"
-      className="star absolute fill-accent"
+      className="star float-in absolute fill-accent"
       style={style}
     >
       {/* A slightly uneven, hand-drawn five-point star */}
@@ -58,6 +58,7 @@ export default function PlaygroundPage() {
                     top: `${top}%`,
                     '--tilt': `${tilt}deg`,
                     '--delay': `${delay}s`,
+                    '--in': `${0.15 + i * 0.09}s`,
                   } as CSSProperties
                 }
               />
@@ -70,7 +71,7 @@ export default function PlaygroundPage() {
         </header>
 
         <div className="mt-16 md:mt-20">
-          <PlaygroundGallery items={playground} titleFont={marker.className} />
+          <PlaygroundGallery items={playground.filter((p) => !p.hidden)} titleFont={marker.className} />
         </div>
       </main>
       <SiteFooter showContact={false} />
