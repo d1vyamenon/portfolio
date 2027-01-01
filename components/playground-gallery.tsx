@@ -17,7 +17,7 @@ import type { PlaygroundImage, PlaygroundItem, PlaygroundMedia } from '@/lib/pla
 // Star "stickers" on the plain cards: [corner, size px, tilt deg, twinkle delay s], cycling per card.
 const STICKERS: ['left' | 'right', number, number, number][] = [
   ['right', 44, 12, 0],
-  ['left', 38, -14, 1.4],
+  ['right', 36, -14, 1.4],
   ['right', 40, -8, 0.7],
 ]
 
@@ -113,7 +113,7 @@ export function PlaygroundGallery({ items, titleFont = '' }: { items: Playground
                   ) : null}
                 </div>
                 </div>
-                <h2 className={`${titleFont} mt-4 text-3xl leading-tight transition-colors group-hover:text-accent`}>
+                <h2 className={`${titleFont} mt-4 text-3xl leading-tight font-normal transition-colors group-hover:text-accent`}>
                   {entry.title}
                 </h2>
                 <p className="mt-1 text-[0.95rem] text-muted-foreground">
